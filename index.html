@@ -454,9 +454,12 @@ body:not(.side-open) .side{margin-left:-288px}
 <div class="dlg adm" id="adm"><div class="dlg-c"><div class="pf-h"><span>Admin panel</span><button id="admX" aria-label="Close"><i data-i="x" data-s="18"></i></button></div><div id="admL"></div></div></div>
 <div class="lockscr" id="lockscr"><span class="logo" style="width:64px;height:64px"></span><h2 id="lkT"></h2><p id="lkM"></p><button class="b2" id="lkOut">Sign out</button></div>
 <div class="auth" id="auth"><div class="acard"><span class="logo" style="width:64px;height:64px"></span><h2 id="aT">Welcome to Vortex</h2><p id="aS"></p>
-<input id="aU" placeholder="Username" autocomplete="username" maxlength="20" autocapitalize="none"><input id="aP" type="password" placeholder="Password"><input id="aP2" type="password" placeholder="Confirm password">
-<div class="aerr" id="aE"></div><button class="b2 pri" id="aGo">Sign in</button><button class="alink" id="aSw"></button></div></div>
+<input id="aU" placeholder="Username" autocomplete="username" maxlength="60" autocapitalize="none"><input id="aM" type="email" placeholder="Email" autocomplete="email" autocapitalize="none" style="display:none"><input id="aP" type="password" placeholder="Password"><input id="aP2" type="password" placeholder="Confirm password">
+<div class="aerr" id="aE"></div><button class="b2 pri" id="aGo">Sign in</button><button class="b2" id="aG">Continue with Google</button><button class="alink" id="aF">Forgot password?</button><button class="alink" id="aSw"></button></div></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* ================= CONFIG ================= */
 const dk=s=>atob(s).split('').reverse().join('');
@@ -543,7 +546,7 @@ const keyIdx={groq:0,gemini:0};
 const status={groq:null,gemini:null};
 const MODEL=(id=ui.model)=>MODELS.find(m=>m.id===id)||MODELS[2];
 const getCur=()=>chats.find(c=>c.id===cur);
-function save(){if(!user)return;LS.set('vx_chats_'+user.toLowerCase(),chats.map(c=>({...c,messages:c.messages.map(m=>m.att?{...m,att:m.att.map(a=>a.data?{...a,data:undefined}:a)}:m)})))}
+function save(){if(!user)return;LS.set('vx_chats_'+user.toLowerCase(),chats.map(c=>({...c,messages:c.messages.map(m=>m.att?{...m,att:m.att.map(a=>a.data?{...a,data:undefined}:a)}:m)})));cloudSync()}
 
 /* ================= MARKDOWN ================= */
 function inline(t){
@@ -1173,33 +1176,68 @@ $('#tmBtn').onclick=async()=>{const out=$('#tmOut'),btn=$('#tmBtn'),se=ui.effort
 applyLook();enhanceSelects();renderUsage();
 
 /* ================= ACCOUNTS ================= */
+const FB_CFG={apiKey:"AIzaSyBRVJSKm09-q0jbbJCS3_iq4qWYhGtxzHY",authDomain:"vortex-c9f53.firebaseapp.com",projectId:"vortex-c9f53",storageBucket:"vortex-c9f53.firebasestorage.app",messagingSenderId:"796821517317",appId:"1:796821517317:web:41190a05e3387f213bd86c"};
+firebase.initializeApp(FB_CFG);const fAuth=firebase.auth(),fdb=firebase.firestore();
+const mail=u=>u.toLowerCase()+'@vortex.app';
+let udoc=null,fbUid=null,cloudReady=false,authBusy=false;
 const users=()=>LS.get('vx_users',{});
 async function hashPw(p,salt){const d=new TextEncoder().encode(salt+':'+p);try{const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(const b of d)h=((h<<5)+h+b)|0;return 'f'+(h>>>0).toString(16)}}
 let aMode='in';
-function authMode(m){aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent=''}
+function authMode(m){aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent='';$('#aM').style.display=i?'none':'block';$('#aF').style.display=i?'block':'none';$('#aU').placeholder=i?'Email or username':'Username';$('#aU').autocomplete=i?'username':'nickname'}
 $('#aSw').onclick=()=>authMode(aMode==='in'?'up':'in');
 const ADMIN={name:'C4T4L0G',salt:'c4t4l0g-vx',hash:'4c64bc285549565ab0efbe3bf928d324915852a958a529b8dc407a414be95092'};
-const isAdmin=()=>!!user&&user.toLowerCase()===ADMIN.name.toLowerCase();
+const isAdmin=()=>!!user&&user.toLowerCase()===ADMIN.name.toLowerCase()&&typeof fAuth!=='undefined'&&!!fAuth.currentUser&&fAuth.currentUser.email==='c4t4l0g@vortex.app';
 function lockInfo(a){if(!a)return null;if(a.banned)return{t:'Account banned',m:a.msg||'This account has been banned from Vortex.'};
   if(a.susp&&a.susp>Date.now()){const m=Math.ceil((a.susp-Date.now())/60000),t=m>=1440?Math.ceil(m/1440)+' day(s)':m>=60?Math.ceil(m/60)+' hour(s)':m+' min';return{t:'Account suspended',m:(a.msg||'This account is suspended.')+' About '+t+' left.'}}
   if(a.broken)return{t:'Vortex is not working',m:a.msg||'Something went wrong. Vortex is unavailable right now. Please try again later.'};return null}
-$('#aGo').onclick=async()=>{const u=$('#aU').value.trim(),p=$('#aP').value,k=u.toLowerCase(),all=users(),E=t=>{$('#aE').textContent=t};
-  if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return E('Username: 3 to 20 letters, numbers or _');
-  if(p.length<4)return E('Password must be at least 4 characters');
-  if(k===ADMIN.name.toLowerCase()){if(aMode==='up')return E('That username is taken');if(await hashPw(p,ADMIN.salt)!==ADMIN.hash)return E('Wrong username or password');return login(ADMIN.name)}
-  if(aMode==='up'){if(all[k])return E('That username is taken');if(p!==$('#aP2').value)return E('Passwords don’t match');const salt=uid();all[k]={name:u,salt,hash:await hashPw(p,salt),t:Date.now()};LS.set('vx_users',all)}
-  else{const a=all[k];if(!a||a.hash!==await hashPw(p,a.salt))return E('Wrong username or password')}
-  login(all[k].name)};
-['#aU','#aP','#aP2'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
+const errMsg=e=>({'auth/email-already-in-use':'That username is taken','auth/weak-password':'Password must be at least 6 characters','auth/operation-not-allowed':'This sign-in method is not turned on in Firebase yet','auth/invalid-email':'That email does not look right','auth/missing-email':'Type your email first','auth/unauthorized-domain':'Add ramthameen67-spec.github.io under Authorized domains in Firebase Authentication settings','auth/network-request-failed':'No internet connection','auth/too-many-requests':'Too many tries, wait a minute','permission-denied':'Firestore rules are not published yet'}[e.code]||e.message||'Something went wrong');
+$('#aGo').onclick=async()=>{const raw=$('#aU').value.trim(),p=$('#aP').value,E=t=>{$('#aE').textContent=t;$('#aE').style.color=''},btn=$('#aGo'),AD=ADMIN.name.toLowerCase();
+  E('');if(!raw)return E(aMode==='up'?'Pick a username':'Enter your email or username');if(!p)return E('Enter your password');
+  const mkdoc=(u,nl,nm,ex)=>fdb.collection('users').doc(u.uid).set(Object.assign({name:nm,nameLower:nl,created:Date.now()},ex||{}));
+  btn.disabled=true;authBusy=true;
+  try{
+    if(aMode==='up'){
+      const em=$('#aM').value.trim().toLowerCase();
+      if(!/^[A-Za-z0-9_]{3,20}$/.test(raw))throw{message:'Username: 3 to 20 letters, numbers or _'};
+      if(raw.toLowerCase()===AD)throw{message:'That username is taken'};
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))throw{message:'Enter a real email address'};
+      if(em.endsWith('@vortex.app'))throw{message:'Use your real email address'};
+      if(p.length<6)throw{message:'Password must be at least 6 characters'};
+      if(p!==$('#aP2').value)throw{message:'Passwords don’t match'};
+      const c=await fAuth.createUserWithEmailAndPassword(em,p);await mkdoc(c.user,em.split('@')[0],raw)
+    }else if(raw.includes('@')){
+      try{await fAuth.signInWithEmailAndPassword(raw.toLowerCase(),p)}catch(e){if(['auth/invalid-credential','auth/user-not-found','auth/invalid-login-credentials','auth/wrong-password'].includes(e.code))throw{message:'Wrong email or password'};throw e}
+    }else{
+      const k=raw.toLowerCase(),isAd=k===AD;
+      if(!/^[A-Za-z0-9_]{3,20}$/.test(raw))throw{message:'Wrong email, username or password'};
+      const make=async(nm,ex)=>{if(isAd&&await hashPw(p,ADMIN.salt)!==ADMIN.hash)throw{code:'auth/email-already-in-use'};const c=await fAuth.createUserWithEmailAndPassword(mail(raw),p);await mkdoc(c.user,k,nm,ex)};
+      try{await fAuth.signInWithEmailAndPassword(mail(raw),p)}
+      catch(e){if(!['auth/invalid-credential','auth/user-not-found','auth/invalid-login-credentials'].includes(e.code))throw e;
+        const la=users()[k];
+        if(isAd){try{await make(ADMIN.name)}catch(e2){throw{message:'Wrong username or password'}}}
+        else if(la&&la.hash===await hashPw(p,la.salt)){
+          if(p.length<6)throw{message:'Passwords now need 6+ characters. Please create a new account.'};
+          const pr=la.profile||{},ex={};if(pr.nick)ex.nick=pr.nick;if(pr.about)ex.about=pr.about;if(pr.pfp)ex.pfp=pr.pfp;await make(la.name,ex)}
+        else throw{message:'Wrong username or password'}}
+    }
+    await startSession(fAuth.currentUser)
+  }catch(e){E(errMsg(e))}
+  finally{btn.disabled=false;authBusy=false}};
+$('#aF').onclick=async()=>{const em=$('#aU').value.trim().toLowerCase(),e=$('#aE');
+  if(!em.includes('@')){e.style.color='';return e.textContent='Type your email in the first box, then tap Forgot password'}
+  try{await fAuth.sendPasswordResetEmail(em);e.style.color='#6EE7B7';e.textContent='If that email has an account, a reset link is on its way. Check spam too.'}catch(er){e.style.color='';e.textContent=errMsg(er)}};
+$('#aG').onclick=async()=>{const E=t=>{$('#aE').textContent=t},pr=()=>new firebase.auth.GoogleAuthProvider();E('');
+  try{await fAuth.signInWithPopup(pr())}catch(e){if(e.code==='auth/popup-blocked'){try{await fAuth.signInWithRedirect(pr())}catch(e2){E(errMsg(e2))}}else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')E(errMsg(e))}};
+['#aU','#aM','#aP','#aP2'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
 function login(name){user=name;LS.set('vx_session',name);const k='vx_chats_'+name.toLowerCase();
   if(!localStorage.getItem(k)&&localStorage.getItem('vx_chats')&&!LS.get('vx_migrated',0)){localStorage.setItem(k,localStorage.getItem('vx_chats'));LS.set('vx_migrated',1)}
   chats=LS.get(k,[]);cur=null;$('#auth').classList.remove('show');$('#pfAdm').style.display=isAdmin()?'flex':'none';renderProfile();renderSide();renderMsgs();renderUsage();enforce();setTimeout(resumeAny,700)}
-function doLogout(){if(busy&&ctrl)ctrl.abort();localStorage.removeItem('vx_session');user=null;chats=[];cur=null;$('#prof').classList.remove('show');$('#adm').classList.remove('show');$('#lockscr').classList.remove('show');renderSide();renderMsgs();$('#aU').value=$('#aP').value=$('#aP2').value='';authMode('in');$('#auth').classList.add('show')}
+function doLogout(){cloudReady=false;clearTimeout(cst);lastSent.clear();unsubU&&unsubU();unsubU=null;unsubAll&&unsubAll();unsubAll=null;udoc=null;try{fAuth.signOut()}catch{}if(busy&&ctrl)ctrl.abort();localStorage.removeItem('vx_session');user=null;chats=[];cur=null;$('#prof').classList.remove('show');$('#adm').classList.remove('show');$('#lockscr').classList.remove('show');renderSide();renderMsgs();$('#aU').value=$('#aP').value=$('#aP2').value='';authMode('in');$('#auth').classList.add('show')}
 async function signOutFlow(){if(await askConfirm('Sign out?','Sign out','Your chats stay saved on this device. Sign back in any time to see them again.'))doLogout()}
 $('#signOut').onclick=signOutFlow;$('#pfOut').onclick=signOutFlow;
 /* profile */
-const getProf=()=>{if(isAdmin())return LS.get('vx_admin_prof',{});const a=users()[(user||'').toLowerCase()];return(a&&a.profile)||{}};
-function setProf(p){if(isAdmin()){LS.set('vx_admin_prof',Object.assign(LS.get('vx_admin_prof',{}),p));return}const all=users(),k=(user||'').toLowerCase();if(all[k]){all[k].profile=Object.assign(all[k].profile||{},p);LS.set('vx_users',all)}}
+const getProf=()=>udoc||{};
+function setProf(p){if(!fbUid)return;udoc=Object.assign(udoc||{},p);fdb.collection('users').doc(fbUid).update(p).catch(e=>toast(errMsg(e)))}
 const nick=()=>getProf().nick||user||'';
 const avHTML=()=>{const p=getProf();return p.pfp?`<img src="${p.pfp}" alt="">`:esc((nick()||'?').trim().charAt(0).toUpperCase())};
 function profLine(){const p=getProf();if(!user||(!p.nick&&!p.about))return'';return`\n\nUSER PROFILE: ${p.nick?`The user wants to be called "${p.nick}". `:''}${p.about?`About them: ${p.about.replace(/\s+/g,' ').slice(0,200)}`:''}`}
@@ -1214,55 +1252,81 @@ $('#pfFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retu
   img.onerror=()=>toast('That image could not be opened');img.src=u};
 $('#pfRm').onclick=()=>{setProf({pfp:''});renderProfile();$('#pfAv').innerHTML=avHTML()};
 $('#pfSave').onclick=()=>{setProf({nick:$('#pfNick').value.trim().slice(0,24),about:$('#pfAbout').value.trim().slice(0,200)});renderProfile();renderMsgs();closeProf();toast('Profile saved')};
-$('#pfPw').onclick=async()=>{const E=(t,ok)=>{const e=$('#pfErr');e.textContent=t;e.style.color=ok?'#6EE7B7':''},all=users(),a=all[(user||'').toLowerCase()],o=$('#pfOld').value,n=$('#pfNew').value;
-  if(isAdmin())return E('The admin password can’t be changed here');
-  if(!a||a.hash!==await hashPw(o,a.salt))return E('Current password is wrong');
-  if(n.length<4)return E('New password must be at least 4 characters');
+$('#pfPw').onclick=async()=>{const E=(t,ok)=>{const e=$('#pfErr');e.textContent=t;e.style.color=ok?'#6EE7B7':''},o=$('#pfOld').value,n=$('#pfNew').value,cu=fAuth.currentUser;
+  if(!cu)return E('Not signed in');
+  if(cu.providerData[0]&&cu.providerData[0].providerId==='google.com')return E('Google accounts sign in with Google, so there is no Vortex password to change');
+  if(n.length<6)return E('New password must be at least 6 characters');
   if(n!==$('#pfNew2').value)return E('New passwords don’t match');
   if(n===o)return E('Pick a password different from the current one');
-  const salt=uid();a.salt=salt;a.hash=await hashPw(n,salt);LS.set('vx_users',all);$('#pfOld').value=$('#pfNew').value=$('#pfNew2').value='';E('Password updated',true)};
+  try{await cu.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(cu.email,o))}catch(e){return E('Current password is wrong')}
+  try{await cu.updatePassword(n);$('#pfOld').value=$('#pfNew').value=$('#pfNew2').value='';E('Password updated',true)}catch(e){E(errMsg(e))}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#prof').classList.contains('show')&&!$('#dlg').classList.contains('show'))closeProf()});
 
 
-/* ================= ADMIN + ACCOUNT STATUS ================= */
-function enforce(){if(!user||isAdmin()){$('#lockscr').classList.remove('show');return}
-  const all=users(),a=all[user.toLowerCase()];
-  if(!a){if(busy&&ctrl)ctrl.abort();doLogout();toast('This account no longer exists');return}
-  const li=lockInfo(a),el=$('#lockscr');
-  if(li){if(busy&&ctrl)ctrl.abort();$('#lkT').textContent=li.t;$('#lkM').textContent=li.m;el.classList.add('show')}else el.classList.remove('show')}
+/* ================= CLOUD + ADMIN ================= */
+const lastSent=new Map();let cst,unsubU=null,unsubAll=null,admDocs=[];
+function cj(c){const m={...c,messages:c.messages.map(x=>x.att?{...x,att:x.att.map(a=>a.data?{...a,data:undefined}:a)}:x)};
+  const rep=l=>(k,v)=>typeof v==='string'&&v.startsWith('data:')&&v.length>l?'':v;
+  let j=JSON.stringify(m,rep(600000));if(j.length>900000)j=JSON.stringify(m,rep(3000));return j.length>900000?null:j}
+function cloudSync(){if(!cloudReady||!fbUid)return;clearTimeout(cst);cst=setTimeout(async()=>{
+  const col=fdb.collection('users').doc(fbUid).collection('chats'),ids=new Set();
+  for(const c of chats){ids.add(c.id);const j=cj(c);if(j==null||lastSent.get(c.id)===j)continue;try{await col.doc(c.id).set({json:j,u:Date.now()});lastSent.set(c.id,j)}catch(e){}}
+  for(const id of [...lastSent.keys()]){if(!ids.has(id)){try{await col.doc(id).delete();lastSent.delete(id)}catch{}}}},1800)}
+async function loadCloudChats(){
+  try{const q=await fdb.collection('users').doc(fbUid).collection('chats').get(),have=new Map(chats.map(c=>[c.id,c]));
+    q.forEach(d=>{try{const j=d.data().json,c=JSON.parse(j),l=have.get(c.id);lastSent.set(d.id,j);if(!l)chats.push(c);else if((c.messages||[]).length>(l.messages||[]).length)Object.assign(l,c)}catch{}});
+    chats.sort((x,y)=>(y.t||0)-(x.t||0))}catch(e){toast('Cloud sync unavailable')}
+  cloudReady=true;renderSide();renderMsgs();cloudSync()}
+function loadScr(on,msg){const el=$('#lockscr');if(on){$('#lkT').textContent='Vortex';$('#lkM').textContent=msg||'Loading…';$('#lkOut').style.display='none';el.classList.add('show')}else{$('#lkOut').style.display='';el.classList.remove('show')}}
+function showAuth(err){loadScr(false);$('#aU').value=$('#aP').value=$('#aP2').value='';authMode('in');$('#auth').classList.add('show');$('#aE').textContent=err||''}
+async function startSession(fu){
+  loadScr(true,'Signing in…');
+  try{fbUid=fu.uid;const ref=fdb.collection('users').doc(fu.uid);let sn=await ref.get();
+    if(!sn.exists){const nm=fu.email.split('@')[0],gg=fu.providerData[0]&&fu.providerData[0].providerId==='google.com',dn=gg?String(fu.displayName||nm).replace(/[<>]/g,'').trim().slice(0,20)||nm:nm;await ref.set({name:dn,nameLower:nm,created:Date.now()});sn=await ref.get()}
+    udoc=sn.data();
+    if(udoc.deleted){try{await fAuth.signOut()}catch{}udoc=null;return showAuth('This account was deleted.')}
+    unsubU&&unsubU();unsubU=ref.onSnapshot(d=>{if(!d.exists)return;const was=udoc&&udoc.pfp;udoc=d.data();if(udoc.deleted){doLogout();toast('This account was deleted');return}renderProfile();enforce()});
+    login(udoc.name);loadScr(false);enforce();loadCloudChats()
+  }catch(e){try{await fAuth.signOut()}catch{}showAuth(errMsg(e))}}
+function enforce(){if(!user||isAdmin()||!udoc){if(user&&isAdmin())$('#lockscr').classList.remove('show');return}
+  const li=lockInfo(udoc),el=$('#lockscr');
+  if(li){if(busy&&ctrl)ctrl.abort();$('#lkT').textContent=li.t;$('#lkM').textContent=li.m;$('#lkOut').style.display='';el.classList.add('show')}else el.classList.remove('show')}
 $('#lkOut').onclick=doLogout;
-setInterval(enforce,3000);window.addEventListener('storage',enforce);document.addEventListener('visibilitychange',()=>{if(!document.hidden)enforce()});
-const admClose=()=>$('#adm').classList.remove('show');
-function admRender(){const all=users(),ks=Object.keys(all).sort(),L=$('#admL');
-  if(!ks.length){L.innerHTML='<div class="adm-e">No other accounts on this device yet.</div>';return}
-  L.innerHTML=ks.map(k=>{const a=all[k],li=lockInfo(a);
-    return `<div class="adm-r" data-k="${esc(k)}"><div class="adm-n">${esc(a.name)}${li?`<span class="adm-t">${esc(li.t)}</span>`:''}</div><div class="adm-b">
-<button data-a="edit">Edit</button><button data-a="pw">Reset password</button>
-<button data-a="susp">${a.susp&&a.susp>Date.now()?'Unsuspend':'Suspend'}</button>
-<button data-a="ban">${a.banned?'Unban':'Ban'}</button>
-<button data-a="break">${a.broken?'Fix Vortex':'Break Vortex'}</button>
-<button data-a="del" class="dg">Delete</button></div></div>`}).join('')}
-function admOpen(){if(!isAdmin())return;closeProf();admRender();$('#adm').classList.add('show')}
+setInterval(enforce,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)enforce()});
+fAuth.onAuthStateChanged(fu=>{if(authBusy)return;if(fu){if(!user)startSession(fu)}else{if(user)doLogout();else showAuth()}});
+const FV=()=>firebase.firestore.FieldValue;
+const admClose=()=>{$('#adm').classList.remove('show');unsubAll&&unsubAll();unsubAll=null};
+function admRender(){const L=$('#admL');
+  if(!admDocs.length){L.innerHTML='<div class="adm-e">No other accounts yet.</div>';return}
+  L.innerHTML=admDocs.slice().sort((x,y)=>(x.data().nameLower||'').localeCompare(y.data().nameLower||'')).map(d=>{const a=d.data(),li=lockInfo(a);
+    return `<div class="adm-r" data-id="${esc(d.id)}"><div class="adm-n">${esc(a.name||'?')}${a.deleted?'<span class="adm-t">Deleted</span>':li?`<span class="adm-t">${esc(li.t)}</span>`:''}</div><div class="adm-b">`+
+    (a.deleted?'<button data-a="restore">Restore</button>':
+    `<button data-a="edit">Edit</button><button data-a="susp">${a.susp&&a.susp>Date.now()?'Unsuspend':'Suspend'}</button><button data-a="ban">${a.banned?'Unban':'Ban'}</button><button data-a="break">${a.broken?'Fix Vortex':'Break Vortex'}</button><button data-a="del" class="dg">Delete</button>`)+'</div></div>'}).join('')}
+function admOpen(){if(!isAdmin())return;closeProf();$('#admL').innerHTML='<div class="adm-e">Loading…</div>';$('#adm').classList.add('show');unsubAll&&unsubAll();
+  unsubAll=fdb.collection('users').onSnapshot(sn=>{admDocs=sn.docs.filter(d=>(d.data().nameLower||'')!==ADMIN.name.toLowerCase());admRender()},e=>{$('#admL').innerHTML='<div class="adm-e">'+esc(errMsg(e))+'</div>'})}
 $('#pfAdm').onclick=admOpen;$('#admX').onclick=admClose;$('#adm').addEventListener('click',e=>{if(e.target===$('#adm'))admClose()});
 $('#admL').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdmin())return;
-  const k=b.closest('.adm-r').dataset.k,all=users(),a=all[k];if(!a)return;const act=b.dataset.a,sv=m=>{LS.set('vx_users',all);admRender();if(m)toast(m)};
-  if(act==='edit'){const n=await askText('Edit '+a.name,(a.profile&&a.profile.nick)||'','Save','Set the nickname shown for this account (leave empty to clear).','Nickname');if(n===null)return;a.profile=a.profile||{};a.profile.nick=n.trim().slice(0,24);const ab=await askText('About text',(a.profile.about)||'','Save','Edit the about text for this account.','About');if(ab!==null)a.profile.about=ab.trim().slice(0,200);sv('Account updated')}
-  else if(act==='pw'){const p=await askText('Reset password for '+a.name,'','Reset','Type a new password (4+ characters).','New password');if(p===null)return;if(p.length<4)return toast('Password must be at least 4 characters');a.salt=uid();a.hash=await hashPw(p,a.salt);sv('Password reset')}
-  else if(act==='susp'){if(a.susp&&a.susp>Date.now()){delete a.susp;return sv('Unsuspended')}
+  const id=b.closest('.adm-r').dataset.id,d=admDocs.find(x=>x.id===id);if(!d)return;const a=d.data(),ref=fdb.collection('users').doc(id),act=b.dataset.a;
+  const up=async(o,m)=>{try{await ref.update(o);if(m)toast(m)}catch(er){toast(errMsg(er))}};
+  if(act==='edit'){const n=await askText('Edit '+a.name,a.nick||'','Save','Nickname shown for this account (empty clears it).','Nickname');if(n===null)return;const ab=await askText('About text',a.about||'','Save','About text for this account.','About');
+    const o={nick:n.trim().slice(0,24)};if(ab!==null)o.about=ab.trim().slice(0,200);up(o,'Account updated')}
+  else if(act==='susp'){if(a.susp&&a.susp>Date.now())return up({susp:FV().delete(),msg:FV().delete()},'Unsuspended');
     const h=await askText('Suspend '+a.name,'24','Suspend','For how many hours?','Hours');if(h===null)return;const n=parseFloat(h);if(!(n>0))return toast('Enter a number of hours');
-    const m=await askText('Message (optional)','','OK','Shown to the user on the lock screen.','Message');a.susp=Date.now()+n*3600000;if(m)a.msg=m;sv('Suspended for '+n+'h')}
-  else if(act==='ban'){if(a.banned){delete a.banned;return sv('Unbanned')}
-    const m=await askText('Ban '+a.name,'','Ban','Optional message shown to the user.','Message');if(m===null)return;a.banned=true;if(m)a.msg=m;sv('Banned')}
-  else if(act==='break'){if(a.broken){delete a.broken;return sv('Vortex fixed for '+a.name)}
-    const m=await askText('Break Vortex for '+a.name,'Something went wrong. Vortex is unavailable right now. Please try again later.','Break','The fake error this user will see.','Message');if(m===null)return;a.broken=true;if(m)a.msg=m;sv('Vortex broken for '+a.name)}
-  else if(act==='del'){if(!await askConfirm('Delete '+a.name+'?','Delete','This removes the account and its chats from this device.'))return;
-    delete all[k];localStorage.removeItem('vx_chats_'+k);localStorage.removeItem('vx_use2_'+k);sv('Account deleted')}});
+    const m=await askText('Message (optional)','','OK','Shown to the user on the lock screen.','Message');up({susp:Date.now()+n*3600000,msg:m||FV().delete()},'Suspended for '+n+'h')}
+  else if(act==='ban'){if(a.banned)return up({banned:FV().delete(),msg:FV().delete()},'Unbanned');
+    const m=await askText('Ban '+a.name,'','Ban','Optional message shown to the user.','Message');if(m===null)return;up({banned:true,msg:m||FV().delete()},'Banned')}
+  else if(act==='break'){if(a.broken)return up({broken:FV().delete(),msg:FV().delete()},'Vortex fixed for '+a.name);
+    const m=await askText('Break Vortex for '+a.name,'Something went wrong. Vortex is unavailable right now. Please try again later.','Break','The fake error this user will see.','Message');if(m===null)return;up({broken:true,msg:m||FV().delete()},'Vortex broken for '+a.name)}
+  else if(act==='del'){if(!await askConfirm('Delete '+a.name+'?','Delete','This wipes their chats and locks them out for good. You can restore the account later, but not the chats.'))return;
+    try{const q=await ref.collection('chats').get();for(let i=0;i<q.docs.length;i+=400){const w=fdb.batch();q.docs.slice(i,i+400).forEach(x=>w.delete(x.ref));await w.commit()}}catch(er){}
+    up({deleted:true},'Account deleted')}
+  else if(act==='restore')up({deleted:FV().delete()},'Account restored')});
 
 /* ================= INIT ================= */
 $('#fav').href=LOGO;
 if(innerWidth<900)document.body.classList.remove('side-open');
 hydrate();paintPills();paintKey();renderSide();renderMsgs();renderPend();checkAll();
-{const ses=LS.get('vx_session',null),isA=ses&&String(ses).toLowerCase()===ADMIN.name.toLowerCase(),a=ses&&users()[String(ses).toLowerCase()];if(isA)login(ADMIN.name);else if(a)login(a.name);else{authMode(Object.keys(users()).length?'in':'up');$('#auth').classList.add('show')}}
+loadScr(true,'Loading…');
 </script>
 </body>
 </html>
