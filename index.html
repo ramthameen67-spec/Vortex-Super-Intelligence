@@ -1186,11 +1186,11 @@ let aMode='in';
 function authMode(m){aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent='';$('#aM').style.display=i?'none':'block';$('#aF').style.display=i?'block':'none';$('#aU').placeholder=i?'Email or username':'Username';$('#aU').autocomplete=i?'username':'nickname';$('#aSw').style.display='none'}
 $('#aSw').onclick=()=>authMode(aMode==='in'?'up':'in');
 const ADMIN={name:'C4T4L0G',salt:'c4t4l0g-vx',hash:'4c64bc285549565ab0efbe3bf928d324915852a958a529b8dc407a414be95092'};
-const isAdmin=()=>!!user&&user.toLowerCase()===ADMIN.name.toLowerCase()&&typeof fAuth!=='undefined'&&!!fAuth.currentUser&&fAuth.currentUser.email==='c4t4l0g@vortex.app';
+const isAdmin=()=>{if(!user||typeof fAuth==='undefined'||!fAuth.currentUser)return false;const c=fAuth.currentUser;return c.email==='ramthameen67@gmail.com'&&c.emailVerified===true};
 function lockInfo(a){if(!a)return null;if(a.banned)return{t:'Account banned',m:a.msg||'This account has been banned from Vortex.'};
   if(a.susp&&a.susp>Date.now()){const m=Math.ceil((a.susp-Date.now())/60000),t=m>=1440?Math.ceil(m/1440)+' day(s)':m>=60?Math.ceil(m/60)+' hour(s)':m+' min';return{t:'Account suspended',m:(a.msg||'This account is suspended.')+' About '+t+' left.'}}
   if(a.broken)return{t:'Vortex is not working',m:a.msg||'Something went wrong. Vortex is unavailable right now. Please try again later.'};return null}
-const errMsg=e=>({'auth/email-already-in-use':'That username is taken','auth/weak-password':'Password must be at least 6 characters','auth/operation-not-allowed':'This sign-in method is not turned on in Firebase yet','auth/invalid-email':'That email does not look right','auth/missing-email':'Type your email first','auth/unauthorized-domain':'Add ramthameen67-spec.github.io under Authorized domains in Firebase Authentication settings','auth/network-request-failed':'No internet connection','auth/too-many-requests':'Too many tries, wait a minute','permission-denied':'Firestore rules are not published yet'}[e.code]||e.message||'Something went wrong');
+const errMsg=e=>({'auth/email-already-in-use':'That username is taken','auth/weak-password':'Password must be at least 6 characters','auth/operation-not-allowed':'This sign-in method is not turned on in Firebase yet','auth/invalid-email':'That email does not look right','auth/missing-email':'Type your email first','auth/unauthorized-domain':'Add ramthameen67-spec.github.io under Authorized domains in Firebase Authentication settings','auth/network-request-failed':'No internet connection','auth/too-many-requests':'Too many tries, wait a minute','permission-denied':'Firestore rules are not published yet','auth/popup-blocked':'Popup was blocked. Allow popups for this site, or open it in Chrome','auth/web-storage-unsupported':'Your browser blocks storage. Turn off private mode / allow cookies','auth/operation-not-supported-in-this-environment':'Open this site in Chrome or Safari, not inside another app','auth/internal-error':'Firebase internal error. Check that the provider is enabled and the domain is authorized','auth/invalid-api-key':'Invalid Firebase API key','auth/app-not-authorized':'This app is not authorized for this Firebase project','auth/user-disabled':'This account is disabled'}[e.code]||((e.code?e.code+': ':'')+(e.message||'Something went wrong')));
 $('#aGo').onclick=async()=>{const raw=$('#aU').value.trim(),p=$('#aP').value,E=t=>{$('#aE').textContent=t;$('#aE').style.color=''},btn=$('#aGo'),AD=ADMIN.name.toLowerCase();
   E('');if(!raw)return E(aMode==='up'?'Pick a username':'Enter your email or username');if(!p)return E('Enter your password');
   const mkdoc=(u,nl,nm,ex)=>fdb.collection('users').doc(u.uid).set(Object.assign({name:nm,nameLower:nl,created:Date.now()},ex||{}));
@@ -1230,10 +1230,11 @@ $('#aF').onclick=async()=>{const em=$('#aU').value.trim().toLowerCase(),e=$('#aE
 let isGuestSess=false;
 $('#aGuest').onclick=()=>{isGuestSess=true;fbUid=null;cloudReady=false;udoc={name:'Guest'};login('Guest');toast('Guest mode: your chats stay on this device only')};
 const social=(sel,mk)=>{$(sel).onclick=async()=>{const E=t=>{$('#aE').style.color='';$('#aE').textContent=t},pr=()=>{const p=mk();return p};E('');
-  try{await fAuth.signInWithPopup(pr())}catch(e){if(e.code==='auth/popup-blocked'){try{await fAuth.signInWithRedirect(pr())}catch(e2){E(errMsg(e2))}}
+  try{await fAuth.signInWithPopup(pr())}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){try{await fAuth.signInWithRedirect(pr())}catch(e2){E(errMsg(e2))}}
     else if(e.code==='auth/account-exists-with-different-credential')E('That email already has an account with another sign-in method. Use that method instead.');
     else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')E(errMsg(e))}}};
-social('#aG',()=>new firebase.auth.GoogleAuthProvider());
+fAuth.getRedirectResult().catch(e=>{if(e&&e.code&&e.code!=='auth/no-auth-event'){$('#aE').style.color='';$('#aE').textContent=errMsg(e)}});
+social('#aG',()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p});
 social('#aH',()=>{const p=new firebase.auth.GithubAuthProvider();p.addScope('user:email');return p});
 ['#aU','#aM','#aP','#aP2'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
 function login(name){user=name;LS.set('vx_session',name);const k='vx_chats_'+name.toLowerCase();
@@ -1311,7 +1312,7 @@ function admRender(){const L=$('#admL');
     (a.deleted?'<button data-a="restore">Restore</button>':
     `<button data-a="edit">Edit</button><button data-a="susp">${a.susp&&a.susp>Date.now()?'Unsuspend':'Suspend'}</button><button data-a="ban">${a.banned?'Unban':'Ban'}</button><button data-a="break">${a.broken?'Fix Vortex':'Break Vortex'}</button><button data-a="del" class="dg">Delete</button>`)+'</div></div>'}).join('')}
 function admOpen(){if(!isAdmin())return;closeProf();$('#admL').innerHTML='<div class="adm-e">Loading…</div>';$('#adm').classList.add('show');unsubAll&&unsubAll();
-  unsubAll=fdb.collection('users').onSnapshot(sn=>{admDocs=sn.docs.filter(d=>(d.data().nameLower||'')!==ADMIN.name.toLowerCase());admRender()},e=>{$('#admL').innerHTML='<div class="adm-e">'+esc(errMsg(e))+'</div>'})}
+  unsubAll=fdb.collection('users').onSnapshot(sn=>{admDocs=sn.docs.filter(d=>d.id!==fbUid);admRender()},e=>{$('#admL').innerHTML='<div class="adm-e">'+esc(errMsg(e))+'</div>'})}
 $('#pfAdm').onclick=admOpen;$('#admX').onclick=admClose;$('#adm').addEventListener('click',e=>{if(e.target===$('#adm'))admClose()});
 $('#admL').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!isAdmin())return;
   const id=b.closest('.adm-r').dataset.id,d=admDocs.find(x=>x.id===id);if(!d)return;const a=d.data(),ref=fdb.collection('users').doc(id),act=b.dataset.a;
