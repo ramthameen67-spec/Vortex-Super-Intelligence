@@ -369,6 +369,35 @@ body.focus .top,body.focus .foot{display:none}
 .adm-gl button{height:38px;border-radius:12px;border:1px solid var(--line2);color:var(--t);font-size:12.5px;font-weight:600}
 .adm-gl button:hover{background:rgba(182,138,255,.14)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* saved accounts */
+.asv{width:100%;display:none;flex-direction:column;gap:8px;text-align:left}
+.asv-t{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;padding-left:4px}
+.asv-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid var(--line2);background:rgba(182,138,255,.07);cursor:pointer;transition:background .15s,border-color .15s}
+.asv-r:hover,.asv-r:active{background:rgba(182,138,255,.16);border-color:rgba(182,138,255,.5)}
+.asv-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.asv-n{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asv-n small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.asv-x{width:32px;height:32px;border-radius:10px;color:var(--faint);display:grid;place-items:center;flex:none}.asv-x:hover{background:rgba(255,122,136,.15);color:#ff8a96}
+.asv-or{color:var(--faint);font-size:12.5px;text-align:center;margin:2px 0 0}
+.arem{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);align-self:flex-start;cursor:pointer;padding-left:2px}
+.acard .arem input{width:18px;height:18px;padding:0;accent-color:var(--p);flex:none}
+/* admin inline box */
+#admSel{display:none;border:1px solid var(--line2);border-radius:16px;background:rgba(182,138,255,.1);padding:14px;text-align:left;color:var(--t)}
+#admSel.on{display:block}
+.ib-t{font-size:16px;font-weight:600;margin-bottom:4px}
+.ib-m{font-size:13.5px;color:var(--mut);line-height:1.45;margin-bottom:8px;white-space:pre-wrap}
+#admSel input.ib-i{width:100%;margin-top:4px}
+.ib-b{display:flex;gap:8px;margin-top:10px}
+.ib-b button{flex:1;height:42px;border-radius:12px;border:1px solid var(--line2);color:var(--t);font-weight:600;font-size:14.5px}
+.ib-b .ib-y{background:var(--grad);border-color:transparent}
+.ib-b .ib-y.danger{background:linear-gradient(135deg,#ef4444,#be123c)}
+.ib-l{display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto;margin-top:6px}
+.ib-o{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid transparent;color:var(--t);font-size:14.5px}
+.ib-o:hover{background:rgba(182,138,255,.14)}.ib-o.on{border-color:var(--v);background:rgba(182,138,255,.2)}
+/* model folders */
+.mfi{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(182,138,255,.12);flex:none}
+.mi.mb{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;margin-bottom:4px}
+.mi.mb .nm{font-size:15px}
+.mi .rot{display:inline-grid}
 </style>
 </head>
 <body class="side-open">
@@ -505,7 +534,7 @@ body.focus .top,body.focus .foot{display:none}
 <div class="dlg adm" id="adm"><div class="dlg-c"><div class="pf-h"><span>Admin panel</span><button id="admX" aria-label="Close"><i data-i="x" data-s="18"></i></button></div><div class="adm-st" id="admSt"></div><input id="admQ" class="adm-q" type="search" placeholder="Search accounts"><div class="adm-f" id="admF"><button data-f="all" class="on">All</button><button data-f="susp">Suspended</button><button data-f="ban">Banned</button><button data-f="adm">Admins</button></div><div id="admL"></div><div class="adm-bar" id="admBar"><div class="adm-sel" id="admSel"></div><div class="adm-dur"><input id="admN" type="number" inputmode="decimal" min="1" value="1" placeholder="Time"><select id="admU"><option value="1000">Sec</option><option value="60000">Min</option><option value="3600000" selected>Hour</option><option value="86400000">Day</option></select></div><input id="admM" type="text" maxlength="200" placeholder="Message to user (optional)"><div class="adm-act"><button data-x="susp">Suspend</button><button data-x="unsusp">Unsuspend</button><button data-x="ban" class="dg">Ban</button><button data-x="unban">Unban</button></div><div class="adm-act own"><button data-x="promote">Make admin</button><button data-x="demote">Remove admin</button></div><button class="adm-more" data-x="more">More actions ▾</button><div class="adm-act x3" id="admMore"><button data-x="warn">Warn</button><button data-x="mute">Mute</button><button data-x="unmute">Unmute</button><button data-x="slow">Slow mode</button><button data-x="unslow">Slow off</button><button data-x="kick">Kick</button><button data-x="badge">Set badge</button><button data-x="unbadge">Clear badge</button><button data-x="wipe" class="dg">Clear chats</button><button data-x="tmute">Timed mute</button><button data-x="cap">Daily cap</button><button data-x="uncap">Remove cap</button><button data-x="lockm">Lock model</button><button data-x="unlockm">Unlock model</button><button data-x="noimg">Block images</button><button data-x="okimg">Allow images</button><button data-x="resetp">Reset profile</button><button data-x="cid">Copy ID</button></div><div class="adm-gl own" id="admGl"><button data-g="bwarn">Announce all</button><button data-g="bkick">Kick all</button><button data-g="bmute">Mute all</button><button data-g="bunmute">Unmute all</button><button data-g="bslow">Slow all</button><button data-g="csv">Export CSV</button></div></div></div></div>
 <div class="lockscr" id="lockscr"><span class="logo" style="width:64px;height:64px"></span><h2 id="lkT"></h2><p id="lkM"></p><button class="b2" id="lkOut">Sign out</button></div>
 <div class="auth" id="auth"><div class="acard"><span class="logo" style="width:64px;height:64px"></span><h2 id="aT">Welcome to Vortex</h2><p id="aS"></p>
-<input id="aU" placeholder="Username" autocomplete="username" maxlength="60" autocapitalize="none"><input id="aM" type="email" placeholder="Email" autocomplete="email" autocapitalize="none" style="display:none"><input id="aP" type="password" placeholder="Password"><input id="aP2" type="password" placeholder="Confirm password">
+<div class="asv" id="aSaved"></div><input id="aU" placeholder="Username" autocomplete="username" maxlength="60" autocapitalize="none"><input id="aM" type="email" placeholder="Email" autocomplete="email" autocapitalize="none" style="display:none"><input id="aP" type="password" placeholder="Password"><input id="aP2" type="password" placeholder="Confirm password"><label class="arem"><input type="checkbox" id="aRem" checked><span>Save this account on this device</span></label>
 <div class="aerr" id="aE"></div><button class="b2 pri" id="aGo">Sign in</button><button class="b2" id="aG">Continue with Google</button><button class="b2" id="aH">Continue with GitHub</button><button class="b2" id="aGuest">Continue as Guest</button><button class="alink" id="aF">Forgot password?</button><button class="alink" id="aSw"></button></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1095,14 +1124,23 @@ function pop(id,btn){
 }
 function closePops(){document.querySelectorAll('.pop').forEach(p=>p.classList.remove('show'));document.querySelectorAll('.pill.open').forEach(p=>p.classList.remove('open'))}
 $('#plusBtn').onclick=e=>{e.stopPropagation();pop('#popPlus')};
-$('#modelBtn').onclick=e=>{e.stopPropagation();renderModels();pop('#popModel',e.currentTarget)};
+$('#modelBtn').onclick=e=>{e.stopPropagation();mFold=null;renderModels();pop('#popModel',e.currentTarget)};
 $('#effBtn').onclick=e=>{e.stopPropagation();pop('#popEffort',e.currentTarget)};
 $('#popPlus').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;closePops();
   if(b.dataset.p==='file')$('#fileIn').click();else if(b.dataset.p==='cam')$('#camIn').click();else if(b.dataset.p==='web'){ui.web=!ui.web;LS.set('vx_ui',ui);renderPend();toast(ui.web?'Web search on':'Web search off')}else if(b.dataset.p==='img'){imageMode=true;renderPend();input.focus()}else openSettings()};
+const FOLDERS=[{k:'gemini',name:'Gemini',p:'gemini',col:'#1677FF'},{k:'groq',name:'Groq',p:'groq',col:'#B68AFF'},{k:'admin',name:'Admin',p:'or',col:'#2DD4BF',adminOnly:true}];
+let mFold=null;
 function renderModels(){
-  $('#popModel').innerHTML=MODELS.filter(m=>!m.adminOnly||canAdm()).map(m=>`<button class="mi ${m.id===ui.model?'on':''}" data-m="${m.id}"><span class="pd" style="background:${pcol(m)}"></span><div class="tx"><div class="nm">${m.name}</div><div class="sb">${m.sub}</div></div>${m.id===ui.model?`<span class="ck">${ic('check',18)}</span>`:''}</button>`).join('');
+  const pm=$('#popModel'),cur=MODEL();
+  if(!mFold){
+    pm.innerHTML=FOLDERS.filter(f=>!f.adminOnly||canAdm()).map(f=>{const n=MODELS.filter(m=>m.p===f.p).length,on=cur.p===f.p;
+      return `<button class="mi ${on?'on':''}" data-f="${f.k}"><span class="mfi" style="color:${f.col}">${ic('folder',20)}</span><div class="tx"><div class="nm">${f.name}</div><div class="sb">${n} model${n===1?'':'s'}${on?' · '+esc(cur.name):''}</div></div><span class="ck rot" style="transform:rotate(-90deg);color:var(--faint)">${ic('chev',16)}</span></button>`}).join('');
+    return}
+  const f=FOLDERS.find(x=>x.k===mFold)||FOLDERS[0];
+  pm.innerHTML=`<button class="mi mb" data-back="1"><span class="mfi rot" style="transform:rotate(90deg)">${ic('chev',16)}</span><div class="tx"><div class="nm">${f.name}</div></div></button>`+
+    MODELS.filter(m=>m.p===f.p&&(!m.adminOnly||canAdm())).map(m=>`<button class="mi ${m.id===ui.model?'on':''}" data-m="${m.id}"><span class="pd" style="background:${pcol(m)}"></span><div class="tx"><div class="nm">${m.name}</div><div class="sb">${m.sub}</div></div>${m.id===ui.model?`<span class="ck">${ic('check',18)}</span>`:''}</button>`).join('');
 }
-$('#popModel').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(FORCE_MODEL){toast('An admin locked your model');closePops();return}{const mm=MODELS.find(x=>x.id===b.dataset.m);if(mm&&mm.adminOnly&&!canAdm()){closePops();return}}ui.model=b.dataset.m;LS.set('vx_ui',ui);paintPills();paintKey();closePops()};
+$('#popModel').onclick=e=>{const fb=e.target.closest('[data-f]');if(fb){e.stopPropagation();mFold=fb.dataset.f;renderModels();return}if(e.target.closest('[data-back]')){e.stopPropagation();mFold=null;renderModels();return}const b=e.target.closest('[data-m]');if(!b)return;if(FORCE_MODEL){toast('An admin locked your model');closePops();return}{const mm=MODELS.find(x=>x.id===b.dataset.m);if(mm&&mm.adminOnly&&!canAdm()){closePops();return}}ui.model=b.dataset.m;LS.set('vx_ui',ui);paintPills();paintKey();closePops()};
 function paintPills(){
   const m=MODEL();
   $('#modelLbl').innerHTML=`<span class="pre">Vortex </span>${m.name.replace('Vortex ','')}`;
@@ -1233,14 +1271,28 @@ function renderUsage(){const el=$('#usage');if(!el||!user)return;const u=getUse(
   $('#uPct').textContent=tot+'%';$('#uFill').style.width=tot+'%';el.classList.toggle('hi',tot>=80);
   $('#uHint').innerHTML=`<div><b>Gemini</b> ${gr} request${gr===1?'':'s'} and ${fmtK(gt)} tokens today`+(gm?`. Busiest: ${esc(nm(gm))} at ${Math.min(100,Math.round(gp))}% of ${gl}/day.`:'.')+` Resets midnight Pacific.</div><div><b>Groq</b> `+(rp==null?(qr?`${qr} request${qr===1?'':'s'} and ${fmtK(qt)} tokens today. Groq did not share its live limit with this browser.`:'not used yet.'):`${Math.round(rp)}% of its daily limit (${esc(nm(rm))}), read live from Groq.`)+`</div>`}
 setInterval(renderUsage,60000);
-function sheet(title,opts,val){return new Promise(res=>{const sh=$('#sheet');$('#shT').textContent=title;
+let ibDone=null;
+function admInline(o){return new Promise(res=>{if(ibDone)ibDone();const b=$('#admSel');
+  b.innerHTML=`<div class="ib-t">${esc(o.title)}</div>${o.msg?`<div class="ib-m">${esc(o.msg)}</div>`:''}${o.input?`<input class="ib-i" type="text" maxlength="200" placeholder="${esc(o.ph||'')}" value="${esc(o.val||'')}">`:''}<div class="ib-b"><button class="ib-n" type="button">Cancel</button><button class="ib-y${o.danger?' danger':''}" type="button">${esc(o.ok)}</button></div>`;
+  b.classList.add('on');const i=b.querySelector('.ib-i'),y=b.querySelector('.ib-y'),n=b.querySelector('.ib-n');
+  const done=v=>{ibDone=null;b.classList.remove('on');b.innerHTML='';res(v)};ibDone=()=>done(o.input?null:false);
+  y.onclick=()=>done(o.input?i.value:true);n.onclick=()=>done(o.input?null:false);
+  if(i){i.onkeydown=e=>{if(e.key==='Enter')y.click();else if(e.key==='Escape')n.click()};setTimeout(()=>{i.focus();i.select()},60)}
+  setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),40)})}
+function admSheet(title,opts,val){return new Promise(res=>{if(ibDone)ibDone();const b=$('#admSel');
+  b.innerHTML=`<div class="ib-t">${esc(title)}</div><div class="ib-l">${opts.map((o,i)=>`<button type="button" class="ib-o${String(o.v)===String(val)?' on':''}" data-i="${i}">${esc(o.t)}</button>`).join('')}</div><div class="ib-b"><button class="ib-n" type="button">Cancel</button></div>`;
+  b.classList.add('on');const done=v=>{ibDone=null;b.classList.remove('on');b.innerHTML='';res(v)};ibDone=()=>done(null);
+  b.querySelector('.ib-n').onclick=()=>done(null);
+  b.querySelector('.ib-l').onclick=e=>{const o=e.target.closest('.ib-o');if(o)done(opts[+o.dataset.i].v)};
+  setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),40)})}
+function sheet(title,opts,val){if($('#adm').classList.contains('show'))return admSheet(title,opts,val);return new Promise(res=>{const sh=$('#sheet');$('#shT').textContent=title;
   $('#shL').innerHTML=opts.map((o,i)=>`<button class="sh-o${String(o.v)===String(val)?' on':''}" data-i="${i}"><span>${esc(o.t)}</span><span class="rd"></span></button>`).join('');sh.classList.add('show');
   const done=v=>{sh.classList.remove('show');sh.onclick=null;document.removeEventListener('keydown',kd);res(v)};const kd=e=>{if(e.key==='Escape')done(null)};document.addEventListener('keydown',kd);
   sh.onclick=e=>{const b=e.target.closest('.sh-o');if(b)done(opts[+b.dataset.i].v);else if(e.target===sh)done(null)}})}
 function syncDD(){document.querySelectorAll('select[data-dd]').forEach(x=>{const b=x.nextElementSibling;if(b&&b.classList.contains('dd'))b.firstElementChild.textContent=(x.options[x.selectedIndex]||{}).text||''})}
 function enhanceSelects(){document.querySelectorAll('select:not([data-dd])').forEach(x=>{x.dataset.dd=1;x.style.display='none';const b=document.createElement('button');b.type='button';b.className='dd';b.innerHTML='<span></span>'+ic('down',16);x.after(b);
   b.onclick=async()=>{const lab=(x.closest('.fld')?.querySelector('label')?.textContent||'Choose').replace(/\(.*\)/,'').trim();const v=await sheet(lab,[...x.options].map(o=>({v:o.value,t:o.text})),x.value);if(v!=null){x.value=v;x.dispatchEvent(new Event('change',{bubbles:true}));syncDD()}}});syncDD()}
-function dlg(o){return new Promise(res=>{const d=$('#dlg'),i=$('#dgI'),y=$('#dgYes'),n=$('#dgNo');$('#dgT').textContent=o.title;$('#dgM').textContent=o.msg||'';i.style.display=o.input?'block':'none';i.value=o.val||'';i.placeholder=o.ph||'';y.textContent=o.ok;y.classList.toggle('danger',!!o.danger);d.classList.add('show');if(o.input)setTimeout(()=>{i.focus();i.select()},60);
+function dlg(o){if($('#adm').classList.contains('show'))return admInline(o);return new Promise(res=>{const d=$('#dlg'),i=$('#dgI'),y=$('#dgYes'),n=$('#dgNo');$('#dgT').textContent=o.title;$('#dgM').textContent=o.msg||'';i.style.display=o.input?'block':'none';i.value=o.val||'';i.placeholder=o.ph||'';y.textContent=o.ok;y.classList.toggle('danger',!!o.danger);d.classList.add('show');if(o.input)setTimeout(()=>{i.focus();i.select()},60);
   const done=v=>{d.classList.remove('show');y.onclick=n.onclick=d.onclick=i.onkeydown=null;res(v)};y.onclick=()=>done(o.input?i.value:true);n.onclick=()=>done(o.input?null:false);d.onclick=e=>{if(e.target===d)n.click()};i.onkeydown=e=>{if(e.key==='Enter')y.click();else if(e.key==='Escape')n.click()}})}
 const askText=(title,val,ok='Save',msg='',ph='')=>dlg({title,val,ok,msg,ph,input:true}),askConfirm=(title,ok='Delete',msg='')=>dlg({title,ok,msg,danger:true});
 function applyLook(){const [p,b,v]=THEMES[settings.theme]||THEMES.purple,r=document.documentElement.style;r.setProperty('--p',p);r.setProperty('--b',b);r.setProperty('--v',v);r.setProperty('--grad',`linear-gradient(135deg,${p} 0%,${b} 100%)`);r.setProperty('--flow',`linear-gradient(90deg,${p},${b},${v},${p}) 0 0/200% 100%`);r.setProperty('--fs',settings.fs);applyFxLook();renderMsgs();renderCnt()}
@@ -1276,10 +1328,11 @@ function fxStart(){
   const cv=fxCv=document.createElement('canvas');cv.id='fxcv';document.querySelector('.app').prepend(cv);
   const x=cv.getContext('2d'),col=getComputedStyle(document.documentElement).getPropertyValue('--v').trim()||'#B68AFF';
   let W=0,H=0,D=1,S=[],sh=null;
-  fxRs=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(innerWidth*D);H=cv.height=Math.round(innerHeight*D);const n=innerWidth<700?55:110;S=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,p:Math.random()*6.28}))};
+  fxRs=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(innerWidth*D);H=cv.height=Math.round(innerHeight*D);const n=innerWidth<700?110:220,R=Math.hypot(W,H)/2;S=Array.from({length:n},()=>({r:Math.sqrt(Math.random())*R,a:Math.random()*6.2832,z:Math.random()*.9+.1,p:Math.random()*6.28}))};
   fxRs();addEventListener('resize',fxRs);
-  const f=t=>{fxRaf=requestAnimationFrame(f);if(document.hidden)return;x.clearRect(0,0,W,H);x.fillStyle=col;x.strokeStyle=col;
-    for(const s of S){s.y+=s.z*.18*D;if(s.y>H)s.y=0;const px=s.x+(fxMouse.x-.5)*s.z*30*D;x.globalAlpha=.25+.6*s.z*(.5+.5*Math.sin(t/900+s.p));x.beginPath();x.arc(px,s.y,s.z*1.6*D,0,6.283);x.fill()}
+  let last=performance.now();
+  const f=t=>{fxRaf=requestAnimationFrame(f);if(document.hidden){last=t;return}const dt=Math.min(64,t-last);last=t;x.clearRect(0,0,W,H);x.fillStyle=col;x.strokeStyle=col;
+    for(const s of S){s.a+=dt*(.0001+s.z*.0001);const px=W/2+Math.cos(s.a)*s.r+(fxMouse.x-.5)*s.z*30*D,py=H/2+Math.sin(s.a)*s.r+(fxMouse.y-.5)*s.z*20*D;x.globalAlpha=.25+.6*s.z*(.5+.5*Math.sin(t/900+s.p));x.beginPath();x.arc(px,py,s.z*1.6*D,0,6.283);x.fill()}
     if(!sh&&Math.random()<.004)sh={x:Math.random()*W*.8,y:Math.random()*H*.4,l:0};
     if(sh){sh.l+=14*D;const hx=sh.x+sh.l,hy=sh.y+sh.l*.5;x.globalAlpha=Math.max(0,1-sh.l/(300*D));x.lineWidth=1.6*D;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx-60*D,hy-30*D);x.stroke();if(sh.l>300*D)sh=null}
     x.globalAlpha=1};
@@ -1339,7 +1392,7 @@ let udoc=null,fbUid=null,cloudReady=false,authBusy=false,kickBase=0,lastMsgT=0;
 const users=()=>LS.get('vx_users',{});
 async function hashPw(p,salt){const d=new TextEncoder().encode(salt+':'+p);try{const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(const b of d)h=((h<<5)+h+b)|0;return 'f'+(h>>>0).toString(16)}}
 let aMode='in';
-function authMode(m){aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent='';$('#aM').style.display=i?'none':'block';$('#aF').style.display=i?'block':'none';$('#aU').placeholder=i?'Email or username':'Username';$('#aU').autocomplete=i?'username':'nickname';$('#aSw').style.display='none'}
+function authMode(m){aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent='';$('#aM').style.display=i?'none':'block';$('#aF').style.display=i?'block':'none';$('#aU').placeholder=i?'Email or username':'Username';$('#aU').autocomplete=i?'username':'nickname';$('#aSw').style.display='block';renderSaved()}
 $('#aSw').onclick=()=>authMode(aMode==='in'?'up':'in');
 const ADMIN={name:'C4T4L0G',salt:'c4t4l0g-vx',hash:'4c64bc285549565ab0efbe3bf928d324915852a958a529b8dc407a414be95092'};
 const isOwner=()=>{if(!user||typeof fAuth==='undefined'||!fAuth.currentUser)return false;const c=fAuth.currentUser;return c.email==='ramthameen67@gmail.com'&&c.emailVerified===true};
@@ -1352,7 +1405,7 @@ const errMsg=e=>({'auth/email-already-in-use':'That username is taken','auth/wea
 $('#aGo').onclick=async()=>{const raw=$('#aU').value.trim(),p=$('#aP').value,E=t=>{$('#aE').textContent=t;$('#aE').style.color=''},btn=$('#aGo'),AD=ADMIN.name.toLowerCase();
   E('');if(!raw)return E(aMode==='up'?'Pick a username':'Enter your email or username');if(!p)return E('Enter your password');
   const mkdoc=(u,nl,nm,ex)=>fdb.collection('users').doc(u.uid).set(Object.assign({name:nm,nameLower:nl,created:Date.now()},ex||{}));
-  btn.disabled=true;authBusy=true;
+  btn.disabled=true;authBusy=true;const svU=aMode==='up'?$('#aM').value.trim().toLowerCase():raw,svR=$('#aRem').checked;
   try{
     if(aMode==='up'){
       const em=$('#aM').value.trim().toLowerCase();
@@ -1379,7 +1432,8 @@ $('#aGo').onclick=async()=>{const raw=$('#aU').value.trim(),p=$('#aP').value,E=t
           const pr=la.profile||{},ex={};if(pr.nick)ex.nick=pr.nick;if(pr.about)ex.about=pr.about;if(pr.pfp)ex.pfp=pr.pfp;await make(la.name,ex)}
         else throw{message:'Wrong username or password'}}
     }
-    await startSession(fAuth.currentUser)
+    await startSession(fAuth.currentUser);
+    if(svR&&user&&!isGuestSess)svSave(svU,(udoc&&udoc.name)||raw,p).catch(()=>{})
   }catch(e){E(errMsg(e))}
   finally{btn.disabled=false;authBusy=false}};
 $('#aF').onclick=async()=>{const em=$('#aU').value.trim().toLowerCase(),e=$('#aE');
@@ -1394,6 +1448,25 @@ const social=(sel,mk)=>{$(sel).onclick=async()=>{const E=t=>{$('#aE').style.colo
 fAuth.getRedirectResult().catch(e=>{if(e&&e.code&&e.code!=='auth/no-auth-event'){$('#aE').style.color='';$('#aE').textContent=errMsg(e)}});
 social('#aG',()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return p});
 social('#aH',()=>{const p=new firebase.auth.GithubAuthProvider();p.addScope('user:email');return p});
+/* ===== saved accounts (Roblox-style quick sign-in) ===== */
+const SV_KEY='vx_saved',svList=()=>LS.get(SV_KEY,[]);
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function svKey(){try{let k=await idbGet('vxkey');if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await idbPut('vxkey',k)}return k}catch{return null}}
+async function svEnc(p){try{const k=await svKey();if(!k)return null;const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(p)))}catch{return null}}
+async function svDec(t){try{const k=await svKey();if(!k||!t)return null;const [i,c]=t.split('.');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(i)},k,unb64(c)))}catch{return null}}
+async function svSave(u,name,p){const enc=await svEnc(p);const l=svList().filter(x=>x.u.toLowerCase()!==u.toLowerCase());l.unshift({u,name,enc,t:Date.now()});LS.set(SV_KEY,l.slice(0,6))}
+function renderSaved(){const box=$('#aSaved');if(!box)return;const l=svList();
+  if(aMode!=='in'||!l.length){box.style.display='none';box.innerHTML='';return}
+  const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+  box.style.display='flex';
+  box.innerHTML='<div class="asv-t">Saved accounts</div>'+l.map((a,i)=>{const nm=a.name||a.u;return `<div class="asv-r" data-i="${i}"><span class="asv-av" style="background:hsl(${hue(nm)} 65% 46%)">${esc(nm.charAt(0).toUpperCase())}</span><div class="asv-n">${esc(nm)}<small>${a.enc?'Tap to sign in':'Tap to enter password'}</small></div><button class="asv-x" data-x="${i}" aria-label="Remove saved account">${ic('x',16)}</button></div>`}).join('')+'<div class="asv-or">or use another account</div>'}
+$('#aSaved').onclick=async e=>{const l=svList(),x=e.target.closest('[data-x]');
+  if(x){e.stopPropagation();l.splice(+x.dataset.x,1);LS.set(SV_KEY,l);renderSaved();return}
+  const r=e.target.closest('.asv-r');if(!r)return;const a=l[+r.dataset.i];if(!a)return;
+  $('#aU').value=a.u;const p=await svDec(a.enc);
+  if(p){$('#aP').value=p;$('#aRem').checked=true;$('#aGo').click()}
+  else{$('#aP').value='';$('#aP').focus();$('#aE').style.color='';$('#aE').textContent='Enter the password for '+(a.name||a.u)+' to sign in'}};
+renderSaved();
 ['#aU','#aM','#aP','#aP2'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')$('#aGo').click()}));
 function login(name){user=name;LS.set('vx_session',name);const k='vx_chats_'+name.toLowerCase();
   if(!localStorage.getItem(k)&&localStorage.getItem('vx_chats')&&!LS.get('vx_migrated',0)){localStorage.setItem(k,localStorage.getItem('vx_chats'));LS.set('vx_migrated',1)}
@@ -1471,11 +1544,10 @@ $('#lkOut').onclick=doLogout;
 setInterval(enforce,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)enforce()});
 fAuth.onAuthStateChanged(fu=>{if(authBusy)return;if(fu){if(!user)startSession(fu)}else{if(user)doLogout();else showAuth()}});
 const FV=()=>firebase.firestore.FieldValue;
-const admClose=()=>{$('#adm').classList.remove('show');unsubAll&&unsubAll();unsubAll=null};
+const admClose=()=>{ibDone&&ibDone();$('#adm').classList.remove('show');unsubAll&&unsubAll();unsubAll=null};
 let admSelId=null,admFilter='all',admQuery='';
 function admBarPaint(){const d=admDocs.find(x=>x.id===admSelId);
-  $('#admSel').innerHTML=d?'Selected: <b>'+esc(d.data().name||'?')+'</b>':'Tap an account above to select it';
-  document.querySelectorAll('#admBar .adm-act button').forEach(b=>b.disabled=!d)}
+    document.querySelectorAll('#admBar .adm-act button').forEach(b=>b.disabled=!d)}
 const avHue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 function admRender(){const L=$('#admL'),sc=L.scrollTop,own=isOwner(),now=Date.now();
   if(admSelId&&!admDocs.some(x=>x.id===admSelId))admSelId=null;
@@ -1531,7 +1603,7 @@ $('#admBar').addEventListener('click',async e=>{const b=e.target.closest('button
   else if(x==='tmute'){const n=parseFloat($('#admN').value),u=$('#admU'),ms=n*Number(u.value),lab=n+' '+u.options[u.selectedIndex].text.toLowerCase();if(!(n>0))return toast('Enter a time above 0');if(!await askConfirm('Mute '+a.name+' for '+lab+'?','Mute','They can read but cannot send until it ends.'))return;up({mutedUntil:now+ms,mutedMsg:msg||FV().delete()},'Muted '+a.name+' for '+lab)}
   else if(x==='cap'){const n=Math.round(parseFloat($('#admN').value));if(!(n>0))return toast('Type the daily message cap in the Time box');if(!await askConfirm('Cap '+a.name+' at '+n+' messages a day?','Set cap','Resets at midnight Pacific.'))return;up({cap:n},'Cap set: '+n+'/day for '+a.name)}
   else if(x==='uncap'){up({cap:FV().delete()},'Cap removed')}
-  else if(x==='lockm'){const v=await sheet('Lock '+a.name+' to',MODELS.map(m=>({v:m.id,t:m.name})),a.forceModel);if(v==null)return;up({forceModel:v},a.name+' is locked to '+MODEL(v).name)}
+  else if(x==='lockm'){const v=await sheet('Lock '+a.name+' to',MODELS.filter(m=>!m.adminOnly).map(m=>({v:m.id,t:m.name})),a.forceModel);if(v==null)return;up({forceModel:v},a.name+' is locked to '+MODEL(v).name)}
   else if(x==='unlockm'){up({forceModel:FV().delete()},'Model unlocked')}
   else if(x==='noimg'){up({noimg:true},'Images blocked for '+a.name)}
   else if(x==='okimg'){up({noimg:FV().delete()},'Images allowed')}
