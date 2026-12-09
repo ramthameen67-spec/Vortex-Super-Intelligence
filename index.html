@@ -531,7 +531,7 @@ const MODELS=[
   {id:'apex', name:'Vortex Apex', sub:'Gemini 4 Hydrogen',   p:'gemini',api:'gemini-4-hydrogen',     vision:true, fb:['gemini-4-neon','gemini-3.8-flash','gemini-3.5-flash-lite'], lv:['low','low','low','medium','high']},
   {id:'quantum',name:'Vortex Quantum',sub:'Meta Muse Ember 1.1 · Free',p:'or',kk:'orQ',api:'meta/muse-ember-1.1:free',adminOnly:true},
   {id:'hyper',  name:'Vortex Hyper',  sub:'Gemma 4 26B · Free',        p:'or',kk:'orH',api:'google/gemma-4-26b-a4b-it:free',adminOnly:true},
-  {id:'neutron',name:'Vortex Neutron',sub:'Nemotron 3 Ultra · Free',   p:'or',kk:'orN',api:'nvidia/nemotron-3-ultra:free',adminOnly:true}
+  {id:'neutron',name:'Vortex Neutron',sub:'Nemotron 3 Nano Omni 30B · Free',   p:'or',kk:'orN',api:'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',adminOnly:true}
 ];
 const canAdm=()=>{try{return isAdmin()}catch{return false}};
 const pcol=m=>m.p==='groq'?'#B68AFF':m.p==='or'?'#2DD4BF':'#1677FF';
@@ -710,6 +710,9 @@ function fmtReset(sec){sec=Math.max(1,Math.ceil(sec));const d=Math.floor(sec/864
   if(sec>=86400)return d+'d'+(h?' '+h+'h':'');if(sec>=3600)return h+'h'+(mi&&mi<60?' '+mi+'m':'');if(sec>=60)return Math.ceil(sec/60)+'m';return sec+'s'}
 async function httpErr(res,m){
   let t='',j=null;try{j=await res.json();t=j.error?.message||j[0]?.error?.message||JSON.stringify(j)}catch{}
+  if(res.status===429&&m&&m.p==='or'&&!/per-day/i.test(JSON.stringify(j||t))){
+    const pv=j?.error?.metadata?.provider_name,e=new Error((m.name||'This model')+' is busy right now'+(pv?' ('+pv+')':'')+'. Free models share capacity, so try again in a moment or pick another model.');
+    e.status=429;e.upstream=true;return e}
   if(res.status===429){
     let sec=null;const mm=String(t).match(/retry in\s*(?:(\d+)h)?\s*(?:(\d+)m(?!s))?\s*([\d.]+)s/i);
     if(mm)sec=(+mm[1]||0)*3600+(+mm[2]||0)*60+(+mm[3]||0);
@@ -764,7 +767,12 @@ async function streamGroq(m,e,hist,key,signal,cb,act,th){
 async function streamOR(m,e,hist,key,signal,cb,act,th){
   const big=isBig(hist),messages=[{role:'system',content:system(e,big)},...hist.map(x=>({role:x.role,content:x.role==='user'?userText(x):x.content}))];
   const body={model:m.api,messages,stream:true,temperature:.7,max_tokens:big?16000:e.tok+4000};
-  const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+key,'HTTP-Referer':location.origin||'https://vortex.app','X-Title':'Vortex'},body:JSON.stringify(body)});
+  let res;for(let a=0;a<3;a++){
+    res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+key,'HTTP-Referer':location.origin||'https://vortex.app','X-Title':'Vortex'},body:JSON.stringify(body)});
+    if(res.status!==429)break;let tx='';try{tx=await res.clone().text()}catch{}
+    if(/per-day|free-models-per-day/i.test(tx)||a===2)break;
+    await new Promise(r=>setTimeout(r,1500*(a+1)));
+  }
   if(!res.ok)throw await httpErr(res,m);
   addUse(m.api,'or',1,0);let cut=false,tok=0,bad=null;
   await readSSE(res,j=>{act();if(j.error){bad=j.error;return}if(j.usage&&j.usage.total_tokens)tok=j.usage.total_tokens;const c=j.choices?.[0];if(c?.finish_reason==='length')cut=true;const d=c?.delta;if(!d)return;const r=d.reasoning||d.reasoning_content;if(r)th(r);if(d.content)cb(d.content)});
