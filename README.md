@@ -7,7 +7,7 @@ Vortex is a single-file AI chat app. Everything lives in `Vortex.html`, so there
 - Chat with streaming replies, a thinking indicator, and web search
 - Image creation and image follow-up edits
 - Attach files and images to messages
-- Vortex Code, a built-in coding workspace
+- Vortex Code, a built-in coding workspace powered by Vortex Syntax, with an Effort button (Low, Medium, High) and a live line count for the code it writes
 - Accounts with email or username, Google, GitHub, or guest sign-in
 - Saved accounts on the device, with a show/hide eye on the password box
 - Pinned chats, chat search, and per-chat options

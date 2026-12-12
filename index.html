@@ -476,6 +476,11 @@ body.vc-on .vc{display:flex}
 .vc-b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--t)}
 .vc-b:hover,.vc-b.on{background:rgba(112,43,255,.22);border-color:var(--p)}
 .vc-mod{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:10px;background:rgba(182,138,255,.08);border:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.vc-mod{padding:0 10px;font-size:12px;white-space:nowrap;min-width:0}
+.vc-eff{cursor:pointer;color:var(--t)}
+.vc-eff:before{content:"";width:13px;height:13px;flex:none;background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.vc-eff b{font-weight:400}
+.vc-eff:hover{background:rgba(182,138,255,.16)}
 .vc-mod i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
 .vc-comp .foot{margin-top:7px}
 .vc-pop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:#0E1126;border:1px solid var(--line2);border-radius:14px;padding:6px;max-height:min(46vh,380px);overflow-y:auto;display:none;box-shadow:0 24px 70px rgba(0,0,0,.7)}
@@ -666,7 +671,8 @@ body.vc-on .vc{display:flex}
           <div class="vc-row">
             <button class="vc-b" id="vcAdd" aria-label="Import code files"><i data-i="plus" data-s="19"></i></button>
             <button class="vc-b" id="vcSlash" aria-label="Commands"><i data-i="slash" data-s="18"></i></button>
-            <span class="vc-mod"><i></i>Flint</span>
+            <span class="vc-mod"><i></i>Vortex Syntax</span>
+            <button class="vc-mod vc-eff" id="vcEff" aria-label="Effort"><b id="vcEffL">Medium</b></button>
             <span class="sp"></span>
             <button class="send" id="vcSend" aria-label="Send" disabled><i data-i="up" data-s="20"></i></button>
           </div>
@@ -1249,7 +1255,7 @@ async function respond(chat,cont){
   const iv=setInterval(()=>{const el=document.querySelector('#col .msg.ai:last-child .tkl');if(el)el.textContent='Thinking '+fmtT((Date.now()-ai.t0)/1000)},250);
   let raf=0,lastSave=0;const paint=()=>{raf=0;const el=document.querySelector('#col .msg.ai:last-child .body');if(el){el.innerHTML=md(ai.content);stick()}tkUpdate(ai)};
   const thk=d=>{ai.thoughts=((ai.thoughts||'')+d).slice(-6000);if(!raf)raf=requestAnimationFrame(paint)};
-  let strip=!!cont;const add=d=>{if(strip&&d){d=d.replace(/^\s*```[\w+-]*[^\n]*\n/,'');strip=false}if(ai.think==null){ai.think=(Date.now()-ai.t0)/1000;clearInterval(iv);renderMsgs()}ai.content+=d;if(!raf)raf=requestAnimationFrame(paint);if(Date.now()-lastSave>1500){lastSave=Date.now();save()}};
+  let strip=!!cont;const add=d=>{clearTimeout(capT);if(strip&&d){d=d.replace(/^\s*```[\w+-]*[^\n]*\n/,'');strip=false}if(ai.think==null){ai.think=(Date.now()-ai.t0)/1000;clearInterval(iv);renderMsgs()}ai.content+=d;if(!raf)raf=requestAnimationFrame(paint);if(Date.now()-lastSave>1500){lastSave=Date.now();save()}};
   const fail=e=>{if(userStop)return;if(wentHidden||document.hidden||!navigator.onLine)ai.interrupted=true;else if(e.name!=='AbortError')ai.error=e.message};
   let r;usedVia='';try{r=await streamReply(hist,ctrl.signal,add,undefined,thk);ai.via=usedVia}catch(e){fail(e)}
   if(!cont&&!ai.error&&!ai.interrupted&&REFUSE.test(ai.content)&&!userStop){
@@ -1914,7 +1920,7 @@ $('#admQ').addEventListener('input',e=>{admQuery=e.target.value;admRender()});
 admBarPaint();
 
 /* ================= VORTEX CODE ================= */
-/* Vortex Code only: Flint runs here and is not in the normal Vortex model list. */
+/* Vortex Code only: Vortex Syntax runs here and is not in the normal Vortex model list. */
 ICON.prompt='<path d="m5 7 5 5-5 5M12 18h7"/>';
 const VC_API='~recursive/flint-latest:free',VC_KEY=dk('ZmY3YzFlMzZkZTk3M2UxNTQ2ZTM1MzU2YmM1NzAyMjkwNjY5YWYwNjIzOGY4N2ViYzFkMjc4NGI5MmZlNjdlZC0xdi1yby1rcw==');
 const VCODE={};
@@ -1990,19 +1996,20 @@ function vcCard(b,key){
   const run=vcRunnable(b.ext);
   return `<div class="fc${vcOpenF[id]?' open':''}"><div class="fc-h" data-vtog="${id}"><span class="fi">${ic(run?'game':'code',16)}</span><b>${esc(b.file?b.name:b.lang)}</b><span class="m">${esc(b.lang)} · ${b.lines} line${b.lines===1?'':'s'}</span><span class="ch">${ic('down',14)}</span></div><pre><code>${hl(b.c,b.ext)}</code></pre><div class="fc-a">${run?`<button class="run" data-vrun="${id}">${ic('play',14)}Run</button>`:''}<button data-vcp="${id}">${ic('copy',14)}Copy</button>${b.file?`<button data-vdl="${id}">${ic('download',14)}Save</button>`:''}</div></div>`;
 }
+function vcLines(m){const n=vcParts(m.content).reduce((a,p)=>a+(p.b&&p.b.closed?p.b.lines:0),0);return n?n.toLocaleString()+' lines of code':''}
 function vcBody(m,i){return vcParts(m.content).map(p=>p.b?vcCard(p.b,m.at+':'+i):(p.t.trim()?md(p.t):'')).join('')}
 function vcMsgHTML(m,i,last){
   if(m.role==='user')return `<div class="vb u"><div class="vb-h"><span class="pr">${ic('prompt',14)}</span><b>you</b><span class="sp"></span>${VCT(m.at)}</div><div class="vt">${esc(m.content)}</div></div>`;
   const th=m.pending&&!m.content;
   const body=th?`<div class="vb-th"><span class="dots"><i></i><i></i><i></i></span><span class="vtl">Thinking ${fmtT((Date.now()-m.t0)/1000)}</span></div>`:`<div class="body vb-b">${vcBody(m,i)}</div>`;
-  const foot=!m.pending&&!m.local&&m.content?`<div class="vb-f"><button data-vmc="${i}">${ic('copy',14)}Copy</button>${last?`<button data-vretry>${ic('refresh',14)}Retry</button>`:''}<span class="tag">${m.think!=null?'thought '+fmtT(m.think):''}</span></div>`:'';
+  const foot=!m.pending&&!m.local&&m.content?`<div class="vb-f"><button data-vmc="${i}">${ic('copy',14)}Copy</button>${last?`<button data-vretry>${ic('refresh',14)}Retry</button>`:''}<span class="tag">${vcLines(m)}${m.think!=null?(vcLines(m)?' · ':'')+'thought '+fmtT(m.think):''}</span></div>`:'';
   const err=m.error?`<div class="err">${esc(m.error)}</div><div class="vb-f">${last?`<button data-vretry>${ic('refresh',14)}Try again</button>`:''}</div>`:'';
-  return `<div class="vb a"><div class="vb-h"><span class="pr">${ic('code',14)}</span><b>${m.local?'vortex code':'vortex code · flint'}</b><span class="sp"></span>${VCT(m.at)}</div>${m.content||th?body:''}${foot}${err}</div>`;
+  return `<div class="vb a"><div class="vb-h"><span class="pr">${ic('code',14)}</span><b>${m.local?'vortex code':'vortex code · syntax'}</b><span class="sp"></span>${VCT(m.at)}</div>${m.content||th?body:''}${foot}${err}</div>`;
 }
 function vcHero(){
   const cards=[['/build','Make a full app or site'],['/game','Make a playable game'],['/fix','Find and fix bugs'],['/explain','Understand any code'],['/tests','Write tests'],['/review','Get a code review']];
   return `<div class="vc-hero"><span class="vci"></span><h1>Vortex Code</h1><p>Describe it. Vortex Code builds, runs and fixes it.</p>
-  <div class="vc-boot"><i>$</i> vortex-code --model flint<br><b>ready</b> · ${VCC.length} commands · type <i>/</i> to see them</div>
+  <div class="vc-boot"><i>$</i> vortex-code --model syntax<br><b>ready</b> · ${VCC.length} commands · type <i>/</i> to see them</div>
   <div class="vc-cards">${cards.map(c=>`<button class="vc-card" data-vcmd="${c[0]}"><code>${c[0]}</code><span>${c[1]}</span></button>`).join('')}</div></div>`;
 }
 function vcRender(){
@@ -2123,7 +2130,7 @@ function vcCopyLast(){const s=vcSes();for(let i=s.messages.length-1;i>=0;i--){co
 function vcLocal(text){const s=vcSes();s.messages.push({role:'assistant',local:true,content:text,at:Date.now()});vcSave();vcTabTo('chat');vcStuck=true;vcRender()}
 function vcHelp(){const gs=[...new Set(VCC.map(c=>c.g))];vcLocal('**Vortex Code commands**\n\nType `/` in the terminal to pick one. Commands that use the code look at every file in your workspace.\n\n'+gs.map(g=>`**${g}**\n\n| Command | What it does |\n|---|---|\n`+VCC.filter(c=>c.g===g).map(c=>`| \`${c.n}${c.a?' '+c.a:''}\` | ${c.d} |`).join('\n')).join('\n\n'))}
 function vcStats(){const s=vcSes(),u=s.messages.filter(m=>m.role==='user').length,a=s.messages.filter(m=>m.role==='assistant'&&!m.local&&m.content).length,fs=Object.values(s.files),ln=fs.reduce((x,f)=>x+f.code.split('\n').length,0),ch=s.messages.reduce((x,m)=>x+(m.role==='assistant'&&!m.local?(m.content||'').length:0),0);
-  vcLocal(`**Session stats**\n\n| | |\n|---|---|\n| Prompts | ${u} |\n| Answers | ${a} |\n| Files | ${fs.length} |\n| Lines of code | ${ln.toLocaleString()} |\n| Characters written | ${ch.toLocaleString()} |\n| Model | Flint |`)}
+  vcLocal(`**Session stats**\n\n| | |\n|---|---|\n| Prompts | ${u} |\n| Answers | ${a} |\n| Files | ${fs.length} |\n| Lines of code | ${ln.toLocaleString()} |\n| Characters written | ${ch.toLocaleString()} |\n| Model | Vortex Syntax |`)}
 
 /* ---- slash popup ---- */
 function vcPop(on){const p=$('#vcPop');if(!on){p.classList.remove('show');return}
@@ -2183,8 +2190,18 @@ OUTPUT RULES:
 
 SAFETY: Never write malware, exploits, credential stealers, or code meant to harm or spy on people. Never write sexual content. Action and violence in games is fine in a cartoon style without gore. Otherwise never refuse normal coding work.`+ws+profLine()+(settings.instructions?`\n\nUser's custom instructions:\n${settings.instructions}`:'');
 }
-async function vcStream(messages,signal,cb,act,th){
+const VC_EFF=[
+ {name:'Low',desc:'Fastest. Little or no thinking.',cap:8000,rs:{enabled:false},hint:'Answer directly with minimal deliberation.'},
+ {name:'Medium',desc:'Balanced speed and quality.',cap:20000,rs:{effort:'low'},hint:'Think briefly, then answer.'},
+ {name:'High',desc:'More thinking, up to 30 seconds.',cap:30000,rs:{effort:'medium'},hint:'Think carefully but efficiently, then answer.'}
+];
+let vcEff=Math.min(2,Math.max(0,+LS.get('vx_vc_eff',1)||0));
+function vcPaintEff(){const b=$('#vcEffL');if(b)b.textContent=VC_EFF[vcEff].name}
+$('#vcEff').onclick=()=>{if(vcBusy)return toast('Wait for the current answer to finish');vcEff=(vcEff+1)%3;LS.set('vx_vc_eff',vcEff);vcPaintEff();toast('Effort: '+VC_EFF[vcEff].name+'. '+VC_EFF[vcEff].desc)};
+vcPaintEff();
+async function vcStream(messages,signal,cb,act,th,opt){
   const body={model:VC_API,messages,stream:true,temperature:.6,max_tokens:12000};
+  if(opt&&opt.rs)body.reasoning=opt.rs;
   let res;
   for(let a=0;a<3;a++){
     res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+VC_KEY,'HTTP-Referer':location.origin||'https://vortex.app','X-Title':'Vortex Code'},body:JSON.stringify(body)});
@@ -2192,28 +2209,35 @@ async function vcStream(messages,signal,cb,act,th){
     if(/per-day|free-models-per-day/i.test(tx)||a===2)break;
     await new Promise(r=>setTimeout(r,1500*(a+1)));
   }
-  if(!res.ok)throw await httpErr(res,{p:'or',name:'Flint',api:VC_API});
+  if(!res.ok)throw await httpErr(res,{p:'or',name:'Syntax',api:VC_API});
   let cut=false,bad=null;
   await readSSE(res,j=>{act();if(j.error){bad=j.error;return}const c=j.choices?.[0];if(c?.finish_reason==='length')cut=true;const d=c?.delta;if(!d)return;const r=d.reasoning||d.reasoning_content;if(r)th();if(d.content)cb(d.content)});
-  if(bad){const e=new Error(bad.code===429?'Flint is busy right now. Try again in a moment.':(bad.message||'Flint returned an error.'));e.status=+bad.code||502;throw e}
+  if(bad){const e=new Error(bad.code===429?'Syntax is busy right now. Try again in a moment.':(bad.message||'Syntax returned an error.'));e.status=+bad.code||502;throw e}
   return {cut};
 }
 async function vcRespond(s){
   vcBusy=true;vcStop=false;vcPaintSend();
   const ai={role:'assistant',content:'',t0:Date.now(),at:Date.now(),pending:true};s.messages.push(ai);vcRender();
   const base=s.messages.filter(m=>m!==ai&&!m.local&&!(m.role==='assistant'&&!m.content)).map(m=>({role:m.role,content:m.role==='user'?(m.prompt||m.content):fixFence(m.content)}));
-  const sys={role:'system',content:vcSystem(s)};
-  vcCtrl=new AbortController();let slow=false,tm=0,raf=0,strip=false,lastSave=0;
-  const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{slow=true;vcCtrl.abort()},60000)},act=()=>arm();
+  const sys={role:'system',content:vcSystem(s)+'\n\nEFFORT: '+VC_EFF[vcEff].hint};
+  vcCtrl=new AbortController();let slow=false,tm=0,raf=0,strip=false,lastSave=0,capped=false,capT=0;
+  const EF=VC_EFF[vcEff];
+  const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{slow=true;vcCtrl.abort()},45000)},act=()=>arm();
   const iv=setInterval(()=>{const el=document.querySelector('#vcCol .vb.a:last-child .vtl');if(el)el.textContent='Thinking '+fmtT((Date.now()-ai.t0)/1000)},250);
   const paint=()=>{raf=0;vcPaintLast(ai)};
   const add=d=>{if(strip&&d){d=d.replace(/^\s*```[\w+-]*[^\n]*\n/,'');strip=false}if(ai.think==null)ai.think=(Date.now()-ai.t0)/1000;ai.content+=d;if(!raf)raf=requestAnimationFrame(paint);if(Date.now()-lastSave>2000){lastSave=Date.now();vcSave()}};
-  const fail=e=>{if(vcStop)return;if(slow)ai.error='Flint took too long to answer. Tap Try again.';else if(e.name==='AbortError')return;else ai.error=e.status?e.message:'Couldn’t reach OpenRouter. Check your connection and try again.'};
+  const fail=e=>{if(vcStop)return;if(slow)ai.error='Syntax took too long to answer. Tap Try again.';else if(e.name==='AbortError')return;else ai.error=e.status?e.message:'Couldn’t reach OpenRouter. Check your connection and try again.'};
   let r;arm();
-  try{r=await vcStream([sys,...base],vcCtrl.signal,add,act,act)}catch(e){fail(e)}
+  if(EF.cap)capT=setTimeout(()=>{if(!ai.content){capped=true;vcCtrl.abort()}},EF.cap);
+  try{r=await vcStream([sys,...base],vcCtrl.signal,add,act,act,{rs:EF.rs})}catch(e){if(!capped)fail(e)}
+  clearTimeout(capT);
+  if(capped&&!vcStop&&!ai.content){
+    vcCtrl=new AbortController();arm();r=undefined;
+    try{r=await vcStream([{role:'system',content:sys.content+'\nYou ran out of thinking time. Do not think. Answer right now.'},...base],vcCtrl.signal,add,act,act,{rs:{enabled:false}})}catch(e){fail(e)}
+  }
   for(let k=0;k<4&&!ai.error&&!vcStop&&((r&&r.cut)||codeState(ai.content));k++){
     const before=ai.content.length;strip=true;r=undefined;arm();
-    try{r=await vcStream([sys,...base,{role:'assistant',content:ai.content},{role:'user',content:CONT}],vcCtrl.signal,add,act,act)}catch(e){fail(e);break}
+    try{r=await vcStream([sys,...base,{role:'assistant',content:ai.content},{role:'user',content:CONT}],vcCtrl.signal,add,act,act,{rs:{enabled:false}})}catch(e){fail(e);break}
     if(ai.content.length===before)break;
   }
   clearTimeout(tm);clearInterval(iv);if(raf)cancelAnimationFrame(raf);
