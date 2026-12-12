@@ -399,6 +399,154 @@ body.focus .top,body.focus .foot{display:none}
 .mi.mb{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;margin-bottom:4px}
 .mi.mb .nm{font-size:15px}
 .mi .rot{display:inline-grid}
+/* ===== Vortex Code ===== */
+.vci{--vcicon:url("data:image/png;base64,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");display:inline-block;flex:none;background:var(--grad);-webkit-mask:var(--vcicon) center/contain no-repeat;mask:var(--vcicon) center/contain no-repeat}
+.btn-code{margin:8px 12px 0;width:calc(100% - 24px);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(112,43,255,.1);font-weight:600;font-size:14px;text-align:left}
+.btn-code:hover{background:rgba(112,43,255,.22);border-color:var(--p)}
+.btn-code .vci{width:21px;height:21px}
+body.vc-on .btn-code{border-color:var(--p);background:rgba(112,43,255,.28)}
+.vc{position:absolute;inset:0;z-index:12;display:none;flex-direction:column;background:linear-gradient(rgba(182,138,255,.035) 1px,transparent 1px) 0 0/100% 30px,radial-gradient(700px 420px at 100% 0,rgba(112,43,255,.2),transparent 60%),radial-gradient(600px 400px at 0 100%,rgba(22,119,255,.12),transparent 60%),var(--bg)}
+body.vc-on .vc{display:flex}
+.vc-top{height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);flex:none}
+.vc-ttl{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding-left:4px}
+.vc-ttl .vci{width:28px;height:28px}
+.vc-ttl b{display:block;font-size:15.5px;font-weight:650;letter-spacing:.2px}
+.vc-ttl small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-tabs{display:flex;gap:6px;padding:9px 12px;flex:none}
+.vc-tabs button{flex:1;height:34px;border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mut);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:7px}
+.vc-tabs button.on{background:rgba(112,43,255,.24);border-color:var(--p);color:var(--t)}
+.vc-tabs em{font-style:normal;font-size:11px;background:var(--grad);color:#fff;border-radius:99px;padding:1px 7px;display:none}
+.vc-tabs em.show{display:inline-block}
+.vc-body{flex:1;min-height:0;position:relative}
+.vc-pane{position:absolute;inset:0;display:none;flex-direction:column}.vc-pane.on{display:flex}
+.vc-scroll{flex:1;overflow-y:auto}
+.vc-col{max-width:820px;margin:0 auto;padding:2px 14px 230px}
+.vc-hero{text-align:center;padding:18px 0 6px}
+.vc-hero .vci{width:88px;height:88px;filter:drop-shadow(0 0 26px rgba(112,43,255,.85));animation:vpulse 3.2s ease-in-out infinite}
+@keyframes vpulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 38px rgba(22,119,255,.9))}}
+.vc-hero h1{margin-top:14px;font-size:clamp(26px,6vw,36px);font-weight:700;letter-spacing:-.5px;background:linear-gradient(90deg,var(--t),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vc-hero p{margin-top:6px;color:var(--mut);font-size:14.5px}
+.vc-boot{margin:20px auto 0;max-width:420px;text-align:left;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.8;color:var(--faint);border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(7,9,19,.7)}
+.vc-boot b{color:#7ee0b0;font-weight:500}.vc-boot i{color:var(--v);font-style:normal}
+.vc-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
+.vc-card{padding:12px 13px;border:1px solid var(--line2);border-radius:14px;background:rgba(182,138,255,.05)}
+.vc-card:hover{background:rgba(112,43,255,.2);border-color:var(--p)}
+.vc-card code{display:block;font-family:"JetBrains Mono",monospace;color:var(--v);font-size:13.5px}
+.vc-card span{display:block;margin-top:4px;font-size:12.5px;color:var(--mut);line-height:1.4}
+.vb{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:rgba(14,17,34,.78);overflow:hidden}
+.vb.a{border-left:3px solid var(--p)}
+.vb-h{display:flex;align-items:center;gap:8px;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);border-bottom:1px solid var(--line);background:rgba(182,138,255,.05)}
+.vb-h b{font-weight:500;color:var(--v)}.vb.u .vb-h b{color:#7fb0ff}
+.vb-h .pr{display:flex;color:var(--v)}
+.vt{padding:11px 14px;line-height:1.6;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.vb-b{padding:2px 14px 6px}
+.vb-th{display:flex;align-items:center;gap:10px;padding:14px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mut)}
+.dots{display:inline-flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--v);animation:vdot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes vdot{0%,70%,100%{opacity:.25;transform:translateY(0)}35%{opacity:1;transform:translateY(-4px)}}
+.vb-f{display:flex;align-items:center;gap:2px;padding:0 8px 8px;color:var(--faint)}
+.vb-f button{height:30px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint)}
+.vb-f button:hover{background:rgba(182,138,255,.12);color:var(--t)}
+.vb-f .tag{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;padding-right:6px}
+.vb .err{margin:8px 14px 12px}
+.fc{margin:12px 0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#070913}
+.fc-h{display:flex;align-items:center;gap:9px;padding:9px 10px;background:rgba(112,43,255,.15);font-family:"JetBrains Mono",monospace;font-size:12.5px;cursor:pointer}
+.fc-h .fi{display:flex;color:var(--v)}
+.fc-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.fc-h span.m{color:var(--faint);font-size:11px;white-space:nowrap}
+.fc-h .ch{display:flex;color:var(--faint);transition:transform .2s}.fc.open .fc-h .ch{transform:rotate(180deg)}
+.fc pre{margin:0;padding:10px 12px;max-height:132px;overflow:hidden;position:relative}
+.fc.open pre{max-height:60vh;overflow:auto}
+.fc pre code{display:block;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;color:#e6e3ff;white-space:pre;background:none;padding:0}
+.fc-a{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.fc-a button{height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--t)}
+.fc-a button:hover{background:rgba(182,138,255,.12)}
+.fc-a .run{background:var(--grad);border-color:transparent;font-weight:600;color:#fff}
+.fc.wr .fc-h{cursor:default}
+.fc-bar{height:3px;background:var(--flow);animation:flow 1.6s linear infinite}
+.vc-cw{position:absolute;left:0;right:0;bottom:0;padding:26px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 58%,transparent);pointer-events:none;z-index:5}
+.vc:not([data-t="chat"]) .vc-cw{display:none}
+.vc-comp{pointer-events:auto;max-width:820px;margin:0 auto;position:relative;background:#0A0D1C;border:1px solid var(--line2);border-radius:16px;padding:10px 10px 8px;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:border-color .15s,box-shadow .15s}
+.vc-comp:focus-within{border-color:var(--p);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 3px rgba(112,43,255,.22)}
+.vc-in{display:flex;align-items:flex-start;gap:8px;padding:2px 4px 6px}
+.vc-in .pr{display:flex;color:var(--v);padding-top:5px}
+.vc-in textarea{flex:1;resize:none;background:none;border:0;outline:0;color:var(--t);font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.55;max-height:180px;min-height:26px;padding:2px 0}
+.vc-in textarea::placeholder{color:var(--faint)}
+.vc-row{display:flex;align-items:center;gap:6px}
+.vc-b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--t)}
+.vc-b:hover,.vc-b.on{background:rgba(112,43,255,.22);border-color:var(--p)}
+.vc-mod{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:10px;background:rgba(182,138,255,.08);border:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.vc-mod i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.vc-comp .foot{margin-top:7px}
+.vc-pop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:#0E1126;border:1px solid var(--line2);border-radius:14px;padding:6px;max-height:min(46vh,380px);overflow-y:auto;display:none;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.vc-pop.show{display:block;animation:popu .14s ease}
+.vc-gl{padding:8px 10px 4px;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--faint)}
+.vc-ci{width:100%;display:flex;align-items:baseline;gap:10px;padding:9px 10px;border-radius:9px;text-align:left}
+.vc-ci:hover,.vc-ci.on{background:rgba(112,43,255,.22)}
+.vc-ci code{font-family:"JetBrains Mono",monospace;color:var(--v);font-size:13px;min-width:96px;flex:none}
+.vc-ci code i{font-style:normal;color:var(--faint)}
+.vc-ci span{color:var(--mut);font-size:12.5px;line-height:1.4}
+.vc-list{flex:1;overflow-y:auto;padding:4px 14px 40px;max-width:820px;width:100%;margin:0 auto}
+.vc-bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.vc-bar .b2{padding:8px 12px;font-size:13px}
+.vc-empty{padding:46px 20px;text-align:center;color:var(--faint);font-size:14px;line-height:1.6}
+.vc-empty .vci{width:54px;height:54px;opacity:.55;margin-bottom:10px}
+.fr{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(14,17,34,.78);overflow:hidden}
+.fr .fc-h{background:none}
+.fr pre{display:none;margin:0;padding:10px 12px;max-height:50vh;overflow:auto;background:#070913;border-top:1px solid var(--line)}
+.fr.open pre{display:block}.fr.open .ch{transform:rotate(180deg)}
+.fr pre code{display:block;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;color:#e6e3ff;white-space:pre;background:none;padding:0}
+.fr .fc-a{border-top:1px solid var(--line)}
+.fr .fc-a .dg{color:#ff7a88;border-color:rgba(255,122,136,.4)}
+.vc-pbar{display:flex;align-items:center;gap:8px;padding:2px 12px 10px;flex:none}
+.vc-pbar select{flex:1;min-width:0;height:36px;border-radius:10px;background:rgba(182,138,255,.08);border:1px solid var(--line2);color:var(--t);font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:0 10px}
+.vc-pbar select option{background:#0E1126}
+.vc-frame{flex:1;min-height:0;margin:0 12px 12px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff}
+.vc-frame iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+.vc-sheet{position:absolute;inset:0;z-index:30;background:rgba(4,5,12,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}.vc-sheet.show{display:flex}
+.vc-sc{width:100%;max-width:560px;max-height:78%;background:#0E1126;border:1px solid var(--line2);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;animation:popu .18s ease}
+.vc-sc h3{display:flex;align-items:center;font-size:16px;margin-bottom:10px}.vc-sc h3 span{flex:1}
+.vc-sl{overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.vc-si{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line)}
+.vc-si.on{border-color:var(--p);background:rgba(112,43,255,.2)}
+.vc-si .tx{flex:1;min-width:0;text-align:left}.vc-si b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vc-si small{color:var(--faint);font-size:12px}
+.vc-si .x{padding:6px;border-radius:8px;color:var(--mut)}.vc-si .x:hover{color:#ff6b7a;background:rgba(255,107,122,.12)}
+@media (max-width:520px){.vc-col{padding:2px 12px 230px}.vc-cards{gap:8px}}
+/* sidebar tool buttons */
+.snav{padding:2px 8px 6px;display:flex;flex-direction:column;gap:1px}
+.snav button{width:100%;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;color:var(--mut);font-size:14px;text-align:left}
+.snav button:hover{background:rgba(182,138,255,.08);color:var(--t)}
+/* tool panel */
+.pnl{position:fixed;inset:0;z-index:65;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.pnl.show{display:flex}
+.pnl-h{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.pnl-h b{flex:1;min-width:0;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnl-a{display:flex;gap:6px}
+#pnlBack{display:none;transform:rotate(90deg)}
+.pnl-b{flex:1;min-height:0;overflow-y:auto;padding:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
+.pa{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line2);font-size:13.5px;color:var(--t)}
+.pa:hover{background:rgba(182,138,255,.1)}
+.pa.dg{color:#ff7a88;border-color:rgba(255,122,136,.4)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.pimg{aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(182,138,255,.08);border:1px solid var(--line);padding:0}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pempty{text-align:center;color:var(--mut);padding:60px 20px;font-size:14px;line-height:1.6}
+.pnote{font-size:12.5px;color:var(--faint);line-height:1.5;margin:0 2px 12px}
+.prw{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(182,138,255,.05);margin-bottom:8px;text-align:left;color:var(--t);cursor:pointer}
+.prw:hover{background:rgba(182,138,255,.1)}
+.prw.off{opacity:.6}
+.prw>i,.prw>svg{flex:none;color:var(--v);display:flex}
+.prw .pt{flex:1;min-width:0}
+.prw .pt b{display:block;font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prw .pt small{display:block;color:var(--faint);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prw .mini{padding:7px 10px;border-radius:10px;border:1px solid var(--line2);font-size:12.5px;color:var(--mut);flex:none;display:flex;align-items:center}
+.pnl .fld input{width:100%;background:rgba(182,138,255,.07);border:1px solid var(--line2);border-radius:12px;color:var(--t);font:inherit;font-size:14px;padding:11px 12px;outline:0;color-scheme:dark}
+.pnl .fld input:focus{border-color:var(--p)}
+/* password eye */
+.pwb{position:relative;width:100%}
+.pwb input{padding-right:50px}
+.pwb .eye{position:absolute;right:4px;top:0;height:48px;width:44px;display:flex;align-items:center;justify-content:center;color:var(--mut);border-radius:12px}
+.pwb .eye:hover,.pwb .eye[aria-pressed=true]{color:var(--t)}
 </style>
 </head>
 <body class="side-open">
@@ -410,11 +558,19 @@ body.focus .top,body.focus .foot{display:none}
       <button class="ib" id="sideClose" aria-label="Close menu"><i data-i="x"></i></button>
     </div>
     <button class="btn-new" id="newChat"><i data-i="edit"></i>New chat</button>
+    <button class="btn-code" id="vcBtn"><span class="vci"></span>Vortex Code</button>
     <div class="search"><i data-i="search" data-s="16"></i><input id="q" placeholder="Search chats" autocomplete="off"></div>
+    <nav class="snav" id="snav">
+      <button data-nav="img"><i data-i="image"></i>Images</button>
+      <button data-nav="lib"><i data-i="lib"></i>Library</button>
+      <button data-nav="cust"><i data-i="sliders"></i>Customize</button>
+      <button id="openSet"><i data-i="gear"></i>Settings</button>
+      <button data-nav="proj"><i data-i="folder"></i>Projects</button>
+      <button data-nav="sched"><i data-i="clock"></i>Scheduled</button>
+    </nav>
         <div class="list" id="list"></div>
     <div class="side-f">
       <div class="usage" id="usage"><div class="ur"><span>Limit used</span><b id="uPct">0%</b></div><div class="ubar"><i id="uFill"></i></div><div class="uh" id="uHint"></div></div>
-      <button id="openSet"><i data-i="sliders"></i>Settings</button>
       <div class="prow"><button class="pbtn" id="openProf"><span class="av2" id="sbAv"></span><span class="pt"><b id="who"></b><em>View profile</em></span></button><button class="pout" id="signOut" aria-label="Sign out"><i data-i="logout"></i></button></div>
     </div>
   </aside>
@@ -476,9 +632,54 @@ body.focus .top,body.focus .foot{display:none}
       </div>
       <div class="foot">Vortex can make mistakes. Check important information.</div>
     </div>
+    <section class="vc" id="vc" data-t="chat" aria-label="Vortex Code">
+      <header class="vc-top">
+        <button class="ib" id="vcBurger" aria-label="Menu"><i data-i="menu" data-s="22"></i></button>
+        <div class="vc-ttl"><span class="vci"></span><div><b>Vortex Code</b><small id="vcSess">New session</small></div></div>
+        <button class="ib" id="vcSessBtn" aria-label="Sessions"><i data-i="folder"></i></button>
+        <button class="ib" id="vcMoreBtn" aria-label="More options"><i data-i="more" data-s="21"></i></button>
+      </header>
+      <div class="menu" id="vcMenu">
+        <button data-vm="new"><i data-i="edit"></i>New session</button>
+        <button data-vm="rename"><i data-i="pen"></i>Rename session</button>
+        <button data-vm="export"><i data-i="download"></i>Export project (.zip)</button>
+        <button data-vm="copy"><i data-i="copy"></i>Copy last code</button>
+        <button data-vm="stats"><i data-i="bulb"></i>Session stats</button>
+        <button data-vm="help"><i data-i="slash"></i>All commands</button>
+        <hr>
+        <button data-vm="clear" class="danger"><i data-i="trash"></i>Clear session</button>
+      </div>
+      <nav class="vc-tabs" id="vcTabs">
+        <button data-tab="chat" class="on"><i data-i="prompt" data-s="15"></i>Terminal</button>
+        <button data-tab="files"><i data-i="file" data-s="15"></i>Files<em id="vcN"></em></button>
+        <button data-tab="prev"><i data-i="play" data-s="14"></i>Preview</button>
+      </nav>
+      <div class="vc-body">
+        <div class="vc-pane on" id="vcPChat"><div class="vc-scroll" id="vcScroll"><div class="vc-col" id="vcCol"></div></div></div>
+        <div class="vc-pane" id="vcPFiles"><div class="vc-list" id="vcFiles"></div></div>
+        <div class="vc-pane" id="vcPPrev"><div class="vc-pbar" id="vcPbar"></div><div class="vc-frame" id="vcFrame"></div></div>
+      </div>
+      <div class="vc-cw">
+        <div class="vc-comp" id="vcComp">
+          <div class="vc-pop" id="vcPop"></div>
+          <div class="vc-in"><span class="pr"><i data-i="prompt" data-s="18"></i></span><textarea id="vcIn" rows="1" placeholder="Build something, or type /" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea></div>
+          <div class="vc-row">
+            <button class="vc-b" id="vcAdd" aria-label="Import code files"><i data-i="plus" data-s="19"></i></button>
+            <button class="vc-b" id="vcSlash" aria-label="Commands"><i data-i="slash" data-s="18"></i></button>
+            <span class="vc-mod"><i></i>Flint</span>
+            <span class="sp"></span>
+            <button class="send" id="vcSend" aria-label="Send" disabled><i data-i="up" data-s="20"></i></button>
+          </div>
+          <div class="foot">Vortex Code can make mistakes. Review code before you use it.</div>
+        </div>
+      </div>
+      <div class="vc-sheet" id="vcSheet"><div class="vc-sc"><h3><span>Sessions</span><button class="ib" id="vcShX" aria-label="Close"><i data-i="x"></i></button></h3><div class="vc-sl" id="vcSl"></div><div style="margin-top:10px"><button class="b2 pri" id="vcShNew" style="width:100%;justify-content:center"><i data-i="edit" data-s="16"></i>New session</button></div></div></div>
+      <input type="file" id="vcFile" multiple hidden accept="text/*,.md,.json,.csv,.js,.ts,.tsx,.jsx,.py,.html,.css,.java,.c,.cpp,.cs,.go,.rs,.php,.sql,.xml,.yml,.yaml,.sh,.lua,.kt,.swift,.rb,.txt">
+    </section>
   </main>
 </div>
 
+<div class="pnl" id="pnl"><div class="pnl-h"><button class="ib" id="pnlBack" aria-label="Back"><i data-i="down"></i></button><b id="pnlT"></b><span id="pnlA" class="pnl-a"></span><button class="ib" id="pnlX" aria-label="Close"><i data-i="x"></i></button></div><div class="pnl-b" id="pnlB"></div></div>
 <div class="modal" id="modal"><div class="card">
   <h3>Settings <button class="ib" id="setX" aria-label="Close"><i data-i="x"></i></button></h3>
   <div class="fld"><label for="vl">Voice input language</label>
@@ -535,7 +736,7 @@ body.focus .top,body.focus .foot{display:none}
 <div class="dlg adm" id="adm"><div class="dlg-c"><div class="pf-h"><span>Admin panel</span><button id="admX" aria-label="Close"><i data-i="x" data-s="18"></i></button></div><div class="adm-st" id="admSt"></div><input id="admQ" class="adm-q" type="search" placeholder="Search accounts"><div class="adm-f" id="admF"><button data-f="all" class="on">All</button><button data-f="susp">Suspended</button><button data-f="ban">Banned</button><button data-f="adm">Admins</button></div><div id="admL"></div><div class="adm-bar" id="admBar"><div class="adm-sel" id="admSel"></div><div class="adm-dur"><input id="admN" type="number" inputmode="decimal" min="1" value="1" placeholder="Time"><select id="admU"><option value="1000">Sec</option><option value="60000">Min</option><option value="3600000" selected>Hour</option><option value="86400000">Day</option></select></div><input id="admM" type="text" maxlength="200" placeholder="Message to user (optional)"><div class="adm-act"><button data-x="susp">Suspend</button><button data-x="unsusp">Unsuspend</button><button data-x="ban" class="dg">Ban</button><button data-x="unban">Unban</button></div><div class="adm-act own"><button data-x="promote">Make admin</button><button data-x="demote">Remove admin</button></div><button class="adm-more" data-x="more">More actions ▾</button><div class="adm-act x3" id="admMore"><button data-x="warn">Warn</button><button data-x="mute">Mute</button><button data-x="unmute">Unmute</button><button data-x="slow">Slow mode</button><button data-x="unslow">Slow off</button><button data-x="kick">Kick</button><button data-x="badge">Set badge</button><button data-x="unbadge">Clear badge</button><button data-x="wipe" class="dg">Clear chats</button><button data-x="tmute">Timed mute</button><button data-x="cap">Daily cap</button><button data-x="uncap">Remove cap</button><button data-x="lockm">Lock model</button><button data-x="unlockm">Unlock model</button><button data-x="noimg">Block images</button><button data-x="okimg">Allow images</button><button data-x="resetp">Reset profile</button><button data-x="cid">Copy ID</button></div><div class="adm-gl own" id="admGl"><button data-g="bwarn">Announce all</button><button data-g="bkick">Kick all</button><button data-g="bmute">Mute all</button><button data-g="bunmute">Unmute all</button><button data-g="bslow">Slow all</button><button data-g="csv">Export CSV</button></div></div></div></div>
 <div class="lockscr" id="lockscr"><span class="logo" style="width:64px;height:64px"></span><h2 id="lkT"></h2><p id="lkM"></p><button class="b2" id="lkOut">Sign out</button></div>
 <div class="auth" id="auth"><div class="acard"><span class="logo" style="width:64px;height:64px"></span><h2 id="aT">Welcome to Vortex</h2><p id="aS"></p>
-<div class="asv" id="aSaved"></div><input id="aU" placeholder="Username" autocomplete="username" maxlength="60" autocapitalize="none"><input id="aM" type="email" placeholder="Email" autocomplete="email" autocapitalize="none" style="display:none"><input id="aP" type="password" placeholder="Password"><input id="aP2" type="password" placeholder="Confirm password"><label class="arem"><input type="checkbox" id="aRem" checked><span>Save this account on this device</span></label>
+<div class="asv" id="aSaved"></div><input id="aU" placeholder="Username" autocomplete="username" maxlength="60" autocapitalize="none"><input id="aM" type="email" placeholder="Email" autocomplete="email" autocapitalize="none" style="display:none"><div class="pwb"><input id="aP" type="password" placeholder="Password"><button type="button" class="eye" id="pwEye" aria-label="Show password" aria-pressed="false"><i data-i="eye" data-s="20"></i></button></div><input id="aP2" type="password" placeholder="Confirm password"><label class="arem"><input type="checkbox" id="aRem" checked><span>Save this account on this device</span></label>
 <div class="aerr" id="aE"></div><button class="b2 pri" id="aGo">Sign in</button><button class="b2" id="aG">Continue with Google</button><button class="b2" id="aH">Continue with GitHub</button><button class="b2" id="aGuest">Continue as Guest</button><button class="alink" id="aF">Forgot password?</button><button class="alink" id="aSw"></button></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -614,6 +815,7 @@ const ICON={
  game:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.3l-1.5 7.4A2.5 2.5 0 0 0 6 17.7L8 15h8l2 2.7a2.5 2.5 0 0 0 4.7-2l-1.5-7.4A4 4 0 0 0 17.3 5Z"/>'
 };
 ICON.vol='<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>';ICON.down='<path d="M12 5v14M5 12l7 7 7-7"/>';ICON.slash='<path d="m15 4-6 16"/>';
+ICON.eye='<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';ICON.eyeoff='<path d="M10.7 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>';ICON.lib='<path d="M4 4v16M9 4v16M14 5l4 15M19 4v16" />';ICON.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';ICON.gear='<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>';
 ICON.logout='<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>';
 ICON.pin='<path d="M12 17v5"/><path d="M9 3h6l-1 7 4 3v2H6v-2l4-3z"/>';ICON.folder='<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>';ICON.user='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
@@ -987,7 +1189,7 @@ async function send(){
   if(wantImg&&udoc&&udoc.noimg&&!isOwner()){toast('An admin turned off image creation for your account');return}
   if(!wantImg&&pending.some(a=>a.kind!=='text')&&!MODEL().vision){toast('Images and PDFs need a Gemini model: Core, Pro or Apex.');return}
   let chat=c0;
-  if(!chat){chat={id:uid(),title:'New chat',messages:[],t:Date.now()};chats.unshift(chat);cur=chat.id}
+  if(!chat){chat={id:uid(),title:'New chat',messages:[],t:Date.now()};if(newProj){chat.project=newProj;newProj=null}chats.unshift(chat);cur=chat.id}
   const atts=pending.slice();
   chat.messages.push({role:'user',content:text,att:pending,img:wantImg||undefined,at:Date.now()});
   if(chat.messages.length===1)chat.title=localTitle(text||(pending[0]&&pending[0].name)||'');
@@ -1261,6 +1463,92 @@ function openSettings(){setTimeout(syncDD,0);$('#pm').value=settings.persona;$('
 const closeSettings=()=>$('#modal').classList.remove('show');
 $('#openSet').onclick=openSettings;$('#setX').onclick=closeSettings;
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeSettings()};
+
+/* ================= SIDEBAR TOOLS: Images, Library, Customize, Projects, Scheduled ================= */
+let newProj=null,pnlK=null,pnlProj=null,pnlForm=false,pnlPL=[];
+const schedKey=()=>'vx_sched_'+(user||'').toLowerCase();
+const getSched=()=>user?LS.get(schedKey(),[]):[];
+const setSched=a=>{if(user)LS.set(schedKey(),a)};
+const projNames=()=>[...new Set([...(settings.projs||[]),...chats.map(c=>c.project).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
+const fmtDT=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const REPN={none:'Once',daily:'Daily',weekly:'Weekly'};
+function openPnl(k){pnlK=k;pnlProj=null;pnlForm=false;closeSideMobile();$('#pnl').classList.add('show');pnlRender()}
+function closePnl(){$('#pnl').classList.remove('show');pnlK=null;pnlProj=null;pnlForm=false}
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>openPnl(b.dataset.nav));
+async function pnlRender(){
+  const b=$('#pnlB'),T=$('#pnlT'),A=$('#pnlA'),sub=!!(pnlProj||pnlForm);
+  A.innerHTML='';$('#pnlBack').style.display=sub?'flex':'none';b.scrollTop=0;
+  if(pnlK==='img'){
+    T.textContent='Images';A.innerHTML=`<button class="pa" id="pnlNewImg">${ic('plus',15)}Create</button>`;
+    const items=[];chats.slice().sort((x,y)=>y.t-x.t).forEach(c=>c.messages.forEach(m=>(m.imgs||[]).forEach(i=>items.push(i.id))));
+    b.innerHTML=items.length?`<div class="pgrid">${items.map(id=>`<button class="pimg" data-pimg="${id}"><img alt="Generated image"></button>`).join('')}</div>`:`<div class="pempty">No images yet.<br>Tap Create, describe what you want, and your images will show up here.</div>`;
+    b.querySelectorAll('[data-pimg]').forEach(async el=>{const id=el.dataset.pimg,u=IMGS[id]||await idbGet(id);if(u){IMGS[id]=u;el.querySelector('img').src=u;el.dataset.ok='1'}else el.style.display='none'});
+  }else if(pnlK==='lib'){
+    T.textContent='Library';const rows=[];
+    chats.slice().sort((x,y)=>y.t-x.t).forEach(c=>c.messages.forEach(m=>(m.att||[]).forEach(a=>rows.push({a,c,at:m.at||c.t}))));
+    b.innerHTML=rows.length?`<div class="pnote">Files and images you have shared in your chats. Tap one to open its chat.</div>`+rows.map(r=>`<div class="prw" data-pchat="${r.c.id}">${ic(r.a.kind==='image'?'image':'file',20)}<div class="pt"><b>${esc(r.a.name||'File')}</b><small>${esc(r.c.title)} · ${fmtDT(r.at)}</small></div></div>`).join(''):`<div class="pempty">Your library is empty.<br>Files and images you attach in chats will be listed here.</div>`;
+  }else if(pnlK==='cust'){
+    T.textContent='Customize';
+    b.innerHTML=`<div class="fld"><label for="cuPm">Personality</label><select id="cuPm">${$('#pm').innerHTML}</select></div><div class="fld"><label for="cuTh">Color theme</label><select id="cuTh">${$('#th').innerHTML}</select></div><div class="fld"><label for="cuFz">Text size</label><select id="cuFz">${$('#fz').innerHTML}</select></div><div class="fld"><label for="cuCi">Custom instructions</label><textarea id="cuCi" maxlength="1500" placeholder="Tell Vortex how you want it to answer, or anything it should know about you."></textarea><small>Vortex follows these in every chat.</small></div><button class="b2 pri" id="cuSave" style="justify-content:center;width:100%">Save</button>`;
+    $('#cuPm').value=settings.persona;$('#cuTh').value=settings.theme;$('#cuFz').value=settings.fs;$('#cuCi').value=settings.instructions||'';
+  }else if(pnlK==='proj'){
+    if(pnlProj){
+      T.textContent=pnlProj;A.innerHTML=`<button class="pa" id="pjNew">${ic('plus',15)}New chat</button><button class="pa dg" id="pjDel" aria-label="Delete project">${ic('trash',15)}</button>`;
+      const l=chats.filter(c=>c.project===pnlProj).sort((x,y)=>y.t-x.t);
+      b.innerHTML=l.length?l.map(c=>`<div class="prw" data-pchat="${c.id}">${ic('edit',18)}<div class="pt"><b>${esc(c.title)}</b><small>${c.messages.length} message${c.messages.length===1?'':'s'} · ${fmtDT(c.t)}</small></div></div>`).join(''):`<div class="pempty">No chats in this project yet.<br>Tap New chat, or use a chat's menu and choose Add to project.</div>`;
+    }else{
+      T.textContent='Projects';A.innerHTML=`<button class="pa" id="pjAdd">${ic('plus',15)}New</button>`;pnlPL=projNames();
+      b.innerHTML=pnlPL.length?`<div class="pnote">Projects keep related chats together.</div>`+pnlPL.map((n,i)=>{const k=chats.filter(c=>c.project===n).length;return `<div class="prw" data-pj="${i}">${ic('folder',20)}<div class="pt"><b>${esc(n)}</b><small>${k} chat${k===1?'':'s'}</small></div></div>`}).join(''):`<div class="pempty">No projects yet.<br>Tap New to create one.</div>`;
+    }
+  }else if(pnlK==='sched'){
+    if(pnlForm){
+      T.textContent='New scheduled prompt';
+      const d=new Date(Date.now()+36e5);d.setSeconds(0,0);const iso=new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+      b.innerHTML=`<div class="fld"><label for="scT">Name</label><input id="scT" maxlength="60" placeholder="Morning news summary"></div><div class="fld"><label for="scP">What should Vortex do?</label><textarea id="scP" maxlength="2000" placeholder="Summarize today's top tech news in 5 bullets."></textarea></div><div class="fld"><label for="scD">When</label><input id="scD" type="datetime-local" value="${iso}"></div><div class="fld"><label for="scR">Repeat</label><select id="scR"><option value="none">Once</option><option value="daily">Every day</option><option value="weekly">Every week</option></select></div><div class="aerr" id="scE"></div><button class="b2 pri" id="scSave" style="justify-content:center;width:100%">Schedule</button>`;
+    }else{
+      T.textContent='Scheduled';A.innerHTML=`<button class="pa" id="scAdd">${ic('plus',15)}New</button>`;
+      const L=getSched().sort((x,y)=>x.next-y.next);
+      b.innerHTML=`<div class="pnote">Scheduled prompts run as a new chat while Vortex is open. If Vortex is closed at that time, the prompt runs the next time you open it.</div>`+(L.length?L.map(x=>`<div class="prw ${x.on?'':'off'}">${ic('clock',20)}<div class="pt"><b>${esc(x.title)}</b><small>${x.on?'Next: '+fmtDT(x.next):'Paused or finished'} · ${REPN[x.rep]||'Once'}</small></div><button class="mini" data-stog="${x.id}">${x.on?'Pause':'Resume'}</button><button class="mini" data-sdel="${x.id}" aria-label="Delete">${ic('trash',15)}</button></div>`).join(''):`<div class="pempty">Nothing scheduled.<br>Tap New to schedule a prompt.</div>`);
+    }
+  }
+}
+$('#pnl').onclick=async e=>{
+  const t=e.target;
+  if(t.closest('#pnlX'))return closePnl();
+  if(t.closest('#pnlBack')){pnlProj=null;pnlForm=false;return pnlRender()}
+  if(t.closest('#pnlNewImg')){closePnl();newChat();imageMode=true;renderPend();input.focus();toast('Describe the image you want');return}
+  const pi=t.closest('[data-pimg]');if(pi&&pi.dataset.ok){openOv('Image','img',IMGS[pi.dataset.pimg]);return}
+  const oc=t.closest('[data-pchat]');if(oc){closePnl();openChat(oc.dataset.pchat);return}
+  if(t.closest('#cuSave')){settings.persona=$('#cuPm').value;settings.theme=$('#cuTh').value;settings.fs=$('#cuFz').value;settings.instructions=$('#cuCi').value.trim();LS.set('vx_settings',settings);applyLook();toast('Saved');return}
+  const pj=t.closest('[data-pj]');if(pj){pnlProj=pnlPL[+pj.dataset.pj];return pnlRender()}
+  if(t.closest('#pjAdd')){let n=await askText('New project','','Create','Group related chats together.','Project name');if(!n||!n.trim())return;n=n.trim().slice(0,30);settings.projs=[...new Set([...(settings.projs||[]),n])];LS.set('vx_settings',settings);pnlProj=n;renderSide();return pnlRender()}
+  if(t.closest('#pjNew')){const n=pnlProj;closePnl();newChat();newProj=n;toast('New chat in '+n);return}
+  if(t.closest('#pjDel')){const n=pnlProj;if(await askConfirm('Delete project "'+n+'"?','Delete','Your chats are kept. They just leave this project.')){chats.forEach(c=>{if(c.project===n)delete c.project});settings.projs=(settings.projs||[]).filter(x=>x!==n);LS.set('vx_settings',settings);save();renderSide();pnlProj=null;pnlRender()}return}
+  if(t.closest('#scAdd')){pnlForm=true;return pnlRender()}
+  if(t.closest('#scSave')){
+    const E=m=>{$('#scE').textContent=m},p=$('#scP').value.trim(),when=new Date($('#scD').value).getTime();
+    if(!p)return E('Write what Vortex should do');if(!when||isNaN(when))return E('Pick a date and time');
+    const L=getSched();L.push({id:uid(),title:($('#scT').value.trim()||p).slice(0,60),prompt:p,next:when,rep:$('#scR').value,on:true});setSched(L);pnlForm=false;toast('Scheduled for '+fmtDT(when));return pnlRender()}
+  const st=t.closest('[data-stog]');if(st){const L=getSched(),x=L.find(y=>y.id===st.dataset.stog);if(x){x.on=!x.on;if(x.on&&x.next<=Date.now())x.next=Date.now()+6e4;setSched(L);pnlRender()}return}
+  const sd=t.closest('[data-sdel]');if(sd){setSched(getSched().filter(y=>y.id!==sd.dataset.sdel));pnlRender();return}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pnlK&&!$('#ov').classList.contains('show')&&!$('#dlg').classList.contains('show'))closePnl()});
+function schedTick(){
+  if(!user||busy||$('#auth').classList.contains('show'))return;
+  const L=getSched(),now=Date.now(),x=L.find(y=>y.on&&y.next<=now);if(!x)return;
+  if(x.rep==='daily'||x.rep==='weekly'){const st=x.rep==='daily'?864e5:6048e5;while(x.next<=now)x.next+=st}else x.on=false;
+  setSched(L);
+  const chat={id:uid(),title:x.title,messages:[],t:Date.now()};chats.unshift(chat);
+  chat.messages.push({role:'user',content:x.prompt,att:[],at:Date.now()});
+  cur=chat.id;save();renderMsgs();renderSide();toast('Running scheduled prompt: '+x.title);
+  if(pnlK==='sched'&&!pnlForm)pnlRender();
+  respond(chat);
+}
+setInterval(schedTick,15000);setTimeout(schedTick,5000);
+/* password eye */
+function pwHide(){const a=$('#aP'),a2=$('#aP2'),e=$('#pwEye');if(!a||!e)return;a.type='password';if(a2)a2.type='password';e.innerHTML=ic('eye',20);e.setAttribute('aria-pressed','false');e.setAttribute('aria-label','Show password')}
+$('#pwEye').onmousedown=e=>e.preventDefault();
+$('#pwEye').onclick=()=>{const a=$('#aP'),show=a.type==='password',e=$('#pwEye');a.type=show?'text':'password';$('#aP2').type=show?'text':'password';e.innerHTML=ic(show?'eyeoff':'eye',20);e.setAttribute('aria-pressed',String(show));e.setAttribute('aria-label',show?'Hide password':'Show password')};
 $('#setSave').onclick=()=>{settings.voiceLang=$('#vl').value;settings.instructions=$('#ci').value.trim();settings.persona=$('#pm').value;settings.theme=$('#th').value;settings.fs=$('#fz').value;settings.fx=$('#sfx').value;settings.wd=$('#swd').value;settings.glass=$('#sglass').value;settings.anim=$('#sanim').value;settings.glow=$('#sglow').value;settings.ts=$('#sts').value;settings.snd=$('#ssnd').value;settings.cnt=$('#scnt').value;settings.enter=$('#sp').value;settings.gl=$('#lm').value;renderUsage();applyLook();LS.set('vx_settings',settings);closeSettings();toast('Settings saved')};
 $('#recheck').onclick=()=>{checkAll();toast('Checking connections…')};
 $('#clearAll').onclick=async()=>{if(await askConfirm('Delete all chats?','Delete all','This can’t be undone.')){chats=[];cur=null;save();renderMsgs();renderSide();closeSettings()}};
@@ -1402,7 +1690,7 @@ let udoc=null,fbUid=null,cloudReady=false,authBusy=false,kickBase=0,lastMsgT=0;
 const users=()=>LS.get('vx_users',{});
 async function hashPw(p,salt){const d=new TextEncoder().encode(salt+':'+p);try{const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{let h=5381;for(const b of d)h=((h<<5)+h+b)|0;return 'f'+(h>>>0).toString(16)}}
 let aMode='in';
-function authMode(m){aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent='';$('#aM').style.display=i?'none':'block';$('#aF').style.display=i?'block':'none';$('#aU').placeholder=i?'Email or username':'Username';$('#aU').autocomplete=i?'username':'nickname';$('#aSw').style.display='block';renderSaved()}
+function authMode(m){pwHide();aMode=m;const i=m==='in';$('#aT').textContent=i?'Welcome back':'Create your account';$('#aS').textContent=i?'Sign in to Vortex':'Pick a username and password';$('#aP2').style.display=i?'none':'block';$('#aP').autocomplete=i?'current-password':'new-password';$('#aGo').textContent=i?'Sign in':'Create account';$('#aSw').textContent=i?'New here? Create an account':'Already have an account? Sign in';$('#aE').textContent='';$('#aM').style.display=i?'none':'block';$('#aF').style.display=i?'block':'none';$('#aU').placeholder=i?'Email or username':'Username';$('#aU').autocomplete=i?'username':'nickname';$('#aSw').style.display='block';renderSaved()}
 $('#aSw').onclick=()=>authMode(aMode==='in'?'up':'in');
 const ADMIN={name:'C4T4L0G',salt:'c4t4l0g-vx',hash:'4c64bc285549565ab0efbe3bf928d324915852a958a529b8dc407a414be95092'};
 const isOwner=()=>{if(!user||typeof fAuth==='undefined'||!fAuth.currentUser)return false;const c=fAuth.currentUser;return c.email==='ramthameen67@gmail.com'&&c.emailVerified===true};
@@ -1624,6 +1912,356 @@ $('#admBar').addEventListener('click',async e=>{const b=e.target.closest('button
 $('#admF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;admFilter=b.dataset.f;document.querySelectorAll('#admF button').forEach(y=>y.classList.toggle('on',y===b));admRender()});
 $('#admQ').addEventListener('input',e=>{admQuery=e.target.value;admRender()});
 admBarPaint();
+
+/* ================= VORTEX CODE ================= */
+/* Vortex Code only: Flint runs here and is not in the normal Vortex model list. */
+ICON.prompt='<path d="m5 7 5 5-5 5M12 18h7"/>';
+const VC_API='~recursive/flint-latest:free',VC_KEY=dk('ZmY3YzFlMzZkZTk3M2UxNTQ2ZTM1MzU2YmM1NzAyMjkwNjY5YWYwNjIzOGY4N2ViYzFkMjc4NGI5MmZlNjdlZC0xdi1yby1rcw==');
+const VCODE={};
+let vcS={sessions:[],cur:null},vcUser=null,vcBusy=false,vcCtrl=null,vcStop=false,vcStuck=true,vcPopI=0,vcPopAll=false,vcPrev=null,vcFrameKey='',vcTab='chat';
+const vcOpenF={};
+const vcKeyName=()=>'vx_code_'+(user||'guest').toLowerCase();
+const vcSes=()=>vcS.sessions.find(s=>s.id===vcS.cur);
+function vcLoad(){const d=LS.get(vcKeyName(),null);vcS=d&&Array.isArray(d.sessions)?d:{sessions:[],cur:null};
+  vcS.sessions.forEach(s=>{s.files=s.files||{};(s.messages||[]).forEach(m=>{if(m.pending){m.pending=false;if(!m.content&&!m.error)m.error='This answer was stopped before it finished.'}})});
+  if(!vcSes())vcS.cur=vcS.sessions[0]?vcS.sessions[0].id:null}
+function vcSave(){vcS.sessions=vcS.sessions.slice(0,30);LS.set(vcKeyName(),vcS)}
+function vcNewSes(){const s={id:uid(),title:'New session',messages:[],files:{},t:Date.now()};vcS.sessions.unshift(s);vcS.cur=s.id;vcSave();return s}
+const VCT=t=>t?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+const vcMime=e=>e==='html'?'text/html':e==='svg'?'image/svg+xml':e==='json'?'application/json':'text/plain';
+
+/* ---- commands ---- */
+const VCC=[
+ {g:'Build',n:'/build',a:'<idea>',d:'Build a complete app or website',need:1,p:a=>`Build this as a complete, polished, working project: ${a}`},
+ {g:'Build',n:'/game',a:'<idea>',d:'Make an original playable game',need:1,p:a=>`Build a complete, original, fun game: ${a}. Add score, game over and restart, touch and keyboard controls, smooth animation, particles and sound effects using WebAudio.`},
+ {g:'Build',n:'/web',a:'<idea>',d:'Design a modern, responsive website',need:1,p:a=>`Design and build a modern, responsive, good-looking website: ${a}. Use real-looking sections, nice typography, smooth animations and mobile-first layout.`},
+ {g:'Build',n:'/plan',a:'<task>',d:'Plan first, no code yet',need:1,p:a=>`Do not write code yet. Make a short step-by-step plan for: ${a}. List the files you would create, the main risks, and what you would build first.`},
+ {g:'Build',n:'/ui',a:'[notes]',d:'Redesign the look of the current app',p:a=>`Redesign the UI of the current workspace app so it looks modern and polished, with better spacing, color, animation and mobile layout. Keep every feature working. ${a}`},
+ {g:'Improve',n:'/fix',a:'[bug]',d:'Find and fix bugs',p:a=>a?`Fix this problem in the workspace code and return the full updated file: ${a}`:'Find and fix all bugs in the workspace code. Briefly list what you fixed, then return the full updated file.'},
+ {g:'Improve',n:'/refactor',a:'[goal]',d:'Clean up and restructure code',p:a=>`Refactor the workspace code for readability and structure without changing behaviour. ${a}`},
+ {g:'Improve',n:'/optimize',a:'[goal]',d:'Make it faster and lighter',p:a=>`Optimize the workspace code for speed and memory use without changing behaviour. Say what you changed. ${a}`},
+ {g:'Improve',n:'/comment',a:'',d:'Add helpful comments',p:()=>'Add clear, useful comments to the workspace code. Do not change the logic. Return the full updated file.'},
+ {g:'Improve',n:'/secure',a:'',d:'Security check of the code',p:()=>'Review the workspace code for security problems such as injection, unsafe input handling and leaked secrets. List each issue with a fix, then return corrected code.'},
+ {g:'Improve',n:'/convert',a:'<language>',d:'Convert code to another language',need:1,p:a=>`Convert the workspace code to ${a}. Keep the same behaviour and return complete files.`},
+ {g:'Understand',n:'/explain',a:'[part]',d:'Explain how the code works',p:a=>`Explain how the workspace code works in simple, clear steps. ${a}`},
+ {g:'Understand',n:'/review',a:'',d:'Code review with suggestions',p:()=>'Do a code review of the workspace code. List problems, risks and improvements in order of importance, with short fixes.'},
+ {g:'Understand',n:'/tests',a:'[focus]',d:'Write tests for the code',p:a=>`Write thorough tests for the workspace code. ${a}`},
+ {g:'Understand',n:'/docs',a:'',d:'Write a README for the project',p:()=>'Write a clear README.md for the workspace project: what it does, how to run it, features and controls.'},
+ {g:'Tools',n:'/regex',a:'<what to match>',d:'Create a regex and explain it',need:1,p:a=>`Write a regular expression for: ${a}. Explain each part and give 5 examples that match and 5 that do not.`},
+ {g:'Tools',n:'/sql',a:'<what you need>',d:'Write an SQL query',need:1,p:a=>`Write an SQL query for: ${a}. Explain it briefly.`},
+ {g:'Tools',n:'/shell',a:'<task>',d:'Write a shell command or script',need:1,p:a=>`Write a shell command or script to: ${a}. Explain what each part does.`},
+ {g:'Tools',n:'/commit',a:'',d:'Write a commit message',p:()=>'Write a good conventional commit message for the latest changes to the workspace code.'},
+ {g:'Workspace',n:'/run',a:'[file]',d:'Run a file in Preview',l:a=>vcRunCmd(a)},
+ {g:'Workspace',n:'/files',a:'',d:'List workspace files',l:()=>vcTabTo('files')},
+ {g:'Workspace',n:'/copy',a:'',d:'Copy the last code block',l:()=>vcCopyLast()},
+ {g:'Workspace',n:'/export',a:'',d:'Download the project as a .zip',l:()=>vcExport()},
+ {g:'Session',n:'/new',a:'',d:'Start a new session',l:()=>{vcNewSes();vcTabTo('chat');vcRender();toast('New session')}},
+ {g:'Session',n:'/clear',a:'',d:'Clear messages and files',l:()=>vcClear()},
+ {g:'Session',n:'/undo',a:'',d:'Remove the last exchange',l:()=>vcUndo()},
+ {g:'Session',n:'/retry',a:'',d:'Ask for the last answer again',l:()=>vcRetry()},
+ {g:'Session',n:'/rename',a:'<name>',d:'Rename this session',l:a=>vcRename(a)},
+ {g:'Session',n:'/sessions',a:'',d:'Switch between sessions',l:()=>vcSheet(true)},
+ {g:'Session',n:'/stats',a:'',d:'Show session stats',l:()=>vcStats()},
+ {g:'Session',n:'/help',a:'',d:'Show all commands',l:()=>vcHelp()}
+];
+
+/* ---- parsing and rendering ---- */
+function vcParts(content){
+  const out=[],re=/```([\w+-]*)([^\n]*)\n?([\s\S]*?)(```|$)/g;let i=0,m,idx=0;content=content||'';
+  while((m=re.exec(content))!==null){
+    if(m.index>i)out.push({t:content.slice(i,m.index)});
+    const b={l:m[1]||'',info:(m[2]||'').trim(),c:(m[3]||'').replace(/\n$/,''),closed:m[4]==='```'};
+    const lg=LANGS[b.l.toLowerCase()],ext=lg?lg[0]:(b.l||'txt').toLowerCase(),lang=lg?lg[1]:(b.l||'Text');
+    const tm=b.info.match(/title\s*=\s*["“”']([^"“”'\n]+)["“”']/);let name=tm?tm[1].trim():'';
+    const lines=b.c?b.c.split('\n').length:0;
+    b.file=!!lg&&(!!name||ext==='html'||lines>=8);
+    if(name){if(!/\.[a-z0-9]{1,5}$/i.test(name))name=slug(name)+'.'+ext}
+    else name=ext==='html'?'index.html':ext==='md'?'README.md':'snippet-'+(idx+1)+'.'+ext;
+    b.name=name.replace(/^\/+/,'');b.ext=ext;b.lang=lang;b.lines=lines;b.idx=idx++;
+    out.push({b});i=m.index+m[0].length;if(m[4]!=='```')break;
+  }
+  if(i<content.length)out.push({t:content.slice(i)});
+  return out;
+}
+const vcRunnable=e=>['html','svg','js','py'].includes(e);
+function vcCard(b,key){
+  if(!b.closed)return `<div class="fc wr"><div class="fc-h"><span class="fi">${ic('code',16)}</span><b>${esc(b.name)}</b><span class="m">writing · ${b.lines} line${b.lines===1?'':'s'}</span></div><div class="fc-bar"></div></div>`;
+  const id='v'+hash(key+':'+b.idx+':'+b.c.length+b.name);VCODE[id]={code:b.c,name:b.name,ext:b.ext,lang:b.lang};
+  const run=vcRunnable(b.ext);
+  return `<div class="fc${vcOpenF[id]?' open':''}"><div class="fc-h" data-vtog="${id}"><span class="fi">${ic(run?'game':'code',16)}</span><b>${esc(b.file?b.name:b.lang)}</b><span class="m">${esc(b.lang)} · ${b.lines} line${b.lines===1?'':'s'}</span><span class="ch">${ic('down',14)}</span></div><pre><code>${hl(b.c,b.ext)}</code></pre><div class="fc-a">${run?`<button class="run" data-vrun="${id}">${ic('play',14)}Run</button>`:''}<button data-vcp="${id}">${ic('copy',14)}Copy</button>${b.file?`<button data-vdl="${id}">${ic('download',14)}Save</button>`:''}</div></div>`;
+}
+function vcBody(m,i){return vcParts(m.content).map(p=>p.b?vcCard(p.b,m.at+':'+i):(p.t.trim()?md(p.t):'')).join('')}
+function vcMsgHTML(m,i,last){
+  if(m.role==='user')return `<div class="vb u"><div class="vb-h"><span class="pr">${ic('prompt',14)}</span><b>you</b><span class="sp"></span>${VCT(m.at)}</div><div class="vt">${esc(m.content)}</div></div>`;
+  const th=m.pending&&!m.content;
+  const body=th?`<div class="vb-th"><span class="dots"><i></i><i></i><i></i></span><span class="vtl">Thinking ${fmtT((Date.now()-m.t0)/1000)}</span></div>`:`<div class="body vb-b">${vcBody(m,i)}</div>`;
+  const foot=!m.pending&&!m.local&&m.content?`<div class="vb-f"><button data-vmc="${i}">${ic('copy',14)}Copy</button>${last?`<button data-vretry>${ic('refresh',14)}Retry</button>`:''}<span class="tag">${m.think!=null?'thought '+fmtT(m.think):''}</span></div>`:'';
+  const err=m.error?`<div class="err">${esc(m.error)}</div><div class="vb-f">${last?`<button data-vretry>${ic('refresh',14)}Try again</button>`:''}</div>`:'';
+  return `<div class="vb a"><div class="vb-h"><span class="pr">${ic('code',14)}</span><b>${m.local?'vortex code':'vortex code · flint'}</b><span class="sp"></span>${VCT(m.at)}</div>${m.content||th?body:''}${foot}${err}</div>`;
+}
+function vcHero(){
+  const cards=[['/build','Make a full app or site'],['/game','Make a playable game'],['/fix','Find and fix bugs'],['/explain','Understand any code'],['/tests','Write tests'],['/review','Get a code review']];
+  return `<div class="vc-hero"><span class="vci"></span><h1>Vortex Code</h1><p>Describe it. Vortex Code builds, runs and fixes it.</p>
+  <div class="vc-boot"><i>$</i> vortex-code --model flint<br><b>ready</b> · ${VCC.length} commands · type <i>/</i> to see them</div>
+  <div class="vc-cards">${cards.map(c=>`<button class="vc-card" data-vcmd="${c[0]}"><code>${c[0]}</code><span>${c[1]}</span></button>`).join('')}</div></div>`;
+}
+function vcRender(){
+  const s=vcSes()||vcNewSes(),col=$('#vcCol');
+  $('#vcSess').textContent=s.title;
+  col.innerHTML=s.messages.length?s.messages.map((m,i)=>vcMsgHTML(m,i,i===s.messages.length-1)).join(''):vcHero();
+  hydrate(col);vcCount();vcPaintSend();
+  if(vcStuck)vcScroll();
+  if(vcTab==='files')vcRenderFiles();
+}
+function vcPaintLast(ai){
+  const col=$('#vcCol'),last=col.lastElementChild;if(!last||!last.classList.contains('a'))return;
+  const s=vcSes();const i=s.messages.indexOf(ai);let b=last.querySelector('.vb-b');
+  if(!b){const th=last.querySelector('.vb-th');if(th)th.remove();b=document.createElement('div');b.className='body vb-b';last.querySelector('.vb-h').after(b)}
+  b.innerHTML=vcBody(ai,i);hydrate(b);if(vcStuck)vcScroll();
+}
+const vcScroll=()=>{const e=$('#vcScroll');e.scrollTop=e.scrollHeight};
+$('#vcScroll').addEventListener('scroll',()=>{const e=$('#vcScroll');vcStuck=e.scrollHeight-e.scrollTop-e.clientHeight<90});
+function vcCount(){const s=vcSes(),n=s?Object.keys(s.files||{}).length:0,e=$('#vcN');e.textContent=n;e.classList.toggle('show',n>0)}
+
+/* ---- workspace ---- */
+function vcCollect(s,m){vcParts(m.content).forEach(p=>{const b=p.b;if(!b||!b.closed||!b.file)return;s.files[b.name]={code:b.c,ext:b.ext,lang:b.lang,t:Date.now()}})}
+function vcDoc(f,s){
+  let code=f.code;
+  if(f.ext==='html'){const fs=Object.entries(s.files||{}),get=p=>{const bn=p.split('/').pop().split('?')[0];return fs.find(([n])=>n===p||n.split('/').pop()===bn)};
+    code=code.replace(/<link[^>]*href=["']([^"']+\.css)["'][^>]*>/gi,(m,p)=>{const x=get(p);return x?'<style>'+x[1].code+'</style>':m})
+      .replace(/<script([^>]*?)src=["']([^"']+\.js)["']([^>]*)>\s*<\/script>/gi,(m,a,p,b2)=>{const x=get(p);return x?'<script'+a+b2+'>'+x[1].code.replace(/<\/script/gi,'<\\/script')+'<\/script>':m})}
+  return {code,ext:f.ext,name:f.name}}
+function vcRun(f){
+  const s=vcSes();if(!f||!vcRunnable(f.ext)){toast('That file type can’t run in the app');return}
+  vcPrev={name:f.name,ext:f.ext,code:f.code};vcFrameKey='';vcTabTo('prev');
+}
+function vcRunCmd(a){
+  const s=vcSes(),fs=Object.entries(s.files||{}).filter(([n,f])=>vcRunnable(f.ext));
+  let hit=a?fs.find(([n])=>n.toLowerCase()===a.toLowerCase()||n.toLowerCase().includes(a.toLowerCase())):(fs.find(([n])=>/^index\.html$/i.test(n))||fs[fs.length-1]);
+  if(!hit){toast(a?'No runnable file called '+a:'Nothing to run yet. Ask Vortex Code to build something.');return}
+  vcRun({name:hit[0],...hit[1]});
+}
+function vcRenderPrev(){
+  const s=vcSes(),fs=Object.entries(s.files||{}).filter(([n,f])=>vcRunnable(f.ext)),bar=$('#vcPbar'),fr=$('#vcFrame');
+  if(vcPrev&&!fs.some(([n])=>n===vcPrev.name)&&!vcPrev.tmp){const x=s.files[vcPrev.name];if(!x)vcPrev=null}
+  if(!vcPrev&&fs.length){const h=fs.find(([n])=>/^index\.html$/i.test(n))||fs[fs.length-1];vcPrev={name:h[0],...h[1]}}
+  if(!vcPrev){bar.innerHTML='';fr.style.background='transparent';fr.style.border='0';fr.innerHTML=`<div class="vc-empty"><span class="vci"></span><br>Nothing to preview yet.<br>Ask Vortex Code to build a game or app, then tap Run.</div>`;vcFrameKey='';return}
+  fr.style.background='';fr.style.border='';
+  const cur=s.files[vcPrev.name]||vcPrev;vcPrev={...vcPrev,...cur,name:vcPrev.name};
+  const key=vcPrev.name+':'+hash(vcPrev.code);
+  bar.innerHTML=`<select id="vcPsel" aria-label="File">${fs.map(([n])=>`<option value="${esc(n)}"${n===vcPrev.name?' selected':''}>${esc(n)}</option>`).join('')||`<option>${esc(vcPrev.name)}</option>`}</select><button class="ib ib-o" id="vcPre" aria-label="Reload">${ic('refresh')}</button><button class="ib ib-o" id="vcPfs" aria-label="Fullscreen">${ic('expand')}</button>`;
+  if(key!==vcFrameKey){vcFrameKey=key;fr.innerHTML='<iframe sandbox="allow-scripts allow-modals allow-forms allow-pointer-lock allow-popups allow-downloads" allow="fullscreen; autoplay; gamepad"></iframe>';fr.firstChild.srcdoc=buildDoc(vcDoc(vcPrev,s))}
+}
+$('#vcPbar').addEventListener('change',e=>{if(e.target.id!=='vcPsel')return;const f=vcSes().files[e.target.value];if(f){vcPrev={name:e.target.value,...f};vcFrameKey='';vcRenderPrev()}});
+$('#vcPbar').addEventListener('click',e=>{
+  if(e.target.closest('#vcPre')){vcFrameKey='';vcRenderPrev()}
+  if(e.target.closest('#vcPfs')){const f=$('#vcFrame iframe');if(f&&f.requestFullscreen)f.requestFullscreen().catch(()=>{})}});
+function vcRenderFiles(){
+  const s=vcSes(),fs=Object.entries(s.files||{}),el=$('#vcFiles');
+  if(!fs.length){el.innerHTML=`<div class="vc-empty"><span class="vci"></span><br>No files yet.<br>Files Vortex Code writes show up here. Tap + in the terminal to import your own.</div>`;return}
+  el.innerHTML=`<div class="vc-bar"><button class="b2" data-vf="zip">${ic('download',16)}Download .zip</button><button class="b2" data-vf="imp">${ic('plus',16)}Import</button></div>`+fs.map(([n,f])=>{const lines=f.code.split('\n').length,id='f:'+n;
+    return `<div class="fr${vcOpenF[id]?' open':''}"><div class="fc-h" data-vfo="${esc(n)}"><span class="fi">${ic(vcRunnable(f.ext)?'game':'file',16)}</span><b>${esc(n)}</b><span class="m">${esc(f.lang||f.ext)} · ${lines} line${lines===1?'':'s'}</span><span class="ch">${ic('down',14)}</span></div><pre><code>${vcOpenF[id]?hl(f.code,f.ext):''}</code></pre><div class="fc-a">${vcRunnable(f.ext)?`<button class="run" data-vfr="${esc(n)}">${ic('play',14)}Run</button>`:''}<button data-vfc="${esc(n)}">${ic('copy',14)}Copy</button><button data-vfd="${esc(n)}">${ic('download',14)}Save</button><button class="dg" data-vfx="${esc(n)}" aria-label="Delete file">${ic('trash',14)}</button></div></div>`}).join('');
+}
+$('#vcFiles').addEventListener('click',async e=>{
+  const s=vcSes(),g=a=>{const b=e.target.closest('['+a+']');return b?b.getAttribute(a):null};
+  let n;
+  if(g('data-vf')==='zip')return vcExport();
+  if(g('data-vf')==='imp')return $('#vcFile').click();
+  if((n=g('data-vfo'))!==null){vcOpenF['f:'+n]=!vcOpenF['f:'+n];vcRenderFiles();return}
+  if((n=g('data-vfr'))!==null){vcRun({name:n,...s.files[n]});return}
+  if((n=g('data-vfc'))!==null){navigator.clipboard.writeText(s.files[n].code).then(()=>toast('Copied '+n));return}
+  if((n=g('data-vfd'))!==null){dl(n.split('/').pop(),s.files[n].code,vcMime(s.files[n].ext));return}
+  if((n=g('data-vfx'))!==null){if(await askConfirm('Delete '+n+'?','Delete','Vortex Code will no longer see this file.')){delete s.files[n];vcSave();vcCount();vcRenderFiles()}}
+});
+function vcZip(files){
+  const te=new TextEncoder(),T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+  const crc=b=>{let c=~0;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+  const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255],parts=[],cd=[];let off=0;
+  for(const f of files){const nm=te.encode(f.name),d=te.encode(f.data),c=crc(d);
+    const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0)]);
+    parts.push(lh,nm,d);
+    cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+d.length}
+  const sz=cd.reduce((a,b)=>a+b.length,0);
+  return new Blob([...parts,...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(sz),...u32(off),0,0])],{type:'application/zip'});
+}
+function vcExport(){const s=vcSes(),fs=Object.entries(s.files||{});if(!fs.length){toast('No files to export yet');return}
+  dl(slug(s.title)+'.zip',vcZip(fs.map(([n,f])=>({name:n,data:f.code}))),'application/zip');toast('Project downloaded')}
+$('#vcFile').onchange=async e=>{const s=vcSes();let n=0;
+  for(const f of [...e.target.files]){if(f.size>400000){toast(f.name+' is too big (400 KB max)');continue}
+    try{const t=await f.text(),ext=(f.name.split('.').pop()||'txt').toLowerCase(),lg=LANGS[ext];s.files[f.name]={code:t,ext:lg?lg[0]:ext,lang:lg?lg[1]:ext.toUpperCase(),t:Date.now()};n++}catch{}}
+  e.target.value='';if(n){vcSave();vcCount();toast(n+' file'+(n>1?'s':'')+' added to the workspace');if(vcTab==='files')vcRenderFiles()}};
+
+/* ---- tabs, menu, sessions ---- */
+function vcTabTo(t){
+  vcTab=t;$('#vc').dataset.t=t;
+  document.querySelectorAll('#vcTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  [['chat','#vcPChat'],['files','#vcPFiles'],['prev','#vcPPrev']].forEach(([k,id])=>$(id).classList.toggle('on',k===t));
+  if(t==='files')vcRenderFiles();if(t==='prev')vcRenderPrev();if(t==='chat'&&vcStuck)vcScroll();
+}
+$('#vcTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)vcTabTo(b.dataset.tab)};
+$('#vcBurger').onclick=()=>document.body.classList.toggle('side-open');
+$('#vcMoreBtn').onclick=e=>{e.stopPropagation();$('#vcMenu').classList.toggle('show')};
+document.addEventListener('click',e=>{if(!e.target.closest('#vcMenu')&&!e.target.closest('#vcMoreBtn'))$('#vcMenu').classList.remove('show');if(!e.target.closest('#vcComp'))vcPop(false)});
+$('#vcMenu').onclick=e=>{const b=e.target.closest('[data-vm]');if(!b)return;$('#vcMenu').classList.remove('show');
+  const a=b.dataset.vm;({new:()=>VCC.find(c=>c.n==='/new').l(),rename:()=>vcRename(''),export:vcExport,copy:vcCopyLast,stats:vcStats,help:vcHelp,clear:vcClear})[a]()};
+function vcSheet(on){const sh=$('#vcSheet');if(on){vcSheetList();sh.classList.add('show')}else sh.classList.remove('show')}
+function vcSheetList(){$('#vcSl').innerHTML=vcS.sessions.map(s=>`<div class="vc-si${s.id===vcS.cur?' on':''}" data-sid="${s.id}"><div class="tx"><b>${esc(s.title)}</b><small>${s.messages.length} message${s.messages.length===1?'':'s'} · ${Object.keys(s.files||{}).length} file${Object.keys(s.files||{}).length===1?'':'s'} · ${new Date(s.t).toLocaleDateString()}</small></div><button class="x" data-sdel="${s.id}" aria-label="Delete session">${ic('trash',16)}</button></div>`).join('');}
+$('#vcSessBtn').onclick=()=>vcSheet(true);$('#vcShX').onclick=()=>vcSheet(false);
+$('#vcSheet').onclick=e=>{if(e.target.id==='vcSheet')vcSheet(false)};
+$('#vcShNew').onclick=()=>{if(vcBusy){toast('Wait for the answer to finish first');return}vcNewSes();vcSheet(false);vcTabTo('chat');vcStuck=true;vcRender()};
+$('#vcSl').onclick=async e=>{
+  const d=e.target.closest('[data-sdel]');
+  if(d){if(vcBusy){toast('Wait for the answer to finish first');return}if(await askConfirm('Delete this session?','Delete','Its messages and files are removed.')){vcS.sessions=vcS.sessions.filter(s=>s.id!==d.dataset.sdel);if(!vcSes())vcS.cur=vcS.sessions[0]?vcS.sessions[0].id:null;if(!vcSes())vcNewSes();vcSave();vcSheetList();vcRender()}return}
+  const r=e.target.closest('[data-sid]');if(r){if(vcBusy){toast('Wait for the answer to finish first');return}vcS.cur=r.dataset.sid;vcSave();vcSheet(false);vcTabTo('chat');vcStuck=true;vcFrameKey='';vcPrev=null;vcRender()}};
+async function vcRename(a){const s=vcSes();const n=(a||'').trim()||await askText('Rename session',s.title);if(n&&n.trim()){s.title=n.trim().slice(0,50);vcSave();vcRender()}}
+async function vcClear(){if(vcBusy)return;const s=vcSes();if(!s.messages.length&&!Object.keys(s.files).length){toast('Already empty');return}
+  if(await askConfirm('Clear this session?','Clear','Messages and workspace files are removed.')){s.messages=[];s.files={};s.title='New session';vcPrev=null;vcFrameKey='';vcSave();vcStuck=true;vcRender()}}
+function vcUndo(){if(vcBusy)return;const s=vcSes();let n=0;while(s.messages.length&&s.messages[s.messages.length-1].role!=='user'){s.messages.pop();n++}if(s.messages.length){s.messages.pop();n++}if(!n){toast('Nothing to undo');return}vcSave();vcRender();toast('Last exchange removed')}
+function vcRetry(){if(vcBusy)return;const s=vcSes();while(s.messages.length&&s.messages[s.messages.length-1].role==='assistant')s.messages.pop();if(!s.messages.length||s.messages[s.messages.length-1].role!=='user'){toast('Nothing to retry');return}vcStuck=true;vcRespond(s)}
+function vcCopyLast(){const s=vcSes();for(let i=s.messages.length-1;i>=0;i--){const m=s.messages[i];if(m.role!=='assistant')continue;const b=vcParts(m.content).filter(p=>p.b&&p.b.closed).pop();if(b){navigator.clipboard.writeText(b.b.c).then(()=>toast('Copied '+b.b.name));return}}toast('No code to copy yet')}
+function vcLocal(text){const s=vcSes();s.messages.push({role:'assistant',local:true,content:text,at:Date.now()});vcSave();vcTabTo('chat');vcStuck=true;vcRender()}
+function vcHelp(){const gs=[...new Set(VCC.map(c=>c.g))];vcLocal('**Vortex Code commands**\n\nType `/` in the terminal to pick one. Commands that use the code look at every file in your workspace.\n\n'+gs.map(g=>`**${g}**\n\n| Command | What it does |\n|---|---|\n`+VCC.filter(c=>c.g===g).map(c=>`| \`${c.n}${c.a?' '+c.a:''}\` | ${c.d} |`).join('\n')).join('\n\n'))}
+function vcStats(){const s=vcSes(),u=s.messages.filter(m=>m.role==='user').length,a=s.messages.filter(m=>m.role==='assistant'&&!m.local&&m.content).length,fs=Object.values(s.files),ln=fs.reduce((x,f)=>x+f.code.split('\n').length,0),ch=s.messages.reduce((x,m)=>x+(m.role==='assistant'&&!m.local?(m.content||'').length:0),0);
+  vcLocal(`**Session stats**\n\n| | |\n|---|---|\n| Prompts | ${u} |\n| Answers | ${a} |\n| Files | ${fs.length} |\n| Lines of code | ${ln.toLocaleString()} |\n| Characters written | ${ch.toLocaleString()} |\n| Model | Flint |`)}
+
+/* ---- slash popup ---- */
+function vcPop(on){const p=$('#vcPop');if(!on){p.classList.remove('show');return}
+  const v=$('#vcIn').value,q=(/^\/(\w*)$/.exec(v)||[,''])[1].toLowerCase();
+  let list=vcPopAll||!v?VCC:VCC.filter(c=>c.n.slice(1).startsWith(q));
+  if(!list.length&&q)list=VCC.filter(c=>c.n.includes(q));
+  if(!list.length){p.classList.remove('show');return}
+  vcPopI=Math.min(vcPopI,list.length-1);let g='',h='';
+  list.forEach((c,i)=>{if(c.g!==g){g=c.g;h+=`<div class="vc-gl">${g}</div>`}h+=`<button class="vc-ci${i===vcPopI?' on':''}" data-pc="${c.n}"><code>${c.n}${c.a?` <i>${esc(c.a)}</i>`:''}</code><span>${c.d}</span></button>`});
+  p.innerHTML=h;p.classList.add('show');p._list=list;const on2=p.querySelector('.on');if(on2)on2.scrollIntoView({block:'nearest'});
+}
+function vcPick(n){
+  const c=VCC.find(x=>x.n===n);if(!c)return;vcPop(false);vcPopAll=false;
+  if(c.l&&!c.a){$('#vcIn').value='';vcAuto();vcPaintSend();c.l('');return}
+  $('#vcIn').value=c.n+' ';vcAuto();vcPaintSend();$('#vcIn').focus();
+}
+$('#vcPop').onclick=e=>{const b=e.target.closest('[data-pc]');if(b)vcPick(b.dataset.pc)};
+$('#vcSlash').onclick=e=>{e.stopPropagation();const p=$('#vcPop');if(p.classList.contains('show')){vcPop(false);vcPopAll=false}else{vcPopAll=true;vcPopI=0;vcPop(true)}};
+
+/* ---- composer ---- */
+const vcIn=$('#vcIn');
+function vcAuto(){vcIn.style.height='auto';vcIn.style.height=Math.min(vcIn.scrollHeight,180)+'px'}
+function vcPaintSend(){const b=$('#vcSend');b.innerHTML=vcBusy?ic('stop',18):ic('up',20);b.disabled=!vcBusy&&!vcIn.value.trim();b.setAttribute('aria-label',vcBusy?'Stop':'Send')}
+vcIn.addEventListener('input',()=>{vcAuto();vcPaintSend();vcPopAll=false;vcPopI=0;if(/^\/\w*$/.test(vcIn.value))vcPop(true);else vcPop(false)});
+vcIn.addEventListener('keydown',e=>{
+  const p=$('#vcPop');
+  if(p.classList.contains('show')&&p._list){
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=p._list.length;vcPopI=(vcPopI+(e.key==='ArrowDown'?1:-1)+n)%n;vcPop(true);return}
+    if(e.key==='Tab'||(e.key==='Enter'&&!e.shiftKey&&!/^\/\w+\s/.test(vcIn.value)&&p._list[vcPopI]&&vcIn.value.trim()!==p._list[vcPopI].n)){e.preventDefault();vcPick(p._list[vcPopI].n);return}
+    if(e.key==='Escape'){vcPop(false);return}
+  }
+  if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();vcSend()}});
+$('#vcSend').onclick=()=>{if(vcBusy){vcStop=true;vcCtrl&&vcCtrl.abort()}else vcSend()};
+$('#vcAdd').onclick=()=>$('#vcFile').click();
+$('#vcCol').addEventListener('click',e=>{
+  const c=e.target.closest('[data-vcmd]');if(c){const cmd=VCC.find(x=>x.n===c.dataset.vcmd);vcIn.value=cmd.n+' ';vcAuto();vcPaintSend();vcIn.focus();return}
+  const t=e.target.closest('[data-vtog]');if(t){const id=t.dataset.vtog;vcOpenF[id]=!vcOpenF[id];t.closest('.fc').classList.toggle('open',vcOpenF[id]);return}
+  const r=e.target.closest('[data-vrun]');if(r){const f=VCODE[r.dataset.vrun];if(f)vcRun(f);return}
+  const cp=e.target.closest('[data-vcp]');if(cp){const f=VCODE[cp.dataset.vcp];if(f)navigator.clipboard.writeText(f.code).then(()=>toast('Copied'));return}
+  const d=e.target.closest('[data-vdl]');if(d){const f=VCODE[d.dataset.vdl];if(f)dl(f.name.split('/').pop(),f.code,vcMime(f.ext));return}
+  const mc=e.target.closest('[data-vmc]');if(mc){const m=vcSes().messages[+mc.dataset.vmc];if(m)navigator.clipboard.writeText(m.content).then(()=>toast('Reply copied'));return}
+  if(e.target.closest('[data-vretry]'))vcRetry()});
+
+/* ---- model call ---- */
+function vcSystem(s){
+  let ws='';const fs=Object.entries(s.files||{});
+  if(fs.length){let left=60000;ws='\n\nWORKSPACE (the current files, always the latest versions):\n';for(const [n,f] of fs){if(left<=0)break;const c=f.code.length>left?f.code.slice(0,left)+'\n/* truncated */':f.code;left-=c.length;ws+=`\n--- FILE: ${n} ---\n${c}\n`}}
+  return `You are Vortex Code, the coding agent inside the Vortex Super Intelligence app. Today is ${new Date().toDateString()}. You write, fix, explain and review code, and you are direct, precise and fast.
+
+OUTPUT RULES:
+- Put every file in a fenced code block whose first line carries the file name, like \`\`\`html title="index.html" or \`\`\`python title="main.py". Never put code outside fenced blocks.
+- For a game, app, tool or website, write ONE complete, self-contained HTML file (inline CSS and JS, libraries only from cdnjs) that works on phones and desktops with touch and keyboard controls and polished visuals. Only split into several files if the user asks, and then link them with relative names such as style.css and app.js.
+- When you change an existing workspace file, return the FULL updated file with the same title. Never return a partial snippet or a diff unless asked.
+- Keep the text around code to 1 to 3 short sentences. Never repeat or re-explain code you just wrote unless asked. Use short bullet lists for plans, reviews and explanations.
+- Python blocks run inside the app (Pyodide with numpy, Pillow and matplotlib). HTML, SVG, JavaScript and Python files can be run from the Preview tab.
+- Slash commands (like /fix or /tests) arrive already expanded into an instruction. Just do the task.
+
+SAFETY: Never write malware, exploits, credential stealers, or code meant to harm or spy on people. Never write sexual content. Action and violence in games is fine in a cartoon style without gore. Otherwise never refuse normal coding work.`+ws+profLine()+(settings.instructions?`\n\nUser's custom instructions:\n${settings.instructions}`:'');
+}
+async function vcStream(messages,signal,cb,act,th){
+  const body={model:VC_API,messages,stream:true,temperature:.6,max_tokens:12000};
+  let res;
+  for(let a=0;a<3;a++){
+    res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+VC_KEY,'HTTP-Referer':location.origin||'https://vortex.app','X-Title':'Vortex Code'},body:JSON.stringify(body)});
+    if(res.status!==429)break;let tx='';try{tx=await res.clone().text()}catch{}
+    if(/per-day|free-models-per-day/i.test(tx)||a===2)break;
+    await new Promise(r=>setTimeout(r,1500*(a+1)));
+  }
+  if(!res.ok)throw await httpErr(res,{p:'or',name:'Flint',api:VC_API});
+  let cut=false,bad=null;
+  await readSSE(res,j=>{act();if(j.error){bad=j.error;return}const c=j.choices?.[0];if(c?.finish_reason==='length')cut=true;const d=c?.delta;if(!d)return;const r=d.reasoning||d.reasoning_content;if(r)th();if(d.content)cb(d.content)});
+  if(bad){const e=new Error(bad.code===429?'Flint is busy right now. Try again in a moment.':(bad.message||'Flint returned an error.'));e.status=+bad.code||502;throw e}
+  return {cut};
+}
+async function vcRespond(s){
+  vcBusy=true;vcStop=false;vcPaintSend();
+  const ai={role:'assistant',content:'',t0:Date.now(),at:Date.now(),pending:true};s.messages.push(ai);vcRender();
+  const base=s.messages.filter(m=>m!==ai&&!m.local&&!(m.role==='assistant'&&!m.content)).map(m=>({role:m.role,content:m.role==='user'?(m.prompt||m.content):fixFence(m.content)}));
+  const sys={role:'system',content:vcSystem(s)};
+  vcCtrl=new AbortController();let slow=false,tm=0,raf=0,strip=false,lastSave=0;
+  const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{slow=true;vcCtrl.abort()},60000)},act=()=>arm();
+  const iv=setInterval(()=>{const el=document.querySelector('#vcCol .vb.a:last-child .vtl');if(el)el.textContent='Thinking '+fmtT((Date.now()-ai.t0)/1000)},250);
+  const paint=()=>{raf=0;vcPaintLast(ai)};
+  const add=d=>{if(strip&&d){d=d.replace(/^\s*```[\w+-]*[^\n]*\n/,'');strip=false}if(ai.think==null)ai.think=(Date.now()-ai.t0)/1000;ai.content+=d;if(!raf)raf=requestAnimationFrame(paint);if(Date.now()-lastSave>2000){lastSave=Date.now();vcSave()}};
+  const fail=e=>{if(vcStop)return;if(slow)ai.error='Flint took too long to answer. Tap Try again.';else if(e.name==='AbortError')return;else ai.error=e.status?e.message:'Couldn’t reach OpenRouter. Check your connection and try again.'};
+  let r;arm();
+  try{r=await vcStream([sys,...base],vcCtrl.signal,add,act,act)}catch(e){fail(e)}
+  for(let k=0;k<4&&!ai.error&&!vcStop&&((r&&r.cut)||codeState(ai.content));k++){
+    const before=ai.content.length;strip=true;r=undefined;arm();
+    try{r=await vcStream([sys,...base,{role:'assistant',content:ai.content},{role:'user',content:CONT}],vcCtrl.signal,add,act,act)}catch(e){fail(e);break}
+    if(ai.content.length===before)break;
+  }
+  clearTimeout(tm);clearInterval(iv);if(raf)cancelAnimationFrame(raf);
+  ai.pending=false;ai.dur=(Date.now()-ai.t0)/1000;
+  if(!ai.content&&!ai.error)s.messages.pop();
+  if(ai.content){ai.content=vcStop&&codeState(ai.content)?fixFence(ai.content):ai.content;vcCollect(s,ai)}
+  vcBusy=false;vcCtrl=null;vcSave();vcRender();
+  if(ai.content&&!ai.error&&!vcStop)ding();
+}
+function vcTitle(text){const t=text.replace(/^\/\w+\s*/,'').trim()||text.replace(/^\//,'');const s=t.charAt(0).toUpperCase()+t.slice(1);return s.replace(/\s+/g,' ').slice(0,36)||'New session'}
+function vcCmd(text){
+  const m=/^\/(\w+)\s*([\s\S]*)$/.exec(text);if(!m){return null}
+  const c=VCC.find(x=>x.n==='/'+m[1].toLowerCase()),arg=m[2].trim();
+  if(!c){toast('Unknown command. Type /help to see all commands.');return false}
+  if(c.l){vcIn.value='';vcAuto();vcPaintSend();vcPop(false);c.l(arg);return 'local'}
+  if(c.need&&!arg){toast('Usage: '+c.n+' '+c.a);return false}
+  return c.p(arg);
+}
+async function vcSend(){
+  if(vcBusy)return;const text=vcIn.value.trim();if(!text)return;
+  if(typeof enforce==='function'){enforce();if($('#lockscr').classList.contains('show'))return}
+  let prompt;
+  if(text[0]==='/'){const r=vcCmd(text);if(r==='local'||r===false)return;prompt=r}
+  if(fxGate())return;
+  if(BADW.test(text)){toast('Please keep it clean');return}
+  if(NSFW.test(text)){toast('I can’t help with sexual content');return}
+  const s=vcSes()||vcNewSes();
+  s.messages.push({role:'user',content:text,prompt:prompt||undefined,at:Date.now()});
+  if(s.messages.filter(x=>x.role==='user').length===1)s.title=vcTitle(text);
+  s.t=Date.now();vcIn.value='';vcAuto();vcPop(false);vcTabTo('chat');vcStuck=true;vcSave();
+  await vcRespond(s);
+}
+
+/* ---- open / close ---- */
+function vcOpen(){
+  if(!user){toast('Sign in first');return}
+  if(vcUser!==user){vcUser=user;vcLoad()}
+  if(!vcSes())vcNewSes();
+  document.body.classList.add('vc-on');closeSideMobile();vcTabTo('chat');vcStuck=true;vcRender();
+  if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>vcIn.focus(),50);
+}
+function vcClose(){document.body.classList.remove('vc-on');$('#vcMenu').classList.remove('show');vcPop(false);vcSheet(false)}
+$('#vcBtn').onclick=vcOpen;
+['#newChat','#topNew'].forEach(q=>$(q).addEventListener('click',vcClose));
+$('#list').addEventListener('click',e=>{if(e.target.closest('[data-id]')&&!e.target.closest('[data-more]'))vcClose()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&document.body.classList.contains('vc-on'))vcClose()});
+setInterval(()=>{if(vcUser!==user){vcUser=user;vcS={sessions:[],cur:null};vcPrev=null;vcFrameKey='';vcClose();if(user)vcLoad()}},800);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vcBusy)try{vcSave()}catch{}});
 
 /* ================= INIT ================= */
 $('#fav').href=LOGO;

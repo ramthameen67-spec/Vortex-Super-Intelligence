@@ -1,65 +1,68 @@
-🌌 Vortex Super Intelligence
+# Vortex
 
-Vortex is an advanced AI platform designed to deliver intelligent, fast and powerful AI experiences through multiple models.
+Vortex is a single-file AI chat app. Everything lives in `Vortex.html`, so there is nothing to build or install.
 
-✨ Features
+## Features
 
-- 🤖 Multiple AI models
-- ⚡ Fast AI responses
-- 🧠 Advanced reasoning
-- 💬 Interactive AI chat
-- 🎨 Modern dark-themed interface
-- 🔄 Multiple intelligence levels
-- 📱 Mobile-friendly design
+- Chat with streaming replies, a thinking indicator, and web search
+- Image creation and image follow-up edits
+- Attach files and images to messages
+- Vortex Code, a built-in coding workspace
+- Accounts with email or username, Google, GitHub, or guest sign-in
+- Saved accounts on the device, with a show/hide eye on the password box
+- Pinned chats, chat search, and per-chat options
+- Themes, personalities, and custom instructions
+- Admin panel for managing accounts
 
-🧠 Vortex Models
+## Sidebar
 
-Model| Provider
-Vortex Nano| Groq Llama 3.1 8B
-Vortex Flash| Groq GPT-OSS 20B
-Vortex Core| Gemini 3.8 Flash
-Vortex Pro| Gemini 3.1 Pro
-Vortex Ultra| Groq GPT-OSS 120B
-Vortex Apex| Gemini 4 Hydrogen
+| Button | What it does |
+| --- | --- |
+| New chat | Starts a fresh chat |
+| Vortex Code | Opens the coding workspace |
+| Search chats | Filters your chat list |
+| Images | Gallery of every image you have generated, plus a Create button |
+| Library | Files and images you have attached in chats |
+| Customize | Personality, color theme, text size, and custom instructions |
+| Settings | Full settings window |
+| Projects | Group related chats and start new chats inside a project |
+| Scheduled | Prompts that run automatically at a set time |
 
-🎨 Design
+### Projects
 
-Vortex features a modern interface with:
+Create a project from the Projects panel, open it to see its chats, and tap New chat to start one inside it. You can also add an existing chat from its menu with Add to project. Deleting a project keeps its chats.
 
-- Deep black and navy backgrounds
-- Purple and blue gradients
-- Smooth animations
-- Modern typography
-- Minimalist layout
+### Scheduled prompts
 
-🛠️ Technologies
+Give a prompt a name, a time, and a repeat (once, daily, or weekly). When the time arrives, Vortex opens a new chat and sends the prompt.
 
-- HTML5
-- CSS3
-- JavaScript
-- Google Gemini API
-- Groq API
+Scheduled prompts only run while Vortex is open. If the app is closed at the scheduled time, the prompt runs the next time you open it.
 
-🚀 Development
+## Running it
 
-Vortex is continuously being developed and improved. New features, models and improvements may arrive in future updates.
+1. Put `Vortex.html` on any static host, or serve it locally:
 
-📌 Project Status
+   ```bash
+   python3 -m http.server 8000
+   ```
 
-Status: Active Development
+2. Open `http://localhost:8000/Vortex.html` in your browser.
 
-👨‍💻 Developer
+Sign-in needs the Firebase project configured inside the file. For Google or GitHub sign-in, add your site's domain under Authorized domains in Firebase Authentication.
 
-Created and developed by C4T4L0G.
+## Data
 
-📜 License
+Chats, settings, projects, and scheduled prompts are stored in your browser's local storage, per account. Generated images are stored in the browser's IndexedDB. Clearing site data removes them.
 
-All rights reserved.
+## Keyboard shortcuts
 
----
-
-<p align="center">VORTEX SUPER INTELLIGENCE
-
-Beyond Intelligence. Beyond Limits.
-
-</p>
+| Keys | Action |
+| --- | --- |
+| Enter | Send message |
+| Shift+Enter | New line |
+| Arrow Up / Down | Recall earlier messages |
+| Ctrl+K | New chat |
+| Ctrl+B | Toggle sidebar |
+| Ctrl+. | Focus mode |
+| Ctrl+/ | Show shortcuts |
+| Esc | Stop a reply or close panels |
