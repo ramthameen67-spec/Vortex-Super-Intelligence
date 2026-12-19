@@ -1,68 +1,71 @@
-# Vortex
+# Vortex Super Intelligence
 
-Vortex is a single-file AI chat app. Everything lives in `Vortex.html`, so there is nothing to build or install.
+Vortex Super Intelligence is a web-based AI chat interface that connects to multiple AI model providers through a Cloudflare Worker.
+
+## Live website
+
+[Open Vortex Super Intelligence](https://ramthameen67-spec.github.io/Vortex-Super-Intelligence/)
 
 ## Features
 
-- Chat with streaming replies, a thinking indicator, and web search
-- Image creation and image follow-up edits
-- Attach files and images to messages
-- Vortex Code, a built-in coding workspace powered by Vortex Syntax, with an Effort button (Low, Medium, High) and a live line count for the code it writes
-- Accounts with email or username, Google, GitHub, or guest sign-in
-- Saved accounts on the device, with a show/hide eye on the password box
-- Pinned chats, chat search, and per-chat options
-- Themes, personalities, and custom instructions
-- Admin panel for managing accounts
+- AI chat interface with model selection
+- Access to models from Groq, Google Gemini and OpenRouter
+- Vortex API key creation and authentication
+- Cloudflare Turnstile verification
+- Server-side provider API keys
 
-## Sidebar
+## Architecture
 
-| Button | What it does |
+- **Frontend:** HTML, CSS and JavaScript hosted on GitHub Pages
+- **Backend:** Cloudflare Workers
+- **Storage:** Cloudflare KV for Vortex API keys
+- **Verification:** Cloudflare Turnstile
+
+The browser sends requests to the Worker, which authenticates the request and routes it to the appropriate AI provider.
+
+## Getting started
+
+1. Open the live website.
+2. Create a Vortex API key and complete the verification.
+3. Select an available model and send a message.
+
+Model availability and usage limits depend on the configured providers.
+
+## Deployment
+
+### Frontend
+
+1. Upload `index.html` to the repository.
+2. Enable GitHub Pages in the repository settings.
+3. Configure the frontend to use your deployed Worker URL.
+
+### Backend
+
+Deploy the Worker on Cloudflare and configure the following secrets:
+
+- `GROQ_API_KEY`
+- `GEMINI_API_KEY`
+- `OPENROUTER_API_KEY`
+- `TURNSTILE_SECRET_KEY`
+- `ADMIN_SECRET`
+
+Bind a Cloudflare KV namespace as `VORTEX_KEYS`. Configure your Turnstile widget and use its public site key in the frontend.
+
+**Security:** Never commit provider API keys, Turnstile secret keys or admin secrets to GitHub. Store them as Cloudflare Worker secrets instead.
+
+## API endpoints
+
+| Endpoint | Purpose |
 | --- | --- |
-| New chat | Starts a fresh chat |
-| Vortex Code | Opens the coding workspace |
-| Search chats | Filters your chat list |
-| Images | Gallery of every image you have generated, plus a Create button |
-| Library | Files and images you have attached in chats |
-| Customize | Personality, color theme, text size, and custom instructions |
-| Settings | Full settings window |
-| Projects | Group related chats and start new chats inside a project |
-| Scheduled | Prompts that run automatically at a set time |
+| `/v1/models` | List available models |
+| `/v1/chat/completions` | Send a chat request |
+| `/public/keys` | Create a Vortex API key |
+| `/admin/keys` | Manage keys through the admin interface |
 
-### Projects
+## Project status
 
-Create a project from the Projects panel, open it to see its chats, and tap New chat to start one inside it. You can also add an existing chat from its menu with Add to project. Deleting a project keeps its chats.
+The Worker is online. End-to-end chat and key creation should be tested after deployment. Image generation and web search are not currently supported by the Worker.
 
-### Scheduled prompts
+## License
 
-Give a prompt a name, a time, and a repeat (once, daily, or weekly). When the time arrives, Vortex opens a new chat and sends the prompt.
-
-Scheduled prompts only run while Vortex is open. If the app is closed at the scheduled time, the prompt runs the next time you open it.
-
-## Running it
-
-1. Put `Vortex.html` on any static host, or serve it locally:
-
-   ```bash
-   python3 -m http.server 8000
-   ```
-
-2. Open `http://localhost:8000/Vortex.html` in your browser.
-
-Sign-in needs the Firebase project configured inside the file. For Google or GitHub sign-in, add your site's domain under Authorized domains in Firebase Authentication.
-
-## Data
-
-Chats, settings, projects, and scheduled prompts are stored in your browser's local storage, per account. Generated images are stored in the browser's IndexedDB. Clearing site data removes them.
-
-## Keyboard shortcuts
-
-| Keys | Action |
-| --- | --- |
-| Enter | Send message |
-| Shift+Enter | New line |
-| Arrow Up / Down | Recall earlier messages |
-| Ctrl+K | New chat |
-| Ctrl+B | Toggle sidebar |
-| Ctrl+. | Focus mode |
-| Ctrl+/ | Show shortcuts |
-| Esc | Stop a reply or close panels |
+No license has been specified yet.
