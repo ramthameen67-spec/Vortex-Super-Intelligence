@@ -855,7 +855,7 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script id="turnstileScript" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 /* ================= CONFIG ================= */
 const dk=s=>atob(s).split('').reverse().join('');
@@ -2437,7 +2437,7 @@ document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$('#'+b.data
 
 /* ================= DEVELOPER API KEYS ================= */
 const API_WORKER='https://vortex-api.ramthameen67.workers.dev';
-const TURNSTILE_SITE_KEY='PASTE_YOUR_TURNSTILE_SITE_KEY_HERE';
+const TURNSTILE_SITE_KEY='0x4AAAAAAG3z3kX8CwszAHGD';
 const API_MODELS=[
  ['Vortex Nano','Vortex/Nano:free','Gemini · 3.5 Flash-Lite'],
  ['Vortex Flash','Vortex/Flash:free','Groq · GPT-OSS 20B'],
@@ -2488,16 +2488,20 @@ let apiTurnstileWidget=null,apiTurnstileToken='';
 function apiOpen(){document.body.classList.add('api-on');closeSideMobile();apiSetTab('keys');apiRenderCreated();$('#apiError').textContent='';$('#apiResult').classList.remove('show');hydrate($('#apiScreen'));apiMountTurnstile()}
 function apiClose(){document.body.classList.remove('api-on')}
 function apiMountTurnstile(){
-  if(TURNSTILE_SITE_KEY==='PASTE_YOUR_TURNSTILE_SITE_KEY_HERE'||!window.turnstile)return;
+  if(!window.turnstile)return;
   if(apiTurnstileWidget!==null)return;
   apiTurnstileWidget=turnstile.render('#apiTurnstile',{sitekey:TURNSTILE_SITE_KEY,theme:'dark',callback:t=>{apiTurnstileToken=t},'expired-callback':()=>{apiTurnstileToken=''},'error-callback':()=>{apiTurnstileToken=''}});
 }
+// The async Turnstile script may finish after the API page is opened.
+document.getElementById('turnstileScript').addEventListener('load',()=>{
+  if(document.body.classList.contains('api-on'))apiMountTurnstile();
+});
 $('#apiKeysBtn').onclick=apiOpen;$('#apiBack').onclick=apiClose;
 $('#apiGenerate').onclick=async()=>{
   const name=$('#apiKeyName').value.trim(),expires=$('#apiExpiry').value,btn=$('#apiGenerate'),err=$('#apiError');
   err.textContent='';$('#apiResult').classList.remove('show');
   if(!name){err.textContent='Enter a name for this API key.';$('#apiKeyName').focus();return}
-  if(!apiTurnstileToken){err.textContent='Complete the Turnstile check first. If it is not showing, add your Turnstile Site Key in the page configuration.';return}
+  if(!apiTurnstileToken){err.textContent='Complete the Turnstile check first. If it does not appear, check your connection and reload.';return}
   btn.disabled=true;btn.textContent='Creating key…';
   try{
     const res=await fetch(API_WORKER+'/public/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,expires_in:expires,turnstile_token:apiTurnstileToken})});
