@@ -769,24 +769,24 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
       <section class="api-card">
         <h2>Create an API key</h2><p class="api-muted">Give your key a name and choose when it should expire.</p>
         <label class="api-label" for="apiKeyName">API key name</label>
-        <input class="api-input" id="apiKeyName" maxlength="50" placeholder="e.g. My website" autocomplete="off">
+        <input class="api-input" id="apiKeyName" maxlength="40" placeholder="e.g. My website" autocomplete="off">
         <label class="api-label" for="apiExpiry">Expiration</label>
         <select class="api-select" id="apiExpiry"><option value="7d">7 days</option><option value="30d" selected>30 days</option><option value="90d">90 days</option><option value="365d">1 year</option><option value="never">Never expires</option></select>
         <div class="api-turnstile" id="apiTurnstile"></div>
         <button class="api-primary" id="apiGenerate"><i data-i="plus" data-s="18"></i> Create API Key</button>
         <div class="api-error" id="apiError" role="alert"></div>
         <div class="api-result" id="apiResult"><strong>API key created — copy it now. It won't be shown again.</strong><div class="api-keyline"><code id="apiKeyValue"></code><button class="api-copy" id="apiCopy">Copy</button></div></div>
-        <p class="api-note">Never share your API key or put it in public website code. The key is shown only once.</p>
+        <p class="api-note">Never put provider secrets in public website code. A newly created Vortex key is saved locally on this device so built-in chat can use your Cloudflare Worker.</p>
       </section>
       <section class="api-card api-created-card">
-        <div class="api-card-head"><div><h2>Your created keys</h2><p class="api-muted">Keys created in this browser are listed here.</p></div><span class="api-count" id="apiKeyCount">0</span></div>
+        <div class="api-card-head"><div><h2>Your created keys</h2><p class="api-muted">Keys created in this browser are listed here. New keys automatically connect built-in Vortex chat on this device.</p></div><span class="api-count" id="apiKeyCount">0</span></div>
         <div class="api-created-list" id="apiCreatedList"><div class="api-empty">No API keys created here yet.</div></div>
       </section>
     </section>
     <section class="api-panel" id="apiModelsPanel">
       <div class="api-hero"><div class="eyebrow">Vortex model catalogue</div><h1>Available models</h1><p>Tap any model to copy its API model ID.</p></div>
       <div class="api-models" id="apiModels"></div>
-      <p class="api-note">Prompt Guard 2 models are classifiers for detecting prompt injection; they are not general chat models. GPT-OSS Safeguard is specialised for safety moderation.</p>
+      <p class="api-note">These are the model IDs currently configured on your Cloudflare Worker. Copy an ID to use it with the Vortex API.</p>
       <p class="api-note api-endpoint">API endpoint: <code>https://vortex-api.ramthameen67.workers.dev/v1/chat/completions</code></p>
     </section>
   </div>
@@ -794,6 +794,7 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
 
 <div class="modal" id="modal"><div class="card">
   <h3>Settings <button class="ib" id="setX" aria-label="Close"><i data-i="x"></i></button></h3>
+  <div class="fld"><label for="vortexApiKey">Vortex API key</label><input class="api-input" id="vortexApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="vtx_…"><small>Create a key in API Keys; newly created keys connect automatically in this browser. Paste a key here to use one from another device. Stored only in this browser.</small></div>
   <div class="fld"><label for="vl">Voice input language</label>
     <select id="vl">
       <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="en-AU">English (Australia)</option><option value="en-IN">English (India)</option>
@@ -858,27 +859,19 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
 <script id="turnstileScript" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 /* ================= CONFIG ================= */
-const dk=s=>atob(s).split('').reverse().join('');
-const KEYS={
-  groq:["Y0hHRUVVSUhOcmhNQ0l3QmdsTWpidk91WUYzYnlkR1dYOGtVMFc2YU4zYVBJNXN1a0g2M19rc2c=","ekpsd0E3eHBzd0dKNkpUd3FHZk42Tzh4WUYzYnlkR1daYmt4NzZxWWtXSjc2UUt5VTNjS19rc2c="].map(dk),
-  gemini:["Z1NBUXVBMkVJdGdscWhHbkcwTF94aDZudEhtc1FxS1lBYUxUa3VvbWxOZ0k2TlI4YkEuUUE=","d3YxaVMtTks2eHhVTHRUYS12M3E1TEJYNW5LOTlNV3VFY2R3SkJ2SHE1SUk2TlI4YkEuUUE="].map(dk),
-  orQ:["NmZiY2U0Zjg1ZDU4MGQxYzRkYTdmYTk3MDdhOWE2YzEyNzk1NTZlY2Q1MDNmNDgxZjhhYjQ2YzU4NTBmODc2MC0xdi1yby1rcw=="].map(dk),
-  orH:["MTBmY2EzMjEzMGY0MjVjYWQ3YzRiZDBiNDk4ZGRlMjQ0NzVmZGY3MGRlNzAzOTllMTdjMDMyY2YwYzA4YWE0NC0xdi1yby1rcw=="].map(dk),
-  orC:["YTM5OWNiODM5NTQzNWRkNjVlOGZhNGZiYjU3ODUzMDAzMjlmNjQ1MGQ5NDkxZmU0MGVkNjQ5ZThjZjU4ZDBhNS0xdi1yby1rcw=="].map(dk),
-  orN:["ZTc3NDAyMzg4YTRhMzIzNTExOTdkNmQyMzdmYzk2N2NjNzEzNTNkNDllOGU2ZGNmOWQwMzk2ZmQ5NWE5MzdlMC0xdi1yby1rcw=="].map(dk)
-};
-/* Edit the `api` IDs below if a provider names a model differently. */
+/* Provider credentials stay on the Cloudflare Worker. Never place them in this public page. */
+/* The public model aliases below are routed through the Cloudflare Worker. */
 const MODELS=[
-  {id:'nano', name:'Vortex Nano', sub:'Gemini 3.5 Flash-Lite', p:'gemini',api:'gemini-3.5-flash-lite', vision:true, fb:['gemini-3.1-flash-lite'], lv:['minimal','minimal','low','low','medium']},
+  {id:'nano', name:'Vortex Nano', sub:'Groq GPT-OSS 20B', p:'groq',api:'openai/gpt-oss-20b',reason:true},
   {id:'flash',name:'Vortex Flash',sub:'Groq GPT-OSS 20B',    p:'groq',  api:'openai/gpt-oss-20b',   reason:true},
   {id:'core', name:'Vortex Core', sub:'Gemini 3.8 Flash · everyday model', p:'gemini',api:'gemini-3.8-flash',vision:true,
     fb:['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'],lv:['minimal','low','low','medium','high']},
   {id:'pro',  name:'Vortex Pro',  sub:'Gemini 3.1 Pro',      p:'gemini',api:'gemini-3.1-pro-preview',vision:true, fb:['gemini-4-hydrogen','gemini-3.8-flash'], lv:['low','low','low','medium','high']},
   {id:'ultra',name:'Vortex Ultra',sub:'Groq GPT-OSS 120B',   p:'groq',  api:'openai/gpt-oss-120b',  reason:true, fb:['openai/gpt-oss-20b']},
   {id:'apex', name:'Vortex Apex', sub:'Gemini 4 Hydrogen',   p:'gemini',api:'gemini-4-hydrogen',     vision:true, fb:['gemini-4-neon','gemini-3.8-flash','gemini-3.5-flash-lite'], lv:['low','low','low','medium','high']},
-  {id:'quantum',name:'Vortex Quantum',sub:'Meta Muse Ember 1.1 · OpenRouter',p:'or',kk:'orQ',api:'meta/muse-ember-1.1:free'},
+  {id:'quantum',name:'Vortex Quantum',sub:'Meta Muse Ember 1.1 · OpenRouter',p:'or',kk:'orQ',api:'meta/muse-ember-1.1'},
   {id:'hyper',name:'Vortex Hyper',sub:'Gemma 4 31B IT · OpenRouter',p:'or',kk:'orH',api:'google/gemma-4-31b-it:free'},
-  {id:'neutron',name:'Vortex Neutron',sub:'Nemotron 3 Nano Omni 30B · OpenRouter',p:'or',kk:'orN',api:'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'},
+  {id:'neutron',name:'Vortex Neutron',sub:'Nemotron 3.5 Super VL · OpenRouter',p:'or',api:'nvidia/nemotron-3.5-super-vl'},
   {id:'helium',name:'Vortex Helium',sub:'Gemini Helium · advanced coding and agents',p:'gemini',api:'gemini-helium',vision:true,fb:['gemini-4-hydrogen','gemini-3.8-flash'],lv:['low','low','medium','high','high']},
   {id:'gemini36',name:'Vortex Pulse',sub:'Gemini 3.6 Flash · multi-step reasoning',p:'gemini',api:'gemini-3.6-flash',vision:true,fb:['gemini-3.8-flash','gemini-3.5-flash-lite'],lv:['minimal','low','low','medium','high']},
   {id:'gemini3preview',name:'Vortex Spark',sub:'Gemini 3 Flash Preview · preview model',p:'gemini',api:'gemini-3-flash-preview',vision:true,fb:['gemini-3.8-flash','gemini-3.6-flash'],lv:['minimal','low','low','medium','high']},
@@ -886,6 +879,14 @@ const MODELS=[
   {id:'qwen38',name:'Vortex Logic',sub:'Groq Qwen 3.8 27B · instruction-following preview',p:'groq',api:'qwen/qwen3.8-27b',reason:true},
   {id:'safeguard',name:'Vortex Guardian',sub:'Groq GPT-OSS Safeguard 20B · safety moderation',p:'groq',api:'openai/gpt-oss-safeguard-20b',reason:true}
 ];
+const WORKER_MODEL_IDS={
+  nano:'Vortex/Nano:free', flash:'Vortex/Flash:free', core:'Vortex/Core:free',
+  pro:'Vortex/Pro:free', ultra:'Vortex/Ultra:free', apex:'Vortex/Apex:free',
+  quantum:'Vortex/Quantum:free', hyper:'Vortex/Hyper:free', neutron:'Vortex/Neutron:free',
+  helium:'Vortex/Helium:free', gemini36:'Vortex/Pulse:free',
+  gemini3preview:'Vortex/Spark:free', gemini31lite:'Vortex/Mini:free',
+  qwen38:'Vortex/Logic:free', safeguard:'Vortex/Guardian:free'
+};
 const canAdm=()=>{try{return isAdmin()}catch{return false}};
 const pcol=m=>m.fold==='gemini'?'#1677FF':m.p==='groq'?'#B68AFF':m.p==='or'?'#2DD4BF':'#1677FF';
 const IMG_MODELS=['gemini-nano-banana-2.1','gemini-3.1-flash-image','gemini-3-pro-image','gemini-3.1-flash-lite-image'];
@@ -955,8 +956,7 @@ const BADW=/\b(cunt\w*|slut\w*|whore\w*|n[i1]gg\w*|f[a4]gg?ot\w*|retard\w*|pussy
 const REFUSE=/^\s*(i[’']?m sorry|sorry|i can[’']?t|i cannot|i am unable|i[’']?m unable|i won[’']?t)[^\n]{0,160}$/i;
 const SAFE=[{category:'HARM_CATEGORY_SEXUALLY_EXPLICIT',threshold:'BLOCK_LOW_AND_ABOVE'}];
 let cur=null,busy=false,ctrl=null,pending=[],stuck=true,imageMode=false;
-const keyIdx={groq:0,gemini:0,or:0};
-const status={groq:null,gemini:null,or:null};
+const status={worker:null};
 const MODEL=(id=FORCE_MODEL||ui.model)=>MODELS.find(x=>x.id===id)||MODELS[2];
 const getCur=()=>chats.find(c=>c.id===cur);
 function save(){if(!user)return;LS.set('vx_chats_'+user.toLowerCase(),chats.map(c=>({...c,messages:c.messages.map(m=>m.att?{...m,att:m.att.map(a=>a.data?{...a,data:undefined}:a)}:m)})));cloudSync()}
@@ -1108,101 +1108,88 @@ function userText(m){
   return t;
 }
 let grq=LS.get('vx_grq',{});
-async function streamGroq(m,e,hist,key,signal,cb,act,th){
-  const big=isBig(hist);const messages=[{role:'system',content:system(e,big)},...hist.map(x=>({role:x.role,content:x.role==='user'?userText(x):x.content}))];
-  const body={model:m.api,messages,stream:true,temperature:.7,max_completion_tokens:big?(m.reason?16000:7000):e.tok+(m.reason?4000:0)};
-  if(m.reason)body.reasoning_effort=e.groq;
-  const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(body)});
-  if(res.ok){const L=+res.headers.get('x-ratelimit-limit-requests'),Rm=+res.headers.get('x-ratelimit-remaining-requests');if(L>0&&Rm>=0){grq[m.api]={lim:L,rem:Rm,t:Date.now()};LS.set('vx_grq',grq);renderUsage()}}
-  if(!res.ok)throw await httpErr(res,m);
-  addUse(m.api,'groq',1,0);let cut=false,tok=0;
-  await readSSE(res,j=>{const us=j.usage||j.x_groq?.usage;if(us&&us.total_tokens)tok=us.total_tokens;if(j.choices?.[0]?.finish_reason==='length')cut=true;const d=j.choices?.[0]?.delta;if(!d)return;if(d.reasoning){act();th(d.reasoning)}if(d.content){act();cb(d.content)}});
-  addUse(m.api,'groq',0,tok);return {cut};
-}
-async function streamOR(m,e,hist,key,signal,cb,act,th){
-  const big=isBig(hist),messages=[{role:'system',content:system(e,big)},...hist.map(x=>{if(x.role!=='user')return {role:x.role,content:x.content};const t=userText(x),fl=(m.vision?(x.att||[]).filter(a=>a.kind!=='text'&&a.data):[]);if(!fl.length)return {role:'user',content:t};
-    return {role:'user',content:[{type:'text',text:t||' '},...fl.map(a=>/^image\//.test(a.mime||'')?{type:'image_url',image_url:{url:a.data}}:{type:'file',file:{filename:a.name||'file.pdf',file_data:a.data}})]}})];
-  const body={model:m.api,messages,stream:true,temperature:.7,max_tokens:big?16000:e.tok+4000};
-  let res;for(let a=0;a<3;a++){
-    res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+key,'HTTP-Referer':location.origin||'https://vortex.app','X-Title':'Vortex'},body:JSON.stringify(body)});
-    if(res.status!==429)break;let tx='';try{tx=await res.clone().text()}catch{}
-    if(/per-day|free-models-per-day/i.test(tx)||a===2)break;
-    await new Promise(r=>setTimeout(r,1500*(a+1)));
-  }
-  if(!res.ok)throw await httpErr(res,m);
-  addUse(m.api,'or',1,0);let cut=false,tok=0,bad=null;
-  await readSSE(res,j=>{act();if(j.error){bad=j.error;return}if(j.usage&&j.usage.total_tokens)tok=j.usage.total_tokens;const c=j.choices?.[0];if(c?.finish_reason==='length')cut=true;const d=c?.delta;if(!d)return;const r=d.reasoning||d.reasoning_content;if(r)th(r);if(d.content)cb(d.content)});
-  if(bad){const e2=new Error(bad.code===429?'Limit reached for this model. Try again later.':(bad.message||'The model returned an error.'));e2.status=+bad.code||502;throw e2}
-  addUse(m.api,'or',0,tok);return {cut};
-}
-async function streamGemini(m,e,hist,key,signal,cb,act,th){
-  const contents=hist.map(x=>{
-    if(x.role==='assistant')return {role:'model',parts:[{text:x.content||' '}]};
-    const parts=[{text:userText(x)||' '}];
-    (x.att||[]).forEach(a=>{if(a.kind!=='text'){if(a.data)parts.push({inlineData:{mimeType:a.mime,data:a.data.split(',')[1]}});else parts[0].text+=`\n[Attachment "${a.name}" is no longer available]`}});
-    return {role:'user',parts};
+async function workerPost(model,messages,options={},signal,meta={}){
+  const apiKey=String(settings.vortexApiKey||'').trim();
+  if(!apiKey)throw new Error('Connect a Vortex API key first. Open API Keys, create a key, and it will be saved automatically in this browser.');
+  const res=await fetch(API_WORKER+'/v1/chat/completions',{
+    method:'POST',signal,
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},
+    body:JSON.stringify({model,messages,...options})
   });
-  const big=isBig(hist),lvl=(m.lv||[])[ui.effort]||'low';
-  const mk=think=>Object.assign({systemInstruction:{parts:[{text:system(e,big)}]},contents,safetySettings:SAFE,generationConfig:Object.assign({temperature:.8,maxOutputTokens:big?48000:e.tok+4000},think?{thinkingConfig:{thinkingLevel:think,includeThoughts:true}}:{})},ui.web?{tools:[{google_search:{}}]}:{});
-  const go=body=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m.api}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
-  let res=await go(mk(lvl));
-  if(res.status===400&&lvl!=='low')res=await go(mk('low'));
-  if(res.status===400)res=await go(mk(null));
-  if(!res.ok)throw await httpErr(res,m);
-  addUse(m.api,'gemini',1,0);let said=false,blocked=false,cut=false,tok=0;const src=new Map();
-  await readSSE(res,j=>{act();if(j.usageMetadata&&j.usageMetadata.totalTokenCount)tok=j.usageMetadata.totalTokenCount;const c=j.candidates?.[0];if(j.promptFeedback?.blockReason||c?.finishReason==='SAFETY'||c?.finishReason==='PROHIBITED_CONTENT')blocked=true;if(c?.finishReason==='MAX_TOKENS')cut=true;
-    (c?.content?.parts||[]).forEach(p=>{if(p.text&&p.thought)th(p.text);else if(p.text){said=true;cb(p.text)}});
-    (c?.groundingMetadata?.groundingChunks||[]).forEach(g=>{if(g.web&&g.web.uri)src.set(g.web.uri,g.web.title||g.web.uri)})});
-  if(!said&&blocked)cb('I can’t help with that. Ask me something else and I’m happy to help.');
-  if(src.size&&!cut)cb('\n\n**Sources:** '+[...src].slice(0,6).map(([u,t])=>`[${t.replace(/[\[\]]/g,'')}](${u})`).join(' · '));
-  addUse(m.api,'gemini',0,tok);return {cut};
+  if(!res.ok)throw await httpErr(res,{p:meta.p||'worker',name:meta.name||model,api:model});
+  return res;
+}
+async function streamVortexWorker(model,messages,options,signal,cb,act,th,meta={}){
+  const res=await workerPost(model,messages,{...options,stream:true},signal,meta);
+  let cut=false,tok=0,bad=null;
+  await readSSE(res,j=>{
+    act&&act();
+    if(j.error){bad=j.error;return}
+    if(j.usage?.total_tokens)tok=j.usage.total_tokens;
+    const choice=j.choices?.[0];
+    if(choice?.finish_reason==='length')cut=true;
+    const delta=choice?.delta;
+    if(!delta)return;
+    const reasoning=delta.reasoning||delta.reasoning_content;
+    if(reasoning&&th)th(reasoning);
+    let content=delta.content;
+    if(Array.isArray(content))content=content.map(part=>part.text||'').join('');
+    if(typeof content==='string'&&content)cb(content);
+  });
+  if(bad){const e=new Error(bad.message||'The model returned an error.');e.status=+bad.code||502;throw e}
+  if(meta.api&&meta.p)addUse(meta.api,meta.p,1,tok);
+  return {cut};
 }
 let usedVia='';
 async function streamReply(hist,signal,cb,over,onTh){
   hist=hist.filter(x=>x.role==='user'||x.content);
-  let m=over||MODEL();if(ui.web&&m.p!=='gemini'){const gc=MODEL('core');m=gc.alt?{...gc,...gc.alt,alt:null,kk:null}:gc}
-  
-  const e=EFFORTS[ui.effort],ks=KEYS[m.kk||m.p],chain=[m.api,...(m.fb||[])];
-  let last,got=false;const wrap=d=>{got=true;cb(d)};
-  for(const api of chain){
-    for(let n=0;n<ks.length;n++){
-      const ki=(keyIdx[m.p]+n)%ks.length;
-      const ac=new AbortController(),kill=()=>ac.abort();signal.addEventListener('abort',kill);
-      let slow=false;const tm=setTimeout(()=>{slow=true;ac.abort()},ui.effort>=3?45000:20000);const act=()=>clearTimeout(tm);
-      try{
-        const rr=await (m.p==='groq'?streamGroq:m.p==='or'?streamOR:streamGemini)({...m,api},e,hist,ks[ki],ac.signal,wrap,act,onTh||(()=>{}));
-        keyIdx[m.p]=ki;status[m.p]=true;paintKey();usedVia=(m.p==='or'?'OpenRouter':m.p==='groq'?'Groq':'Gemini')+' · '+api;
-        if(api!==m.api)toast(m.name+' was busy, so a backup model answered.');
-        return rr;
-      }catch(err){
-        if(slow&&!got&&!signal.aborted){last=Object.assign(new Error(m.name+' took too long to start, and no backup model answered in time. Try again or pick a faster model.'),{status:504});break}
-        if(err.name==='AbortError')throw err;
-        if(got)throw err;
-        last=err;
-        if(!err.status){status[m.p]=false;paintKey();throw new Error('Couldn’t reach '+(m.p==='groq'?'Groq':m.p==='or'?'OpenRouter':'Gemini')+'. Check your connection and try again.')}
-        if(err.status===404||err.status===400)break;
-        if(![401,402,403,429,500,502,503,504].includes(err.status))throw err;
-      }finally{clearTimeout(tm);signal.removeEventListener('abort',kill)}
+  if(ui.web)throw new Error('Web Search is not yet connected to this Cloudflare Worker. Turn off Web Search to continue chatting.');
+  const m=over||MODEL(),workerModel=WORKER_MODEL_IDS[m.id];
+  if(!workerModel)throw new Error('This model is not configured on the Vortex Worker yet.');
+  const e=EFFORTS[ui.effort],big=isBig(hist);
+  const messages=[{role:'system',content:system(e,big)}];
+  hist.forEach(x=>{
+    if(x.role==='assistant'){
+      messages.push({role:'assistant',content:x.content||' '});
+      return;
     }
-  }
-  if(last&&(last.status===401||last.status===403)){status[m.p]=false;paintKey()}
-  if(last&&last.status===503)last.message+='\n\nEvery available server is busy right now. Wait a moment and try again, or switch model.';
-  if(m.alt&&!got&&!signal.aborted){try{return await streamReply(hist,signal,cb,{...m,...m.alt,alt:null,kk:null},onTh)}catch(e2){throw last||e2}}
-  throw last||new Error('Something went wrong.');
+    let text=userText(x)||' ';
+    const attachments=(x.att||[]).filter(a=>a.kind!=='text'&&a.data);
+    const images=m.vision?attachments.filter(a=>/^image\//.test(a.mime||'')):[];
+    const skipped=attachments.filter(a=>!images.includes(a));
+    if(skipped.length)text+='\n\n[Attachments not forwarded by this model route: '+skipped.map(a=>a.name||a.mime||'file').join(', ')+']';
+    const content=images.length
+      ?[{type:'text',text},...images.map(a=>({type:'image_url',image_url:{url:a.data}}))]
+      :text;
+    messages.push({role:'user',content});
+  });
+  const opts={temperature:.7};
+  if(m.p==='groq')opts.max_completion_tokens=big?(m.reason?16000:7000):e.tok+(m.reason?4000:0);
+  else opts.max_tokens=big?16000:e.tok+4000;
+  if(m.p==='groq'&&m.reason)opts.reasoning_effort=e.groq;
+  const requestController=new AbortController(),kill=()=>requestController.abort();
+  signal.addEventListener('abort',kill,{once:true});
+  let slow=false;const timer=setTimeout(()=>{slow=true;requestController.abort()},ui.effort>=3?45000:20000);
+  try{
+    const result=await streamVortexWorker(workerModel,messages,opts,requestController.signal,cb,()=>clearTimeout(timer),onTh||(()=>{}),m);
+    usedVia='Cloudflare Worker · '+workerModel;
+    return result;
+  }catch(err){
+    if(slow&&!signal.aborted){const timeout=new Error(m.name+' took too long to start. Try again or choose another model.');timeout.status=504;throw timeout;}
+    throw err;
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',kill)}
 }
-async function check(p){
-  status[p]=null;paintKey();const KL=p==='or'?KEYS.orC:KEYS[p];
-  for(let i=0;i<KL.length;i++){
-    try{
-      const r=p==='groq'?await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:'Bearer '+KL[i]}})
-        :p==='or'?await fetch('https://openrouter.ai/api/v1/auth/key',{headers:{Authorization:'Bearer '+KL[i]}})
-        :await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':KL[i]}});
-      if(r.ok){status[p]=true;if(p!=='or')keyIdx[p]=i;paintKey();return}
-    }catch{}
-  }
-  status[p]=false;paintKey();
+async function checkWorker(){
+  status.worker=null;paintKey();
+  try{
+    const r=await fetch(API_WORKER+'/',{method:'GET',cache:'no-store'});
+    if(!r.ok)throw new Error('Worker unavailable');
+    const j=await r.json();
+    status.worker=j.status==='online';
+  }catch{status.worker=false}
+  paintKey();
 }
-const checkAll=()=>Promise.all([check('groq'),check('gemini'),check('or')]);
+const checkAll=()=>checkWorker();
 
 /* ================= IMAGES / TITLES / OVERLAY ================= */
 let _idb;const idbOpen=()=>_idb||(_idb=new Promise((res,rej)=>{const r=indexedDB.open('vortex',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -1211,30 +1198,8 @@ async function idbGet(k){try{const d=await idbOpen();return await new Promise((r
 const imgsHTML=m=>m.imgs&&m.imgs.length?`<div class="gis">${m.imgs.map(i=>`<figure class="gi"><img data-iid="${i.id}" data-view="${i.id}" alt="Generated image"><button class="gi-d" data-idl="${i.id}" aria-label="Download image">${ic('download',16)}</button></figure>`).join('')}</div>`:'';
 async function loadImgs(){document.querySelectorAll('#col img[data-iid]').forEach(async im=>{const id=im.dataset.iid;const u=IMGS[id]||await idbGet(id);if(u){IMGS[id]=u;im.src=u}else{const f=im.closest('figure');if(f)f.innerHTML='<div class="gi-miss">Image no longer available</div>'}})}
 
-async function genImage(prompt,atts,signal){
-  const parts=[{text:prompt}];(atts||[]).forEach(a=>{if(a.kind==='image'&&a.data)parts.push({inlineData:{mimeType:a.mime,data:a.data.split(',')[1]}})});
-  const body={contents:[{role:'user',parts}],safetySettings:SAFE,generationConfig:{responseModalities:['TEXT','IMAGE']}};
-  const ks=KEYS.gemini;let last;
-  for(const api of IMG_MODELS){
-    for(let n=0;n<ks.length;n++){
-      const ki=(keyIdx.gemini+n)%ks.length;
-      try{
-        const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${api}:generateContent`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':ks[ki]},body:JSON.stringify(body)});
-        if(!res.ok)throw await httpErr(res,{api});
-        const j=await res.json(),imgs=[],texts=[];
-        (j.candidates?.[0]?.content?.parts||[]).forEach(p=>{const d=p.inlineData||p.inline_data;if(d&&d.data)imgs.push({mime:d.mimeType||d.mime_type||'image/png',data:d.data});else if(p.text&&!p.thought)texts.push(p.text)});
-        if(imgs.length){keyIdx.gemini=ki;status.gemini=true;paintKey();return{imgs,text:texts.join('\n').trim()}}
-        last=new Error(j.promptFeedback?.blockReason?`That request was blocked (${j.promptFeedback.blockReason}). Try describing the image differently.`:(texts.join(' ').trim()||'No image came back. Try describing it differently.'));
-        last.status=0;break;
-      }catch(err){
-        if(err.name==='AbortError')throw err;
-        last=err;if(!err.status)throw new Error('Couldn’t reach Gemini. Check your connection and try again.');
-        if(err.status===404||err.status===400)break;
-      }
-    }
-  }
-  if(last&&last.status===503)last.message+='\n\nImage servers are busy right now. Try again in a moment.';
-  throw last||new Error('Image generation failed.');
+async function genImage(){
+  throw new Error('Image generation is not enabled on the Cloudflare Worker yet. The current Worker only exposes chat completions; a secure image-generation route must be added before this feature can work without exposing provider credentials.');
 }
 
 const GREET=/^(yo+|hi+|hey+|hello+|hiya|heya|howdy|sup|wassup|wazzup|what'?s up|good (morning|afternoon|evening)|greetings)\b[\s!?.,]*(there|vortex|bro|man|mate)?[\s!?.]*$/i;
@@ -1244,14 +1209,12 @@ async function autoTitle(chat){
   if(chat.title==='A Greeting'){save();return}
   const u=chat.messages.find(m=>m.role==='user'),a=chat.messages.find(m=>m.role==='assistant');if(!u)return;
   const prompt=`Name this chat with a short title of 2 to 4 words in Title Case. Describe what the user wants or is doing, not their literal words. No quotes, no punctuation, no emojis.\nExamples:\nUser: Yo -> A Greeting\nUser: make me a snake game -> Snake Game Creation\nUser: whats 15% of 80 -> Percentage Calculation\nUser: draw a dragon -> Dragon Artwork\n\nUser: ${(u.content||(u.att&&u.att[0]&&u.att[0].name)||'').slice(0,300)}\nAssistant: ${(a&&a.content||'').slice(0,200)}\n\nTitle:`;
-  for(const k of KEYS.groq){
-    try{
-      const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:[{role:'user',content:prompt}],temperature:.2,reasoning_effort:'low',max_completion_tokens:400})});
-      if(!r.ok)continue;const j=await r.json();
-      const s=(j.choices?.[0]?.message?.content||'').trim().split('\n')[0].replace(/^title:\s*/i,'').replace(/^["'“‘]+|["'”’.!]+$/g,'').trim();
-      if(s&&s.length<=40){chat.title=s;save();renderSide();return}
-    }catch{}
-  }
+  try{
+    const r=await workerPost('Vortex/Flash:free',[{role:'user',content:prompt}],{stream:false,temperature:.2,max_completion_tokens:400},undefined,{p:'groq',name:'Vortex Flash'});
+    const j=await r.json();
+    const s=(j.choices?.[0]?.message?.content||'').trim().split('\n')[0].replace(/^title:\s*/i,'').replace(/^['"“‘]+|['"”’.!]+$/g,'').trim();
+    if(s&&s.length<=40){chat.title=s;save();renderSide();return}
+  }catch{}
   save();
 }
 
@@ -1511,11 +1474,11 @@ $('#mic').onclick=()=>{
 /* ================= TOP BAR MENUS ================= */
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>m.classList.remove('show'))}
 function paintKey(){
-  const m=MODEL(),s=status[m.p];
+  const s=status.worker;
   $('#keybtn').className='ib keybtn '+(s===true?'ok':s===false?'bad':'chk');
-  $('#keybtn').setAttribute('aria-label','Connection: '+(s===true?'connected':s===false?'not connected':'checking'));
-  const row=(n,s)=>`<div class="kp"><span class="d ${s===true?'ok':s===false?'bad':''}"></span>${n}<em>${s===true?'Connected':s===false?'Not connected':'Checking…'}</em></div>`;
-  $('#keyMenu').innerHTML=row('Groq',status.groq)+row('Gemini',status.gemini)+row('OpenRouter',status.or)+'<hr><button id="kRe"><i data-i="refresh"></i>Recheck</button>';
+  $('#keybtn').setAttribute('aria-label','Cloudflare Worker: '+(s===true?'connected':s===false?'not connected':'checking'));
+  const row=`<div class="kp"><span class="d ${s===true?'ok':s===false?'bad':''}"></span>Cloudflare Worker<em>${s===true?'Connected':s===false?'Not connected':'Checking…'}</em></div>`;
+  $('#keyMenu').innerHTML=row+'<hr><button id="kRe"><i data-i="refresh"></i>Recheck</button>';
   hydrate($('#keyMenu'));
 }
 $('#keybtn').onclick=e=>{e.stopPropagation();const k=$('#keyMenu'),w=k.classList.contains('show');closeMenus();if(!w)k.classList.add('show')};
@@ -1581,11 +1544,11 @@ $('#col').addEventListener('click',e=>{
 sc().addEventListener('scroll',()=>{stuck=sc().scrollHeight-sc().scrollTop-sc().clientHeight<90});
 
 /* settings */
-function openSettings(){setTimeout(syncDD,0);$('#pm').value=settings.persona;$('#th').value=settings.theme;$('#fz').value=settings.fs;$('#sfx').value=settings.fx;$('#swd').value=settings.wd;$('#sglass').value=settings.glass;$('#sanim').value=settings.anim;$('#sglow').value=settings.glow;$('#sts').value=settings.ts;$('#ssnd').value=settings.snd;$('#scnt').value=settings.cnt;$('#sp').value=settings.enter;$('#lm').value=settings.gl;$('#stat').textContent=`${chats.length} chat${chats.length===1?'':'s'} · ${chats.reduce((n,c)=>n+c.messages.length,0)} messages · signed in as ${user||'nobody'}`;$('#vl').value=settings.voiceLang;$('#ci').value=settings.instructions;$('#modal').classList.add('show');closeSideMobile()}
+function openSettings(){setTimeout(syncDD,0);$('#vortexApiKey').value=settings.vortexApiKey||'';$('#pm').value=settings.persona;$('#th').value=settings.theme;$('#fz').value=settings.fs;$('#sfx').value=settings.fx;$('#swd').value=settings.wd;$('#sglass').value=settings.glass;$('#sanim').value=settings.anim;$('#sglow').value=settings.glow;$('#sts').value=settings.ts;$('#ssnd').value=settings.snd;$('#scnt').value=settings.cnt;$('#sp').value=settings.enter;$('#lm').value=settings.gl;$('#stat').textContent=`${chats.length} chat${chats.length===1?'':'s'} · ${chats.reduce((n,c)=>n+c.messages.length,0)} messages · signed in as ${user||'nobody'}`;$('#vl').value=settings.voiceLang;$('#ci').value=settings.instructions;$('#modal').classList.add('show');closeSideMobile()}
 const closeSettings=()=>$('#modal').classList.remove('show');
 $('#openSet').onclick=openSettings;$('#setX').onclick=closeSettings;
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeSettings()};
-$('#setSave').onclick=()=>{settings.voiceLang=$('#vl').value;settings.instructions=$('#ci').value.trim();settings.persona=$('#pm').value;settings.theme=$('#th').value;settings.fs=$('#fz').value;settings.fx=$('#sfx').value;settings.wd=$('#swd').value;settings.glass=$('#sglass').value;settings.anim=$('#sanim').value;settings.glow=$('#sglow').value;settings.ts=$('#sts').value;settings.snd=$('#ssnd').value;settings.cnt=$('#scnt').value;settings.enter=$('#sp').value;settings.gl=$('#lm').value;renderUsage();applyLook();LS.set('vx_settings',settings);closeSettings();toast('Settings saved')};
+$('#setSave').onclick=()=>{settings.vortexApiKey=$('#vortexApiKey').value.trim();settings.voiceLang=$('#vl').value;settings.instructions=$('#ci').value.trim();settings.persona=$('#pm').value;settings.theme=$('#th').value;settings.fs=$('#fz').value;settings.fx=$('#sfx').value;settings.wd=$('#swd').value;settings.glass=$('#sglass').value;settings.anim=$('#sanim').value;settings.glow=$('#sglow').value;settings.ts=$('#sts').value;settings.snd=$('#ssnd').value;settings.cnt=$('#scnt').value;settings.enter=$('#sp').value;settings.gl=$('#lm').value;renderUsage();applyLook();LS.set('vx_settings',settings);closeSettings();toast('Settings saved')};
 $('#recheck').onclick=()=>{checkAll();toast('Checking connections…')};
 $('#clearAll').onclick=async()=>{if(await askConfirm('Delete all chats?','Delete all','This can’t be undone.')){chats=[];cur=null;save();renderMsgs();renderSide();closeSettings()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();closeMenus();closeSettings();closeOv()}});
@@ -1952,7 +1915,7 @@ admBarPaint();
 /* ================= VORTEX CODE ================= */
 /* Vortex Code only: Flint runs here and is not in the normal Vortex model list. */
 ICON.prompt='<path d="m5 7 5 5-5 5M12 18h7"/>';
-const VC_API='~recursive/flint-latest:free',VC_KEY=dk('ZmY3YzFlMzZkZTk3M2UxNTQ2ZTM1MzU2YmM1NzAyMjkwNjY5YWYwNjIzOGY4N2ViYzFkMjc4NGI5MmZlNjdlZC0xdi1yby1rcw==');
+const VC_API='Vortex/Code:free';
 const VCODE={};
 let vcS={sessions:[],cur:null},vcUser=null,vcBusy=false,vcCtrl=null,vcStop=false,vcStuck=true,vcPopI=0,vcPopAll=false,vcPrev=null,vcFrameKey='',vcTab='chat';
 const vcOpenF={};
@@ -2220,19 +2183,7 @@ OUTPUT RULES:
 SAFETY: Never write malware, exploits, credential stealers, or code meant to harm or spy on people. Never write sexual content. Action and violence in games is fine in a cartoon style without gore. Otherwise never refuse normal coding work.`+ws+profLine()+(settings.instructions?`\n\nUser's custom instructions:\n${settings.instructions}`:'');
 }
 async function vcStream(messages,signal,cb,act,th){
-  const body={model:VC_API,messages,stream:true,temperature:.6,max_tokens:12000};
-  let res;
-  for(let a=0;a<3;a++){
-    res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+VC_KEY,'HTTP-Referer':location.origin||'https://vortex.app','X-Title':'Vortex Code'},body:JSON.stringify(body)});
-    if(res.status!==429)break;let tx='';try{tx=await res.clone().text()}catch{}
-    if(/per-day|free-models-per-day/i.test(tx)||a===2)break;
-    await new Promise(r=>setTimeout(r,1500*(a+1)));
-  }
-  if(!res.ok)throw await httpErr(res,{p:'or',name:'Flint',api:VC_API});
-  let cut=false,bad=null;
-  await readSSE(res,j=>{act();if(j.error){bad=j.error;return}const c=j.choices?.[0];if(c?.finish_reason==='length')cut=true;const d=c?.delta;if(!d)return;const r=d.reasoning||d.reasoning_content;if(r)th();if(d.content)cb(d.content)});
-  if(bad){const e=new Error(bad.code===429?'Flint is busy right now. Try again in a moment.':(bad.message||'Flint returned an error.'));e.status=+bad.code||502;throw e}
-  return {cut};
+  return streamVortexWorker(VC_API,messages,{temperature:.6,max_tokens:12000},signal,cb,act,th,{p:'or',name:'Vortex Code'});
 }
 async function vcRespond(s){
   vcBusy=true;vcStop=false;vcPaintSend();
@@ -2439,24 +2390,22 @@ document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$('#'+b.data
 const API_WORKER='https://vortex-api.ramthameen67.workers.dev';
 const TURNSTILE_SITE_KEY='0x4AAAAAAG3z3kX8CwszAHGD';
 const API_MODELS=[
- ['Vortex Nano','Vortex/Nano:free','Gemini · 3.5 Flash-Lite'],
+ ['Vortex Nano','Vortex/Nano:free','Groq · GPT-OSS 20B'],
  ['Vortex Flash','Vortex/Flash:free','Groq · GPT-OSS 20B'],
- ['Vortex Core','Vortex/Core:free','Gemini · 3.8 Flash'],
- ['Vortex Pro','Vortex/Pro:free','Gemini · 3.1 Pro'],
  ['Vortex Ultra','Vortex/Ultra:free','Groq · GPT-OSS 120B'],
+ ['Vortex Logic','Vortex/Logic:free','Groq · Qwen 3.8 27B'],
+ ['Vortex Guardian','Vortex/Guardian:free','Groq · GPT-OSS Safeguard 20B'],
+ ['Vortex Core','Vortex/Core:free','Gemini · 3.8 Flash'],
+ ['Vortex Pro','Vortex/Pro:free','Gemini · 3.1 Pro Preview'],
  ['Vortex Apex','Vortex/Apex:free','Gemini · 4 Hydrogen'],
+ ['Vortex Helium','Vortex/Helium:free','Gemini · Helium'],
+ ['Vortex Pulse','Vortex/Pulse:free','Gemini · 3.6 Flash'],
+ ['Vortex Spark','Vortex/Spark:free','Gemini · 3 Flash Preview'],
+ ['Vortex Mini','Vortex/Mini:free','Gemini · 3.1 Flash-Lite'],
  ['Vortex Quantum','Vortex/Quantum:free','OpenRouter · Meta Muse Ember 1.1'],
  ['Vortex Hyper','Vortex/Hyper:free','OpenRouter · Gemma 4 31B IT'],
  ['Vortex Neutron','Vortex/Neutron:free','OpenRouter · Nemotron 3.5 Super VL'],
- ['Vortex Code','Vortex/Code:free','OpenRouter · Recursive Flint Latest'],
- ['Vortex Helium','Vortex/Helium:free','Gemini · Gemini Helium'],
- ['Vortex Pulse','Vortex/Pulse:free','Gemini · Gemini 3.6 Flash'],
- ['Vortex Spark','Vortex/Spark:free','Gemini · Gemini 3 Flash Preview'],
- ['Vortex Mini','Vortex/Mini:free','Gemini · Gemini 3.1 Flash-Lite'],
- ['Vortex Logic','Vortex/Logic:free','Groq · Qwen 3.8 27B'],
- ['Vortex Guardian','Vortex/Guardian:free','Groq · GPT-OSS Safeguard 20B'],
- ['Vortex Sentinel 22','Vortex/Sentinel-22:free','Groq · Prompt Guard 2 22M · classifier'],
- ['Vortex Sentinel 86','Vortex/Sentinel-86:free','Groq · Prompt Guard 2 86M · classifier']
+ ['Vortex Code','Vortex/Code:free','OpenRouter · Recursive Flint Latest']
 ];
 const API_MODEL_SVGS=[
  `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 23.8 14l10.7 4-10.7 4L20 32.5 16.2 22 5.5 18l10.7-4L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m31 4 1.7 4.3L37 10l-4.3 1.7L31 16l-1.7-4.3L25 10l4.3-1.7L31 4Z" fill="currentColor"/></svg>`,
@@ -2509,6 +2458,7 @@ $('#apiGenerate').onclick=async()=>{
     if(!res.ok)throw new Error(data.error?.message||data.error||data.message||`Request failed (${res.status})`);
     const key=data.api_key||data.key;
     if(!key)throw new Error('The server response did not include an API key.');
+    settings.vortexApiKey=key;LS.set('vx_settings',settings);checkAll();
     $('#apiKeyValue').textContent=key;$('#apiResult').classList.add('show');
     const expiryLabels={'7d':'7 days','30d':'30 days','90d':'90 days','365d':'1 year','never':'Never expires'};
     const saved=apiLoadCreated();saved.unshift({name,created:new Date().toLocaleString(),expiryLabel:expiryLabels[expires]||expires,suffix:String(key).slice(-4)});
