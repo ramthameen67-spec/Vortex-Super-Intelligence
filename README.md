@@ -1,71 +1,86 @@
 # Vortex Super Intelligence
 
-Vortex Super Intelligence is a web-based AI chat interface that connects to multiple AI model providers through a Cloudflare Worker.
+A single-page AI chat app (`Vortex.html`) backed by a Cloudflare Worker (`worker.js`).
+It uses free-tier model providers only and supports chat, web search, image attachments,
+voice input, projects and Firebase sign-in with cloud sync.
 
-## Live website
+## How it works
 
-[Open Vortex Super Intelligence](https://ramthameen67-spec.github.io/Vortex-Super-Intelligence/)
+- **Frontend:** `Vortex.html`, hosted on GitHub Pages. It contains no private keys.
+- **Backend:** a Cloudflare Worker that holds every provider key as a secret and
+  forwards requests to Groq, Gemini and OpenRouter.
+- **Auth and sync:** Firebase Authentication and Firestore. The Firebase web config in
+  the page is public by design. Protect your data with Firestore security rules.
 
 ## Features
 
-- AI chat interface with model selection
-- Access to models from Groq, Google Gemini and OpenRouter
-- Vortex API key creation and authentication
-- Cloudflare Turnstile verification
-- Server-side provider API keys
+- Multiple Vortex models with automatic fallback if one fails or is unavailable
+- Web Search through the Worker (Tavily free tier), with a Sources list on replies
+- No API key needed on the official site (see Access below)
+- Optional API keys for use outside the website
 
-## Architecture
+## Worker setup
 
-- **Frontend:** HTML, CSS and JavaScript hosted on GitHub Pages
-- **Backend:** Cloudflare Workers
-- **Storage:** Cloudflare KV for Vortex API keys
-- **Verification:** Cloudflare Turnstile
+### Bindings
 
-The browser sends requests to the Worker, which authenticates the request and routes it to the appropriate AI provider.
+| Name | Type | Purpose |
+| --- | --- | --- |
+| `VORTEX_KEYS` | KV namespace | Stores hashed API keys and search counters |
 
-## Getting started
+### Secrets (Settings, then Variables and Secrets)
 
-1. Open the live website.
-2. Create a Vortex API key and complete the verification.
-3. Select an available model and send a message.
-
-Model availability and usage limits depend on the configured providers.
-
-## Deployment
-
-### Frontend
-
-1. Upload `index.html` to the repository.
-2. Enable GitHub Pages in the repository settings.
-3. Configure the frontend to use your deployed Worker URL.
-
-### Backend
-
-Deploy the Worker on Cloudflare and configure the following secrets:
-
-- `GROQ_API_KEY`
-- `GEMINI_API_KEY`
-- `OPENROUTER_API_KEY`
-- `TURNSTILE_SECRET_KEY`
-- `ADMIN_SECRET`
-
-Bind a Cloudflare KV namespace as `VORTEX_KEYS`. Configure your Turnstile widget and use its public site key in the frontend.
-
-**Security:** Never commit provider API keys, Turnstile secret keys or admin secrets to GitHub. Store them as Cloudflare Worker secrets instead.
-
-## API endpoints
-
-| Endpoint | Purpose |
+| Name | Needed for |
 | --- | --- |
-| `/v1/models` | List available models |
-| `/v1/chat/completions` | Send a chat request |
-| `/public/keys` | Create a Vortex API key |
-| `/admin/keys` | Manage keys through the admin interface |
+| `GROQ_API_KEY` | Groq models |
+| `GEMINI_API_KEY` | Gemini models |
+| `OPENROUTER_API_KEY` | OpenRouter models |
+| `TAVILY_API_KEY` | Web Search (free key from tavily.com) |
+| `TURNSTILE_SECRET` | Creating API keys |
+| `ADMIN_SECRET` | `/admin/keys` endpoint |
 
-## Project status
+### Optional variable
 
-The Worker is online. End-to-end chat and key creation should be tested after deployment. Image generation and web search are not currently supported by the Worker.
+| Name | Value | Effect |
+| --- | --- | --- |
+| `PUBLIC_ACCESS` | `off` | Requires an API key even on the official site |
 
-## License
+Paste `worker.js` into the Worker editor and click **Deploy** after any change.
+New secrets only take effect after a deploy.
 
-No license has been specified yet.
+## Access
+
+Requests from `https://ramthameen67-spec.github.io` work without an API key.
+Anyone else must send `Authorization: Bearer vtx_...`.
+Web Search is limited to 30 searches per person per day.
+
+Anyone can fake the site origin from a script, so open access is not strong protection.
+If your free provider quotas get abused, set `PUBLIC_ACCESS` to `off`.
+
+## API
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/` | Status and model list |
+| GET | `/v1/models` | Model list |
+| POST | `/v1/chat/completions` | OpenAI-compatible, streaming supported |
+| POST | `/v1/search` | Body: `{ "query": "...", "max_results": 5 }` |
+| POST | `/public/keys` | Create a key (Turnstile required) |
+| POST | `/admin/keys` | Create a key (header `X-Admin-Secret`) |
+
+## Deploying the site
+
+1. Commit `Vortex.html` to your GitHub Pages repository.
+2. Wait about a minute, then hard refresh or open a private tab.
+
+## Troubleshooting
+
+- **"Worker has no /v1/search route":** the Worker was not redeployed.
+- **"Search is not configured":** `TAVILY_API_KEY` is missing or misspelled.
+- **"Unknown model" or 404 from a provider:** check the model name in `MODELS` in `worker.js`.
+- **Old behaviour after updating:** the page is cached, so use a private tab.
+
+## Security
+
+- Never put provider keys in `Vortex.html` or `worker.js`.
+- If a key is ever pasted into a chat, an issue or a commit, delete it and create a new one.
+- Keep Firestore rules limited so each user can only read and write their own data.
