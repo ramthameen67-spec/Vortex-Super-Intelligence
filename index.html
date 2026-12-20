@@ -1110,10 +1110,9 @@ function userText(m){
 let grq=LS.get('vx_grq',{});
 async function workerPost(model,messages,options={},signal,meta={}){
   const apiKey=String(settings.vortexApiKey||'').trim();
-  if(!apiKey)throw new Error('Connect a Vortex API key first. Open API Keys, create a key, and it will be saved automatically in this browser.');
   const res=await fetch(API_WORKER+'/v1/chat/completions',{
     method:'POST',signal,
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},
+    headers:{'Content-Type':'application/json',...(apiKey?{'Authorization':'Bearer '+apiKey}:{})},
     body:JSON.stringify({model,messages,...options})
   });
   if(!res.ok)throw await httpErr(res,{p:meta.p||'worker',name:meta.name||model,api:model});
@@ -1143,8 +1142,7 @@ async function streamVortexWorker(model,messages,options,signal,cb,act,th,meta={
 let usedVia='',usedSources=[];
 async function webSearch(q,signal){
   const apiKey=String(settings.vortexApiKey||'').trim();
-  if(!apiKey)throw new Error('Connect a Vortex API key first to use Web Search.');
-  const res=await fetch(API_WORKER+'/v1/search',{method:'POST',signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},body:JSON.stringify({query:q,max_results:5})});
+  const res=await fetch(API_WORKER+'/v1/search',{method:'POST',signal,headers:{'Content-Type':'application/json',...(apiKey?{'Authorization':'Bearer '+apiKey}:{})},body:JSON.stringify({query:q,max_results:5})});
   if(res.status===404)throw new Error('The Worker has no /v1/search route yet. Deploy worker-search.js and set TAVILY_API_KEY, or turn Web Search off.');
   if(!res.ok){let m='';try{m=(await res.json()).error?.message||''}catch{}throw new Error('Web search failed ('+res.status+')'+(m?': '+m:''))}
   return (await res.json()).results||[];
