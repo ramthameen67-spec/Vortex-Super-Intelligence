@@ -663,9 +663,13 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
 .vc{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 .npg{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 .npg-c{max-height:100%}
-.tobot{bottom:calc(150px + 60px)}
+.tobot{display:none!important}
+.cw{bottom:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:12px}
+.fab{bottom:calc(175px + 60px)}
 body.kb .tabbar,body.focus .tabbar,body.side-open .tabbar{display:none}
 body.kb .main,body.focus .main{padding-bottom:0}
+body.kb .cw,body.focus .cw{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.kb .fab,body.focus .fab{bottom:175px}
 body.kb .vc{bottom:0}body.kb .npg{padding-bottom:0}
 }
 </style>
@@ -896,7 +900,7 @@ body.kb .vc{bottom:0}body.kb .npg{padding-bottom:0}
 </div></div>
 <div class="npg" id="npg"><div class="npg-c"><div class="npg-h"><b id="npT"></b><button class="ib" id="npX" aria-label="Close"><i data-i="x"></i></button></div><div class="npg-b" id="npB"></div></div></div>
 <div class="sheet" id="sheet"><div class="sh-card"><div class="sh-h" id="shT"></div><div id="shL"></div></div></div>
-<nav class="tabbar" id="tabbar" aria-label="Main navigation"><button type="button" data-tab="chat" aria-label="Chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button><button type="button" data-tab="projects" aria-label="Projects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></button><button type="button" data-tab="code" aria-label="Code"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Code</span></button><button type="button" data-tab="games" aria-label="Games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg><span>Games</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Main navigation"><button type="button" data-nav="chat" aria-label="Chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button><button type="button" data-nav="projects" aria-label="Projects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></button><button type="button" data-nav="code" aria-label="Code"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Code</span></button><button type="button" data-nav="games" aria-label="Games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg><span>Games</span></button></nav>
 <div class="dlg" id="appDlg"><div class="dlg-c"><div class="dlg-t">Appearance</div>
 <div class="ap-row"><b>Theme</b><div class="ap-seg ap-wrap" id="apTh"></div></div>
 <div class="ap-row"><b>Accent colour</b><div class="ap-sw" id="apSw"></div></div>
@@ -2683,7 +2687,7 @@ $('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]')
 (function(){
   const bar=$('#tabbar'),GAMES=[["Snake", "Classic snake with swipe controls"], ["Flappy bird", "Tap to fly through pipes"], ["2048", "Slide and merge tiles"], ["Tetris", "Falling blocks and line clears"], ["Pong", "Play against the computer"], ["Memory match", "Flip cards and find pairs"], ["Space shooter", "Dodge and blast enemies"], ["Platformer", "Run and jump through levels"]];
   let last='chat';
-  const setOn=t=>bar.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  const setOn=t=>bar.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===t));
   function sync(){
     const vc=document.body.classList.contains('vc-on'),np=$('#npg').classList.contains('show');
     if(vc)return setOn('code');
@@ -2706,7 +2710,7 @@ $('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]')
     else{i.value='Build a game: ';i.dispatchEvent(new Event('input'));i.focus()}
   });
   bar.onclick=e=>{
-    const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;last=t;
+    const b=e.target.closest('[data-nav]');if(!b)return;const t=b.dataset.nav;last=t;
     if(t==='chat'){base();setOn('chat')}
     else if(t==='projects'){if(document.body.classList.contains('vc-on'))vcClose();$('#nvProj').click()}
     else if(t==='code'){npClose();if(!document.body.classList.contains('vc-on'))$('#vcBtn').click()}
