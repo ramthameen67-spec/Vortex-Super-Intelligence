@@ -618,6 +618,56 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
 .api-model .dot.model-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(119,70,255,.24),rgba(38,111,255,.16));color:#c4a0ff;border:1px solid rgba(167,126,255,.2)}
 .api-model .model-icon svg{width:29px;height:29px;display:block}
 .api-model .model-icon-1{color:#9b8cff!important}.api-model .model-icon-2{color:#b79aff!important}.api-model .model-icon-3{color:#8eaeff!important}.api-model .model-icon-4{color:#c08cff!important}.api-model .model-icon-5{color:#8e9fff!important}.api-model .model-icon-6{color:#d09aff!important}.api-model .model-icon-7{color:#a88cff!important}.api-model .model-icon-8{color:#91a7ff!important}.api-model .model-icon-9{color:#c2a0ff!important}
+
+.fu{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px 44px;animation:fuIn .35s ease both}
+.fu button{background:var(--panel2);border:1px solid var(--line);color:var(--t);font:inherit;font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .15s}
+.fu button:hover{border-color:var(--p);background:rgba(112,43,255,.12)}.fu button:active{transform:scale(.97)}
+@keyframes fuIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#col{zoom:var(--tz,1)}
+.ap-row{margin-top:16px}.ap-row>b{display:block;font-size:12.5px;color:var(--mut);font-weight:500;margin-bottom:10px}
+.ap-sw{display:flex;gap:12px;flex-wrap:wrap}
+.ap-sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px var(--bg);transition:transform .15s}
+.ap-sw button:hover{transform:scale(1.1)}.ap-sw button.on{border-color:var(--t)}
+.ap-seg{display:flex;gap:6px}.ap-seg button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--t);font:inherit;font-size:13px;cursor:pointer}
+.ap-seg button.on{border-color:var(--p);background:rgba(112,43,255,.16)}
+
+.ap-wrap{flex-wrap:wrap}.ap-wrap button{flex:1 1 40%}
+*{scrollbar-width:thin;scrollbar-color:rgba(182,138,255,.28) transparent}
+::selection{background:rgba(112,43,255,.45)}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.rm *,.rm *::before,.rm *::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+.cmd{position:fixed;inset:0;z-index:130;background:rgba(4,5,12,.7);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}.cmd.show{display:flex}
+.cmd-box{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:fuIn .2s ease both}
+.cmd-box input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--t);font:inherit;font-size:15px;padding:16px 18px;outline:none}
+#cmdList{max-height:50vh;overflow:auto;padding:6px}
+#cmdList button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;color:var(--t);font:inherit;font-size:14px;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left}
+#cmdList button.on,#cmdList button:hover{background:rgba(112,43,255,.16)}
+#cmdList button svg{flex:none;color:var(--v)}#cmdList button em{margin-left:auto;font-style:normal;font-size:12px;color:var(--faint)}
+.seltb{position:fixed;z-index:120;display:none;gap:4px;padding:5px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateX(-50%)}.seltb.show{display:flex}
+.seltb button{background:transparent;border:0;color:var(--t);font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer}.seltb button:hover{background:rgba(112,43,255,.2)}
+.tobot{position:fixed;right:18px;bottom:150px;z-index:40;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--t);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .15s,border-color .15s}.tobot.show{display:flex;animation:fuIn .25s ease both}.tobot:hover{border-color:var(--p);transform:translateY(-2px)}
+.offb{position:fixed;top:0;left:0;right:0;z-index:150;background:#3a1620;color:#ffd3da;text-align:center;font-size:13px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;transform:translateY(-110%);transition:transform .25s}.offb.show{transform:none}
+
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:106;background:rgba(14,17,34,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;color:var(--faint);font:inherit;font-size:11px;font-weight:500;padding:6px 0;border-radius:12px;cursor:pointer;position:relative;transition:color .15s,background .15s}
+.tabbar button.on{color:var(--t);background:rgba(112,43,255,.16)}
+.tabbar button.on svg{color:var(--v)}
+.tabbar button:active{transform:scale(.96)}
+.gm-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gm{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--t);font:inherit;padding:14px;border-radius:14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.gm:hover{border-color:var(--p)}.gm:active{transform:scale(.98)}.gm b{font-size:14px}.gm small{font-size:12px;color:var(--mut)}
+.gm-own{grid-column:1/-1;border-style:dashed}
+@media (max-width:899px){
+.tabbar{display:flex}
+.main{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.vc{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.npg{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.npg-c{max-height:100%}
+.tobot{bottom:calc(150px + 60px)}
+body.kb .tabbar,body.focus .tabbar,body.side-open .tabbar{display:none}
+body.kb .main,body.focus .main{padding-bottom:0}
+body.kb .vc{bottom:0}body.kb .npg{padding-bottom:0}
+}
 </style>
 </head>
 <body class="side-open">
@@ -666,7 +716,9 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
       <button data-m="copychat"><i data-i="copy"></i>Copy chat</button>
       <button data-m="stats"><i data-i="bulb"></i>Chat stats</button>
       <button data-m="keys"><i data-i="slash"></i>Shortcuts</button>
-      <button data-m="settings"><i data-i="sliders"></i>Settings</button>
+      <button data-m="appearance"><i data-i="palette"></i>Appearance</button>
+<button data-m="palette"><i data-i="slash"></i>Command palette</button>
+<button data-m="settings"><i data-i="sliders"></i>Settings</button>
       <hr>
       <button data-m="delete" class="danger"><i data-i="trash"></i>Delete chat</button>
     </div>
@@ -844,6 +896,18 @@ body.api-on .main> :not(.api-screen){visibility:hidden}
 </div></div>
 <div class="npg" id="npg"><div class="npg-c"><div class="npg-h"><b id="npT"></b><button class="ib" id="npX" aria-label="Close"><i data-i="x"></i></button></div><div class="npg-b" id="npB"></div></div></div>
 <div class="sheet" id="sheet"><div class="sh-card"><div class="sh-h" id="shT"></div><div id="shL"></div></div></div>
+<nav class="tabbar" id="tabbar" aria-label="Main navigation"><button type="button" data-tab="chat" aria-label="Chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button><button type="button" data-tab="projects" aria-label="Projects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></button><button type="button" data-tab="code" aria-label="Code"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Code</span></button><button type="button" data-tab="games" aria-label="Games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg><span>Games</span></button></nav>
+<div class="dlg" id="appDlg"><div class="dlg-c"><div class="dlg-t">Appearance</div>
+<div class="ap-row"><b>Theme</b><div class="ap-seg ap-wrap" id="apTh"></div></div>
+<div class="ap-row"><b>Accent colour</b><div class="ap-sw" id="apSw"></div></div>
+<div class="ap-row"><b>Text size</b><div class="ap-seg" id="apSz"><button data-z="0.92">Small</button><button data-z="1">Default</button><button data-z="1.1">Large</button><button data-z="1.2">Larger</button></div></div>
+<div class="ap-row"><b>Font</b><div class="ap-seg ap-wrap" id="apFt"></div></div>
+<div class="ap-row"><b>Motion</b><div class="ap-seg" id="apMo"><button data-m="0">Animated</button><button data-m="1">Reduced</button></div></div>
+<div class="dlg-b"><button class="b2" id="apReset">Reset</button><button class="b2 pri" id="apDone">Done</button></div></div></div>
+<div class="cmd" id="cmd"><div class="cmd-box"><input id="cmdIn" placeholder="Type a command" autocomplete="off" spellcheck="false"><div id="cmdList"></div></div></div>
+<div class="seltb" id="seltb"><button id="stCopy">Copy</button><button id="stAsk">Ask about this</button></div>
+<button class="tobot" id="tobot" aria-label="Scroll to latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+<div class="offb" id="offb">You are offline. Messages will not send until you reconnect.</div>
 <div class="dlg" id="dlg"><div class="dlg-c"><div class="dlg-t" id="dgT"></div><div class="dlg-m" id="dgM"></div><input id="dgI" autocomplete="off"><div class="dlg-b"><button class="b2" id="dgNo">Cancel</button><button class="b2 pri" id="dgYes">OK</button></div></div></div>
 <div class="drop" id="drop">Drop files to attach</div>
 <div class="cmenu" id="cmenu"><button data-c="pin"><i data-i="pin"></i><span>Pin</span></button><button data-c="rename"><i data-i="edit"></i>Rename</button><button data-c="project"><i data-i="folder"></i>Add to project</button><button data-c="delete" class="danger"><i data-i="trash"></i>Delete</button></div>
@@ -939,6 +1003,7 @@ ICON.cpu='<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9.5 3v4M14.
 ICON.vol='<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>';ICON.down='<path d="M12 5v14M5 12l7 7 7-7"/>';ICON.slash='<path d="m15 4-6 16"/>';
 ICON.logout='<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>';
 ICON.pin='<path d="M12 17v5"/><path d="M9 3h6l-1 7 4 3v2H6v-2l4-3z"/>';ICON.folder='<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>';ICON.user='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+ICON.palette='<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 1.5-3.3"/>';
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 const hydrate=(root=document)=>root.querySelectorAll('i[data-i]').forEach(e=>{e.innerHTML=ic(e.dataset.i,+e.dataset.s||18)});
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1377,6 +1442,7 @@ async function respond(chat,cont){
   if(!ai.content&&!ai.error&&!ai.interrupted)chat.messages.pop();
   busy=false;ctrl=null;lock(false);save();paintSend();renderMsgs();renderSide();
   if(!ai.error&&!ai.interrupted&&!userStop&&ai.content)ding();
+if(!ai.error&&!ai.interrupted&&!userStop&&ai.content&&ai.content.length>120)suggestFollowups(ai,chat);
   if(ai.interrupted){if(!document.hidden)setTimeout(resumeAny,800)}else if(document.hidden&&ai.content)done(chat);
 }
 async function respondImage(chat,prompt,atts){
@@ -1675,7 +1741,7 @@ const cntEl=document.createElement('div');cntEl.className='cnt';document.querySe
 function renderCnt(){const n=input.value.length;cntEl.textContent=settings.cnt!=='0'&&n>0?`${n.toLocaleString()} chars · ~${Math.ceil(n/4)} tokens`:''}
 input.addEventListener('input',renderCnt);
 function ding(){if(settings.snd!=='1')return;try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),t=c.currentTime;[660,880].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),s=t+i*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.12,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.22);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+.25)});setTimeout(()=>c.close(),900)}catch{}}
-function showKeys(){dlg({title:'Keyboard shortcuts',ok:'Close',msg:'Enter: send message\nShift+Enter: new line\nArrow Up / Down: recall your earlier messages\nCtrl+K: new chat\nCtrl+B: toggle sidebar\nCtrl+. : focus mode (Esc exits)\nCtrl+/ : show this list\nEsc: stop a reply or close panels'})}
+function showKeys(){dlg({title:'Keyboard shortcuts',ok:'Close',msg:'Enter: send message\nShift+Enter: new line\nArrow Up / Down: recall your earlier messages\nCtrl+K: new chat\nCtrl+B: toggle sidebar\nCtrl+. : focus mode (Esc exits)\nCtrl+/ : show this list\nCtrl+J: command palette\nEsc: stop a reply or close panels'})}
 function showStats(c){const ms=c.messages,w=s=>(s.match(/\S+/g)||[]).length,us=ms.filter(m=>m.role==='user'),as=ms.filter(m=>m.role==='assistant'),chars=ms.reduce((n,m)=>n+(m.content||'').length,0);
   dlg({title:'Chat stats',ok:'Close',msg:`Messages: ${ms.length} (${us.length} from you, ${as.length} from Vortex)\nWords: you ${us.reduce((n,m)=>n+w(m.content||''),0)}, Vortex ${as.reduce((n,m)=>n+w(m.content||''),0)}\nEstimated size: about ${Math.round(chars/4).toLocaleString()} tokens\nLast active: ${new Date(c.t).toLocaleString()}`})}
 let recallI=-1,recallVal=null;
@@ -2500,6 +2566,158 @@ $('#fav').href=LOGO;
 if(innerWidth<900)document.body.classList.remove('side-open');
 hydrate();paintPills();paintKey();renderSide();renderMsgs();renderPend();checkAll();
 loadScr(true,'Loading…');
+
+/* ================= FOLLOW-UP SUGGESTIONS ================= */
+async function suggestFollowups(ai,chatRef){
+  try{
+    const res=await workerPost('Vortex/Flash:free',[
+      {role:'system',content:'Suggest exactly 3 short follow-up questions (max 9 words each) the user might ask next. Reply with ONLY a JSON array of 3 strings.'},
+      {role:'user',content:'Assistant reply:\n'+ai.content.replace(/\*\*Sources\*\*[\s\S]*$/,'').slice(0,1500)}
+    ],{stream:false,temperature:.6,max_completion_tokens:600,reasoning_effort:'low'},undefined,{p:'groq',name:'Vortex Flash'});
+    const j=await res.json(),t=String(j.choices?.[0]?.message?.content||'').replace(/```json|```/g,'').trim();
+    const arr=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1)).map(x=>String(x).trim()).filter(Boolean).slice(0,3);
+    const last=chatRef.messages[chatRef.messages.length-1];
+    if(!arr.length||busy||chatRef!==getCur()||last!==ai)return;
+    document.querySelectorAll('#col .fu').forEach(n=>n.remove());
+    const box=document.createElement('div');box.className='fu';
+    arr.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;
+      b.onclick=()=>{box.remove();$('#input').value=q;send()};box.appendChild(b)});
+    $('#col').appendChild(box);
+  }catch{}
+}
+
+/* ================= APPEARANCE ================= */
+const AP_COLORS=['#702BFF','#1677FF','#14B8A6','#22C55E','#F59E0B','#F43F5E'];
+const AP_THEMES={Midnight:null,Black:['#000000','#07070B','#0C0C12'],Graphite:['#121316','#181A1E','#1E2127'],Ocean:['#06101C','#0A1727','#0F1F33']};
+const AP_FONTS={Inter:null,System:'-apple-system,"Segoe UI",Roboto,sans-serif',Serif:'Georgia,"Times New Roman",serif',Mono:'"JetBrains Mono",ui-monospace,monospace'};
+let ap=Object.assign({c:'#702BFF',z:1,t:'Midnight',f:'Inter',m:0},LS.get('vx_app',{}));
+const apFontStyle=document.head.appendChild(document.createElement('style'));
+function applyAp(){
+  const r=document.documentElement.style,th=AP_THEMES[ap.t];
+  r.setProperty('--p',ap.c);r.setProperty('--grad','linear-gradient(135deg,'+ap.c+' 0%,#1677FF 100%)');r.setProperty('--tz',ap.z);
+  ['--bg','--panel','--panel2'].forEach((k,n)=>th?r.setProperty(k,th[n]):r.removeProperty(k));
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=th?th[0]:'#090B14';
+  apFontStyle.textContent=AP_FONTS[ap.f]?'body{font-family:'+AP_FONTS[ap.f]+'!important}':'';
+  document.documentElement.classList.toggle('rm',+ap.m===1);
+  const on=(b,v)=>b.classList.toggle('on',String(v)===b.dataset.k);
+  $('#apTh').innerHTML=Object.keys(AP_THEMES).map(n=>`<button type="button" data-k="${n}" class="${n===ap.t?'on':''}">${n}</button>`).join('');
+  $('#apFt').innerHTML=Object.keys(AP_FONTS).map(n=>`<button type="button" data-k="${n}" class="${n===ap.f?'on':''}">${n}</button>`).join('');
+  $('#apSw').innerHTML=AP_COLORS.map(c=>`<button type="button" data-c="${c}" aria-label="Accent ${c}" style="background:${c}" class="${c===ap.c?'on':''}"></button>`).join('');
+  $('#apSz').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.z===+ap.z));
+  $('#apMo').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.m===+ap.m));
+}
+const apSave=()=>{LS.set('vx_app',ap);applyAp()};
+$('#apSw').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ap.c=b.dataset.c;apSave()}};
+$('#apSz').onclick=e=>{const b=e.target.closest('[data-z]');if(b){ap.z=+b.dataset.z;apSave()}};
+$('#apTh').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ap.t=b.dataset.k;apSave()}};
+$('#apFt').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ap.f=b.dataset.k;apSave()}};
+$('#apMo').onclick=e=>{const b=e.target.closest('[data-m]');if(b){ap.m=+b.dataset.m;apSave()}};
+$('#apReset').onclick=()=>{ap={c:'#702BFF',z:1,t:'Midnight',f:'Inter',m:0};apSave()};
+$('#apDone').onclick=()=>$('#appDlg').classList.remove('show');
+$('#appDlg').onclick=e=>{if(e.target.id==='appDlg')$('#appDlg').classList.remove('show')};
+const openAp=()=>$('#appDlg').classList.add('show');
+applyAp();
+
+/* ================= COMMAND PALETTE ================= */
+const menuClick=m=>()=>{const b=document.querySelector('#moreMenu [data-m="'+m+'"]');if(b)b.click()};
+const CMDS=[
+  {n:'New chat',i:'edit',k:'Ctrl K',f:()=>newChat()},
+  {n:'Toggle sidebar',i:'menu',k:'Ctrl B',f:()=>document.body.classList.toggle('side-open')},
+  {n:'Focus mode',i:'eye',k:'Ctrl .',f:()=>{document.body.classList.toggle('focus');document.body.classList.remove('side-open')}},
+  {n:'Appearance',i:'palette',f:openAp},
+  {n:'Rename chat',i:'edit',f:menuClick('rename')},
+  {n:'Export chat',i:'download',f:menuClick('export')},
+  {n:'Copy chat',i:'copy',f:menuClick('copychat')},
+  {n:'Chat stats',i:'bulb',f:menuClick('stats')},
+  {n:'Keyboard shortcuts',i:'slash',k:'Ctrl /',f:menuClick('keys')},
+  {n:'Settings',i:'sliders',f:menuClick('settings')}
+];
+let cmdSel=0,cmdRows=[];
+function cmdPaint(){
+  const q=$('#cmdIn').value.trim().toLowerCase();
+  cmdRows=CMDS.filter(c=>c.n.toLowerCase().includes(q));cmdSel=Math.min(cmdSel,Math.max(cmdRows.length-1,0));
+  $('#cmdList').innerHTML=cmdRows.length?cmdRows.map((c,n)=>`<button type="button" data-n="${n}" class="${n===cmdSel?'on':''}">${ic(ICON[c.i]?c.i:'edit',18)}<span>${c.n}</span>${c.k?`<em>${c.k}</em>`:''}</button>`).join(''):'<div style="padding:16px;color:var(--faint);font-size:13px">No matching commands</div>';
+}
+function cmdOpen(){closeMenus();$('#cmd').classList.add('show');$('#cmdIn').value='';cmdSel=0;cmdPaint();setTimeout(()=>$('#cmdIn').focus(),30)}
+function cmdClose(){$('#cmd').classList.remove('show')}
+function cmdRun(n){const c=cmdRows[n];if(!c)return;cmdClose();setTimeout(c.f,40)}
+$('#cmdIn').oninput=()=>{cmdSel=0;cmdPaint()};
+$('#cmdIn').onkeydown=e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();cmdSel=(cmdSel+1)%Math.max(cmdRows.length,1);cmdPaint()}
+  else if(e.key==='ArrowUp'){e.preventDefault();cmdSel=(cmdSel-1+cmdRows.length)%Math.max(cmdRows.length,1);cmdPaint()}
+  else if(e.key==='Enter'){e.preventDefault();cmdRun(cmdSel)}
+  else if(e.key==='Escape'){cmdClose()}
+};
+$('#cmdList').onclick=e=>{const b=e.target.closest('[data-n]');if(b)cmdRun(+b.dataset.n)};
+$('#cmd').onclick=e=>{if(e.target.id==='cmd')cmdClose()};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='j'){e.preventDefault();$('#cmd').classList.contains('show')?cmdClose():cmdOpen()}});
+$('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='appearance'){closeMenus();openAp()}else if(b.dataset.m==='palette'){cmdOpen()}});
+
+/* ================= SCROLL BUTTON, SELECTION TOOLBAR, OFFLINE ================= */
+(function(){
+  const sc=$('#scroll'),tb=$('#tobot');
+  const chk=()=>tb.classList.toggle('show',sc.scrollHeight-sc.scrollTop-sc.clientHeight>320);
+  sc.addEventListener('scroll',chk,{passive:true});setInterval(chk,1000);
+  tb.onclick=()=>{stuck=true;sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'})};
+
+  const bar=$('#seltb');let selText='';
+  const hide=()=>bar.classList.remove('show');
+  const check=()=>{
+    const sel=getSelection();if(!sel||sel.isCollapsed){hide();return}
+    const t=sel.toString().trim(),n=sel.anchorNode&&(sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement);
+    if(!t||!n||!n.closest('#col .msg')){hide();return}
+    selText=t;const r=sel.getRangeAt(0).getBoundingClientRect();
+    bar.style.left=Math.min(Math.max(r.left+r.width/2,90),innerWidth-90)+'px';
+    bar.style.top=Math.max(r.top-52,8)+'px';bar.classList.add('show');
+  };
+  let tm;document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,180)});
+  bar.addEventListener('mousedown',e=>e.preventDefault());
+  $('#stCopy').onclick=()=>{navigator.clipboard.writeText(selText).then(()=>toast('Copied')).catch(()=>toast('Could not copy'));hide()};
+  $('#stAsk').onclick=()=>{const i=$('#input');i.value='> '+selText.replace(/\n/g,'\n> ')+'\n\n';i.dispatchEvent(new Event('input'));i.focus();i.setSelectionRange(i.value.length,i.value.length);hide()};
+
+  const off=$('#offb'),net=()=>off.classList.toggle('show',!navigator.onLine);
+  addEventListener('online',net);addEventListener('offline',net);net();
+})();
+
+/* ================= BOTTOM TABS ================= */
+(function(){
+  const bar=$('#tabbar'),GAMES=[["Snake", "Classic snake with swipe controls"], ["Flappy bird", "Tap to fly through pipes"], ["2048", "Slide and merge tiles"], ["Tetris", "Falling blocks and line clears"], ["Pong", "Play against the computer"], ["Memory match", "Flip cards and find pairs"], ["Space shooter", "Dodge and blast enemies"], ["Platformer", "Run and jump through levels"]];
+  let last='chat';
+  const setOn=t=>bar.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  function sync(){
+    const vc=document.body.classList.contains('vc-on'),np=$('#npg').classList.contains('show');
+    if(vc)return setOn('code');
+    if(np){const t=$('#npT').textContent;return setOn(t==='Games'?'games':last==='projects'?'projects':'')}
+    setOn('chat');
+  }
+  setInterval(sync,300);
+  const base=()=>{if(document.body.classList.contains('vc-on'))vcClose();npClose()};
+  function showGames(){
+    npShow('games','Games');
+    npSet('<div class="np-sec" style="margin-top:0">Pick a game and Vortex builds it for you to play</div><div class="gm-g">'+
+      GAMES.map(g=>`<button type="button" class="gm" data-game="${g[0]}"><b>${g[0]}</b><small>${g[1]}</small></button>`).join('')+
+      '<button type="button" class="gm gm-own" data-game=""><b>Describe your own game</b><small>Tell Vortex what to build</small></button></div>');
+  }
+  $('#npB').addEventListener('click',e=>{
+    const b=e.target.closest('[data-game]');if(!b)return;
+    const g=b.dataset.game;npClose();newChat();
+    const i=$('#input');
+    if(g){i.value='Build a complete, polished, playable '+g+' game as a single HTML file. Add touch controls for phones, a score, and a restart button.';i.dispatchEvent(new Event('input'));send()}
+    else{i.value='Build a game: ';i.dispatchEvent(new Event('input'));i.focus()}
+  });
+  bar.onclick=e=>{
+    const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;last=t;
+    if(t==='chat'){base();setOn('chat')}
+    else if(t==='projects'){if(document.body.classList.contains('vc-on'))vcClose();$('#nvProj').click()}
+    else if(t==='code'){npClose();if(!document.body.classList.contains('vc-on'))$('#vcBtn').click()}
+    else if(t==='games'){if(document.body.classList.contains('vc-on'))vcClose();showGames()}
+    sync();
+  };
+  const inp=$('#input');
+  inp.addEventListener('focus',()=>document.body.classList.add('kb'));
+  inp.addEventListener('blur',()=>setTimeout(()=>document.body.classList.remove('kb'),120));
+  sync();
+})();
 </script>
 </body>
 </html>
