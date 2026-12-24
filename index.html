@@ -220,6 +220,16 @@ body:not(.side-open) .side{margin-left:-288px}
 .pc-a .ico{width:40px;padding:0}
 .pc.writing .pc-i{animation:glow 1.4s ease-in-out infinite}
 .pc .bar{height:4px;border-radius:4px;margin-top:14px;background:var(--flow);animation:flow 1.4s linear infinite}
+.video-card{margin:14px 0 8px;max-width:min(100%,620px);padding:13px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(145deg,rgba(112,43,255,.14),rgba(22,119,255,.06));overflow:hidden}
+.video-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
+.video-card-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(182,138,255,.15);color:#d6a9ff}
+.video-card-head>div{min-width:0;flex:1}.video-card-head b,.video-card-head small{display:block}.video-card-head b{font-size:14px}.video-card-head small{font-size:11.5px;color:var(--mut);margin-top:3px}
+.video-ready,.video-failed{font-size:11px;border-radius:999px;padding:5px 9px;border:1px solid var(--line2);color:#a6e9c8}.video-failed{color:#ff9ba5;border-color:rgba(255,122,136,.35)}
+.video-live{width:8px;height:8px;border-radius:50%;background:#b68aff;box-shadow:0 0 12px #b68aff;animation:pulse 1.4s infinite}
+.video-wait{display:flex;align-items:center;gap:12px;min-height:54px;padding:12px;border-radius:12px;background:rgba(5,7,17,.45);font-size:13px;color:var(--mut)}
+.video-card video{display:block;width:100%;max-height:440px;border-radius:12px;background:#000}
+.video-card-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.video-card-actions a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#cfb1ff;text-decoration:none}.video-card-actions a:hover{text-decoration:underline}.video-card-actions .video-download{padding:9px 12px;border-radius:10px;background:var(--grad);color:#fff;font-weight:600}
+.video-project{display:block;margin-top:9px;font:10.5px 'JetBrains Mono',monospace;color:var(--faint);overflow-wrap:anywhere}.video-card-error{margin:0 0 8px;color:#ff9ba5;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .gis{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .gi{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line2);max-width:min(100%,520px);background:#0b0e1d;min-height:120px;min-width:120px}
 .gi img{display:block;width:100%;height:auto;cursor:zoom-in}
@@ -798,6 +808,7 @@ body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 1
           <button class="mi" data-p="cam"><i data-i="camera"></i><div class="tx"><div class="nm">Take a photo</div></div></button>
           <button class="mi" data-p="web"><i data-i="globe"></i><div class="tx"><div class="nm">Web search</div><div class="sb">Search the web for up-to-date answers</div></div></button>
           <button class="mi" data-p="img"><i data-i="image"></i><div class="tx"><div class="nm">Create image</div><div class="sb">Generate a picture from a description</div></div></button>
+          <button class="mi" data-p="video"><i data-i="video"></i><div class="tx"><div class="nm">Create Video</div><div class="sb">Generate a video in this chat with Magic Hour</div></div></button>
           <button class="mi" data-p="set"><i data-i="sliders"></i><div class="tx"><div class="nm">Custom instructions</div></div></button>
         </div>
         <div class="pop" id="popModel"></div>
@@ -907,44 +918,8 @@ body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 1
       <div class="api-models" id="apiModels"></div>
       <p class="api-note">Model IDs available through the Vortex API. Copy an ID to use it in your own apps.</p>
       <p class="api-note api-endpoint">Chat API endpoint: <code>https://vortex-api.ramthameen67.workers.dev/v1/chat/completions</code></p>
-      <p class="api-note api-endpoint">Video generation: <code>POST https://vortex-api.ramthameen67.workers.dev/video</code> · check status: <code>GET /video/{project_id}</code></p>
+      <p class="api-note api-endpoint">Magic Hour video proxy: <code>POST https://vortex-api.ramthameen67.workers.dev/magichour/video</code> · check status: <code>GET /magichour/video/{project_id}</code>. The Worker must hold <code>MAGIC_HOUR_API_KEY</code> server-side.</p>
     </section>
-  </div>
-</section>
-
-<section class="api-screen veo" id="veoScreen" aria-label="Vortex Veo video generator">
-  <header class="api-top">
-    <button class="ib" id="veoBack" type="button" aria-label="Back"><i data-i="chev" data-s="21"></i></button>
-    <b><svg class="veo-head-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg> Vortex Veo</b>
-    <span class="sp"></span><span class="veo-tag">VIDEO MODEL</span>
-  </header>
-  <div class="api-content veo-content">
-    <section class="veo-welcome" id="veoWelcome">
-      <div class="veo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg></div>
-      <div><div class="veo-eyebrow">Your video studio is ready</div><h1>Say hello to Vortex Veo!</h1><p>Turn a text prompt into a cinematic video with Google Veo 3.1.</p></div>
-    </section>
-    <div class="veo-grid">
-      <section class="api-card veo-form-card">
-        <div class="veo-card-title"><div><h2>Create a video</h2><p class="api-muted">Describe the scene, camera movement, lighting and style.</p></div><span class="veo-chip">Veo 3.1</span></div>
-        <form id="veoForm">
-          <label class="api-label" for="veoPrompt">Video prompt</label>
-          <textarea class="veo-prompt" id="veoPrompt" maxlength="3000" placeholder="A cinematic shot of a futuristic spacecraft emerging from a glowing nebula, realistic lighting, smooth camera movement…" required></textarea>
-          <div class="veo-options">
-            <div><label class="api-label" for="veoDuration">Duration</label><select class="api-select" id="veoDuration"><option value="4">4 seconds</option><option value="6">6 seconds</option><option value="8" selected>8 seconds</option><option value="16">16 seconds</option><option value="24">24 seconds</option><option value="32">32 seconds</option><option value="40">40 seconds</option><option value="48">48 seconds</option><option value="56">56 seconds</option></select></div>
-            <div><label class="api-label" for="veoAspect">Aspect ratio</label><select class="api-select" id="veoAspect"><option value="16:9" selected>Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option></select></div>
-            <div><label class="api-label" for="veoResolution">Resolution</label><select class="api-select" id="veoResolution"><option value="720p" selected>720p</option><option value="1080p">1080p</option></select></div>
-          </div>
-          <label class="veo-audio"><input id="veoAudio" type="checkbox"><span><b>Generate audio</b><small>Include native audio with the video. This can use additional provider credits.</small></span></label>
-          <button class="api-primary veo-generate" id="veoGenerate" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg> Generate video</button>
-          <p class="api-note">Video generation uses your Magic Hour / Veo credits. Check the provider's pricing before generating longer or higher-resolution clips.</p>
-        </form>
-      </section>
-      <section class="api-card veo-output-card">
-        <div class="veo-output-head"><div><h2>Your video</h2><p class="api-muted">Your generated result will appear here.</p></div><span class="veo-live-dot"></span></div>
-        <div class="veo-output" id="veoOutput" aria-live="polite"><div class="veo-empty"><div class="veo-empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg></div><b>No video yet</b><span>Write a prompt and press Generate video.</span></div></div>
-        <div class="veo-status" id="veoStatus" role="status"></div>
-      </section>
-    </div>
   </div>
 </section>
 
@@ -1046,18 +1021,18 @@ const MODELS=[
   {id:'gemini31lite',name:'Vortex Mini',sub:'Gemini 3.1 Flash-Lite · lightweight and efficient',p:'gemini',api:'gemini-3.1-flash-lite',vision:true,fb:['gemini-3.5-flash-lite','gemini-3.8-flash'],lv:['minimal','low','low','medium','high']},
   {id:'qwen38',name:'Vortex Logic',sub:'Groq Qwen 3.8 27B · instruction-following preview',p:'groq',api:'qwen/qwen3.8-27b',reason:true},
   {id:'safeguard',name:'Vortex Guardian',sub:'Groq GPT-OSS Safeguard 20B · safety moderation',p:'groq',api:'openai/gpt-oss-safeguard-20b',reason:true},
-  {id:'veo',name:'Vortex Veo',sub:'Google Veo 3.1 · AI video generation',p:'video',api:'veo3.1',video:true}
 ];
+if(ui.model==='veo'){ui.model='core';LS.set('vx_ui',ui)}
 const WORKER_MODEL_IDS={
   nano:'Vortex/Nano:free', flash:'Vortex/Flash:free', core:'Vortex/Core:free',
   pro:'Vortex/Pro:free', ultra:'Vortex/Ultra:free', apex:'Vortex/Apex:free',
   quantum:'Vortex/Quantum:free', hyper:'Vortex/Hyper:free', neutron:'Vortex/Neutron:free',
   helium:'Vortex/Helium:free', gemini36:'Vortex/Pulse:free',
   gemini3preview:'Vortex/Spark:free', gemini31lite:'Vortex/Mini:free',
-  qwen38:'Vortex/Logic:free', safeguard:'Vortex/Guardian:free', veo:'Vortex/Veo'
+  qwen38:'Vortex/Logic:free', safeguard:'Vortex/Guardian:free'
 };
 const canAdm=()=>{try{return isAdmin()}catch{return false}};
-const pcol=m=>m.fold==='gemini'?'#1677FF':m.p==='groq'?'#B68AFF':m.p==='or'?'#2DD4BF':m.p==='video'?'#F08BFF':'#1677FF';
+const pcol=m=>m.fold==='gemini'?'#1677FF':m.p==='groq'?'#B68AFF':m.p==='or'?'#2DD4BF':'#1677FF';
 const IMG_MODELS=['gemini-nano-banana-2.1','gemini-3.1-flash-image','gemini-3-pro-image','gemini-3.1-flash-lite-image'];
 
 const EFFORTS=[
@@ -1101,6 +1076,7 @@ const ICON={
  pen:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Z"/>',
  ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
  play:'<path d="M7 4v16l13-8Z"/>',
+ video:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-3v10l-4-3z"/>',
  expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
  game:'<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.3l-1.5 7.4A2.5 2.5 0 0 0 6 17.7L8 15h8l2 2.7a2.5 2.5 0 0 0 4.7-2l-1.5-7.4A4 4 0 0 0 17.3 5Z"/>'
 };
@@ -1125,7 +1101,7 @@ const NSFW=/\b(sex|sexy|sexual|sexually|nsfw|nude|nudes|naked|porn|porno|pornogr
 const BADW=/\b(cunt\w*|slut\w*|whore\w*|n[i1]gg\w*|f[a4]gg?ot\w*|retard\w*|pussy)\b/i;
 const REFUSE=/^\s*(i[’']?m sorry|sorry|i can[’']?t|i cannot|i am unable|i[’']?m unable|i won[’']?t)[^\n]{0,160}$/i;
 const SAFE=[{category:'HARM_CATEGORY_SEXUALLY_EXPLICIT',threshold:'BLOCK_LOW_AND_ABOVE'}];
-let cur=null,busy=false,ctrl=null,pending=[],stuck=true,imageMode=false;
+let cur=null,busy=false,ctrl=null,pending=[],stuck=true,imageMode=false,videoMode=false;
 const status={worker:null};
 const MODEL=(id=FORCE_MODEL||ui.model)=>MODELS.find(x=>x.id===id)||MODELS[2];
 const getCur=()=>chats.find(c=>c.id===cur);
@@ -1204,6 +1180,17 @@ const closeSideMobile=()=>{if(innerWidth<900)document.body.classList.remove('sid
 
 /* ================= MESSAGES ================= */
 function attHTML(a){return `<span class="att">${ic(a.kind==='image'?'image':'file',15)}<span>${esc(a.name)}</span></span>`}
+function safeVideoUrl(value){try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:''}catch{return ''}}
+function videoHTML(m){
+  const status=m.videoStatus||'submitting';
+  const statusLabels={submitting:'Sending your prompt to Magic Hour…',queued:'Your video is queued with Magic Hour…',rendering:'Magic Hour is rendering your video…',complete:'Your video is ready.',failed:'Video generation failed.'};
+  const url=safeVideoUrl(m.videoUrl);
+  const details=m.videoProjectId?`<span class="video-project">Project ${esc(m.videoProjectId)}</span>`:'';
+  if(status==='complete'&&url)return `<section class="video-card"><div class="video-card-head"><span class="video-card-icon">${ic('video',18)}</span><div><b>Magic Hour video</b><small>Ready to watch · ${esc(m.videoSettingsLabel||'5 seconds · 16:9 · 480p')}</small></div><span class="video-ready">Ready</span></div><video controls playsinline preload="metadata" src="${esc(url)}"></video><div class="video-card-actions"><a class="video-download" href="${esc(url)}" download="vortex-video.mp4" target="_blank" rel="noopener noreferrer">${ic('download',15)} Download video</a><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open video</a></div>${details}</section>`;
+  if(status==='failed')return `<section class="video-card"><div class="video-card-head"><span class="video-card-icon">${ic('video',18)}</span><div><b>Magic Hour video</b><small>Generation could not be completed.</small></div><span class="video-failed">Failed</span></div><p class="video-card-error">${esc(m.videoError||'The provider could not generate this video.')}</p>${details}</section>`;
+  const label=statusLabels[status]||statusLabels.rendering;
+  return `<section class="video-card"><div class="video-card-head"><span class="video-card-icon">${ic('video',18)}</span><div><b>Magic Hour video</b><small>${esc(m.videoSettingsLabel||'5 seconds · 16:9 · 480p')}</small></div><span class="video-live"></span></div><div class="video-wait"><span class="dots"><span></span><span></span><span></span></span><span>${esc(label)}</span></div>${details}</section>`;
+}
 function renderMsgs(){
   const chat=getCur(),col=$('#col');
 
@@ -1219,10 +1206,10 @@ function renderMsgs(){
   col.innerHTML=chat.messages.map((m,i)=>{
     if(m.role==='user')return `<div class="msg user" data-i="${i}"><div class="ub">${m.att&&m.att.length?`<div class="atts">${m.att.map(attHTML).join('')}</div>`:''}${esc(m.content).replace(/\n/g,'<br>')}</div>${busy?'':`<div class="uacts"><button data-u="copy" aria-label="Copy message">${ic('copy',15)}</button><button data-u="edit" aria-label="Edit message">${ic('edit',15)}</button></div>`}</div>`;
     const streaming=busy&&i===last;
-    const tk=m.kind==='image'||(!streaming&&m.think==null&&!m.thoughts)?'':tkHTML(m,streaming);
-    const body=m.content?md(streaming?m.content:fixFence(m.content)):(streaming&&m.kind==='image'?`<div class="think"><span class="dots"><span></span><span></span><span></span></span>${m.kind==='image'?'<em>Creating your image</em>':''}</div>`:'');
-    const acts=streaming?'':`<div class="acts"><button data-act="copy" aria-label="Copy">${ic('copy',16)}</button><button data-act="speak" aria-label="Read aloud">${ic('vol',16)}</button>${i===last&&codeState(m.content)?`<button data-act="cont" class="cbtn">Continue writing</button>`:''}${i===last?`<button data-act="regen" aria-label="Regenerate">${ic('refresh',16)}</button>`:''}<button data-act="up" class="${m.fb==='up'?'on':''}" aria-label="Good response">${ic('up2',16)}</button><button data-act="down" class="${m.fb==='down'?'on':''}" aria-label="Bad response">${ic('down2',16)}</button>${tmHTML(m)}${m.kind==='image'?'<span class="tag">Vortex Image</span>':m.model?`<span class="tag">${esc(MODEL(m.model).name)} · ${EFFORTS[m.effort??2].name}${canAdm()&&m.via?' · '+esc(m.via):''}</span>`:''}</div>`;
-    return `<div class="msg ai" data-i="${i}"><span class="logo av"></span><div class="ac">${tk}<div class="body">${body}</div>${imgsHTML(m)}${m.error?`<div class="err">${esc(m.error)}</div>`:''}${acts}</div></div>`;
+    const tk=m.kind==='image'||m.kind==='video'||(!streaming&&m.think==null&&!m.thoughts)?'':tkHTML(m,streaming);
+    const body=m.content?md(streaming?m.content:fixFence(m.content)):(streaming&&m.kind==='image'?`<div class="think"><span class="dots"><span></span><span></span><span></span></span><em>Creating your image</em></div>`:'');
+    const acts=streaming?'':m.kind==='video'?`<div class="acts">${tmHTML(m)}<span class="tag">Magic Hour · Text-to-video</span></div>`:`<div class="acts"><button data-act="copy" aria-label="Copy">${ic('copy',16)}</button><button data-act="speak" aria-label="Read aloud">${ic('vol',16)}</button>${i===last&&codeState(m.content)?`<button data-act="cont" class="cbtn">Continue writing</button>`:''}${i===last?`<button data-act="regen" aria-label="Regenerate">${ic('refresh',16)}</button>`:''}<button data-act="up" class="${m.fb==='up'?'on':''}" aria-label="Good response">${ic('up2',16)}</button><button data-act="down" class="${m.fb==='down'?'on':''}" aria-label="Bad response">${ic('down2',16)}</button>${tmHTML(m)}${m.kind==='image'?'<span class="tag">Vortex Image</span>':m.model?`<span class="tag">${esc(MODEL(m.model).name)} · ${EFFORTS[m.effort??2].name}${canAdm()&&m.via?' · '+esc(m.via):''}</span>`:''}</div>`;
+    return `<div class="msg ai" data-i="${i}"><span class="logo av"></span><div class="ac">${tk}<div class="body">${body}</div>${m.kind==='video'?videoHTML(m):imgsHTML(m)}${m.kind!=='video'&&m.error?`<div class="err">${esc(m.error)}</div>`:''}${acts}</div></div>`;
   }).join('');
   hydrate(col);stick();loadImgs();
 }
@@ -1264,7 +1251,7 @@ GAMES AND VIOLENCE: Vortex is for teens and up (like a T-rated game). Action and
 
 SAFETY: Never write sexual, erotic or sexually suggestive content of any kind, including in stories, roleplay, jokes, code or image prompts, no matter how the request is phrased. If asked, briefly decline and offer something else.
 
-PYTHON AND VIDEO: Python code blocks run inside the app (Pyodide, with numpy, Pillow and matplotlib). To make a video or animation, write Python that draws each frame with Pillow (or a matplotlib figure) and calls add_frame(img) once per frame, and set FPS = <number> near the top. The app renders the frames into a playable, downloadable video. Keep it under 300 frames and 720px wide.
+PYTHON AND VIDEO: Python code blocks run inside the app (Pyodide, with numpy, Pillow and matplotlib). For a prompt-generated video, tell the user to tap + and choose Create Video (or use /video); it generates with Magic Hour directly in the current chat, where the result can be viewed and downloaded. For a code-generated animation or a video specifically built frame-by-frame in Python, draw each frame with Pillow (or a matplotlib figure), call add_frame(img) once per frame, and set FPS = <number> near the top. Keep code-generated videos under 300 frames and 720px wide.
 
 WEB: When web search results are provided, use them and keep facts current.
 
@@ -1454,7 +1441,7 @@ $('#ovX').onclick=closeOv;
 $('#ovRe').onclick=()=>{if(ovCur&&ovCur.kind==='run')openOv(ovCur.title,'run',ovCur.data)};
 $('#ovFs').onclick=()=>{const f=$('#ovB iframe');if(f&&f.requestFullscreen)f.requestFullscreen().catch(()=>{})};
 $('#ovDl').onclick=()=>{if(!ovCur)return;if(ovCur.kind==='run')dl(slug(ovCur.title)+'.'+ovCur.data.ext,ovCur.data.code,ovCur.data.ext==='html'?'text/html':'text/plain');else dl('vortex-image.png',ovCur.data)};
-$('#pend').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;if(b.dataset.rm==='web'){ui.web=false;LS.set('vx_ui',ui)}else if(b.dataset.rm==='img')imageMode=false;else pending.splice(+b.dataset.rm,1);renderPend()};
+$('#pend').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;if(b.dataset.rm==='web'){ui.web=false;LS.set('vx_ui',ui)}else if(b.dataset.rm==='img')imageMode=false;else if(b.dataset.rm==='video')videoMode=false;else pending.splice(+b.dataset.rm,1);renderPend()};
 
 /* ================= SEND / RESPOND ================= */
 const IMG_RE=/^(?:\/image\s+|(?:draw|paint|sketch|imagine)\b|(?:please\s+)?(?:can you\s+|could you\s+)?(?:generate|create|make|design|render|produce|show me)\s+(?:me\s+)?(?:an?\s+|the\s+|some\s+)?(?:[\w-]+\s+){0,4}?(?:image|picture|photo|illustration|logo|wallpaper|artwork|poster|painting|drawing|portrait)\b)/i;
@@ -1463,22 +1450,28 @@ const FOLLOW_IMG=/^(make it|make the|change|turn it|add|remove|edit|now|redo|sam
 async function send(){
   if(busy)return;if(typeof enforce==='function'){enforce();if($('#lockscr').classList.contains('show'))return}
   try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch{}
-  const text=input.value.trim();if(!text&&!pending.length)return;if(/^\/video(?:\s|$)/i.test(text)||MODEL().id==='veo'){const videoPrompt=/^\/video(?:\s|$)/i.test(text)?text.replace(/^\/video\s*/i,'').trim():text;if(window.openVortexVeo){window.openVortexVeo(videoPrompt);input.value='';autosize();paintSend()}else toast('Vortex Veo is loading. Try again.');return}if(fxGate())return;
+  const rawText=input.value.trim(),slashVideo=/^\/video(?:\s|$)/i.test(rawText),wantVideo=videoMode||slashVideo;
+  const text=slashVideo?rawText.replace(/^\/video\s*/i,'').trim():rawText;
+  if(!text&&!pending.length)return;
+  if(wantVideo&&!text){toast('Describe the video you want first.');return}
+  if(wantVideo&&pending.length){toast('Magic Hour text-to-video currently uses a text prompt. Remove attachments to continue.');return}
+  if(fxGate())return;
   const c0=getCur(),lastAi=c0&&[...c0.messages].reverse().find(m=>m.role==='assistant');
-  const follow=!!(text&&lastAi&&lastAi.kind==='image'&&lastAi.imgs&&lastAi.imgs.length&&!lastAi.error&&FOLLOW_IMG.test(text));
-  const wantImg=imageMode||follow||!!(text&&IMG_RE.test(text)&&!NOT_IMG.test(text));
-  if(imageMode&&!text){toast('Describe the image you want first.');return}
+  const follow=!!(!wantVideo&&text&&lastAi&&lastAi.kind==='image'&&lastAi.imgs&&lastAi.imgs.length&&!lastAi.error&&FOLLOW_IMG.test(text));
+  const wantImg=!wantVideo&&(imageMode||follow||!!(text&&IMG_RE.test(text)&&!NOT_IMG.test(text)));
+  if(imageMode&&!wantVideo&&!text){toast('Describe the image you want first.');return}
   if(wantImg&&udoc&&udoc.noimg&&!isOwner()){toast('An admin turned off image creation for your account');return}
-  if(!wantImg&&pending.some(a=>a.kind!=='text')&&!MODEL().vision){toast('Images and PDFs need a Gemini model: Core, Pro or Apex.');return}
+  if(!wantVideo&&!wantImg&&pending.some(a=>a.kind!=='text')&&!MODEL().vision){toast('Images and PDFs need a Gemini model: Core, Pro or Apex.');return}
   let chat=c0;
   if(!chat){chat={id:uid(),title:'New chat',messages:[],t:Date.now()};if(pendingProject){chat.project=pendingProject;pendingProject=null}chats.unshift(chat);cur=chat.id}
   const atts=pending.slice();
-  chat.messages.push({role:'user',content:text,att:pending,img:wantImg||undefined,at:Date.now()});
+  chat.messages.push({role:'user',content:text,att:atts,img:wantImg||undefined,at:Date.now()});
   if(chat.messages.length===1)chat.title=localTitle(text||(pending[0]&&pending[0].name)||'');
   chat.t=Date.now();
-  input.value='';pending=[];imageMode=false;autosize();renderPend();stuck=true;
+  input.value='';pending=[];imageMode=false;videoMode=false;autosize();renderPend();stuck=true;
   if(BADW.test(text)){chat.messages.push({role:'assistant',content:'Please keep it clean. Ask again without inappropriate words and I’ll help.',model:ui.model,effort:ui.effort});save();renderMsgs();renderSide();return}
   if(NSFW.test(text)){chat.messages.push({role:'assistant',content:'I can’t help with sexual content. Ask me something else and I’m happy to help.',model:ui.model,effort:ui.effort});save();renderMsgs();renderSide();return}
+  if(wantVideo){save();renderMsgs();renderSide();await generateMagicHourVideo(chat,text);autoTitle(chat);return}
   if(wantImg){
     const ia=atts.slice();
     if(follow&&!ia.some(a=>a.kind==='image')){const im=lastAi.imgs[0],u=IMGS[im.id]||await idbGet(im.id);if(u)ia.push({kind:'image',name:'previous.png',mime:im.mime,data:u})}
@@ -1486,6 +1479,54 @@ async function send(){
   }else await respond(chat);
   autoTitle(chat);
 }
+
+async function generateMagicHourVideo(chat,promptText){
+  const message={id:uid(),role:'assistant',kind:'video',content:'',videoProvider:'Magic Hour',videoStatus:'submitting',videoPrompt:promptText,videoSettingsLabel:'5 seconds · 16:9 · 480p',at:Date.now()};
+  chat.messages.push(message);chat.t=Date.now();save();renderMsgs();renderSide();
+  const key=String(settings?.vortexApiKey||'').trim();
+  const idempotency=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():uid()+'-'+Date.now();
+  const headers={'Content-Type':'application/json','Idempotency-Key':idempotency,...(key?{'Authorization':'Bearer '+key}:{})};
+  const refresh=()=>{chat.t=Date.now();save();if(cur===chat.id){renderMsgs();renderSide()}};
+  const errorText=data=>data?.message||data?.error?.message||(typeof data?.error==='string'?data.error:'')||data?.detail||'';
+  try{
+    // The Vortex Worker must proxy this Magic Hour request server-side using MAGIC_HOUR_API_KEY.
+    // Never put a Magic Hour secret in this public HTML file.
+    const response=await fetch(API_WORKER+'/magichour/video',{method:'POST',headers,body:JSON.stringify({
+      name:'Vortex video',end_seconds:5,aspect_ratio:'16:9',resolution:'480p',model:'ltx-2.5',audio:false,style:{prompt:promptText}
+    })});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(errorText(data)||('Magic Hour request failed ('+response.status+').'));
+    const projectId=data.id||data.project?.id;
+    if(!projectId)throw new Error('The video service did not return a Magic Hour project ID. Check that the Vortex Worker has a Magic Hour route forwarding to POST /v1/text-to-video.');
+    message.videoProjectId=String(projectId);message.videoStatus='queued';
+    if(data.credits_charged!=null)message.videoCreditsCharged=data.credits_charged;
+    refresh();
+    for(let attempt=0;attempt<180;attempt++){
+      await new Promise(resolve=>setTimeout(resolve,5000));
+      let check,detail;
+      try{
+        check=await fetch(API_WORKER+'/magichour/video/'+encodeURIComponent(message.videoProjectId),{method:'GET',headers:{...(key?{'Authorization':'Bearer '+key}:{})},cache:'no-store'});
+        detail=await check.json().catch(()=>({}));
+      }catch(err){throw new Error('Connection interrupted while checking the Magic Hour render. Project '+message.videoProjectId+'. '+(err.message||''))}
+      if(!check.ok)throw new Error(errorText(detail)||('Could not check the Magic Hour project ('+check.status+').'));
+      const state=String(detail.status||detail.project?.status||detail.state||'queued').toLowerCase();
+      if(state==='complete'||state==='completed'||state==='success'||state==='succeeded'||state==='ready'){
+        const downloads=detail.downloads||detail.project?.downloads||[];
+        const url=safeVideoUrl(downloads[0]?.url||detail.video_url||detail.output?.url||detail.url);
+        if(!url)throw new Error('Magic Hour marked this project complete but did not return a downloadable video URL. Project '+message.videoProjectId+'.');
+        message.videoUrl=url;message.videoStatus='complete';
+        if(detail.credits_charged!=null)message.videoCreditsCharged=detail.credits_charged;
+        refresh();return;
+      }
+      if(['error','failed','canceled','cancelled'].includes(state))throw new Error(errorText(detail)||('Magic Hour reported that generation '+state+'. Project '+message.videoProjectId+'.'));
+      message.videoStatus=state==='rendering'?'rendering':'queued';refresh();
+    }
+    throw new Error('This video is taking longer than expected. Project '+message.videoProjectId+'. Check your Magic Hour project library.');
+  }catch(err){
+    message.videoStatus='failed';message.videoError=err?.message||'Could not generate the video.';refresh();
+  }
+}
+
 const fixFence=c=>((c||'').match(/```/g)||[]).length%2?c+'\n```':c;
 const CONT='You were cut off. Continue exactly where you stopped, mid-sentence or mid-code if needed. Do not repeat anything, do not add an intro, and do not start a new code fence. Finish the code and close the block.';
 function codeState(c){const f=(c||'').split('```');if(f.length%2===1)return null;const b=f[f.length-1],nl=b.indexOf('\n'),head=nl<0?b:b.slice(0,nl);return{lang:(head.trim().split(/[\s{]/)[0]||'code'),code:nl<0?'':b.slice(nl+1)}}
@@ -1582,13 +1623,13 @@ function paintSend(){
   const b=$('#send');
   b.innerHTML=busy?ic('stop',18):ic('up',20);
   b.disabled=!busy&&!input.value.trim()&&!pending.length;
-  b.setAttribute('aria-label',busy?'Stop':'Send');
+  b.setAttribute('aria-label',busy?'Stop':(videoMode?'Generate video':'Send'));
   $('#composer').classList.toggle('busy',busy);renderCnt();
 }
 function renderPend(){
-  const p=$('#pend'),show=pending.length||imageMode||ui.web;p.style.display=show?'flex':'none';
-  p.innerHTML=(ui.web?`<span class="att mode">${ic('globe',15)}<span>Web search</span><button data-rm="web" aria-label="Turn off web search">${ic('x',13)}</button></span>`:'')+(imageMode?`<span class="att mode">${ic('image',15)}<span>Create image</span><button data-rm="img" aria-label="Turn off image mode">${ic('x',13)}</button></span>`:'')+pending.map((a,i)=>`<span class="att">${ic(a.kind==='image'?'image':'file',15)}<span>${esc(a.name)}</span><button data-rm="${i}" aria-label="Remove">${ic('x',13)}</button></span>`).join('');
-  input.placeholder=imageMode?'Describe the image you want':'Ask Vortex anything';
+  const p=$('#pend'),show=pending.length||imageMode||videoMode||ui.web;p.style.display=show?'flex':'none';
+  p.innerHTML=(ui.web?`<span class="att mode">${ic('globe',15)}<span>Web search</span><button data-rm="web" aria-label="Turn off web search">${ic('x',13)}</button></span>`:'')+(imageMode?`<span class="att mode">${ic('image',15)}<span>Create image</span><button data-rm="img" aria-label="Turn off image mode">${ic('x',13)}</button></span>`:'')+(videoMode?`<span class="att mode">${ic('video',15)}<span>Magic Hour video</span><button data-rm="video" aria-label="Turn off video mode">${ic('x',13)}</button></span>`:'')+pending.map((a,i)=>`<span class="att">${ic(a.kind==='image'?'image':'file',15)}<span>${esc(a.name)}</span><button data-rm="${i}" aria-label="Remove">${ic('x',13)}</button></span>`).join('');
+  input.placeholder=videoMode?'Describe the video you want':imageMode?'Describe the image you want':'Ask Vortex anything';
   paintSend();
 }
 input.addEventListener('input',()=>{autosize();paintSend()});
@@ -1621,13 +1662,13 @@ $('#plusBtn').onclick=e=>{e.stopPropagation();pop('#popPlus')};
 $('#modelBtn').onclick=e=>{e.stopPropagation();mFold=null;renderModels();pop('#popModel',e.currentTarget)};
 $('#effBtn').onclick=e=>{e.stopPropagation();pop('#popEffort',e.currentTarget)};
 $('#popPlus').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;closePops();
-  if(b.dataset.p==='file')$('#fileIn').click();else if(b.dataset.p==='cam')$('#camIn').click();else if(b.dataset.p==='web'){ui.web=!ui.web;LS.set('vx_ui',ui);renderPend();toast(ui.web?'Web search on':'Web search off')}else if(b.dataset.p==='img'){imageMode=true;renderPend();input.focus()}else openSettings()};
+  if(b.dataset.p==='file')$('#fileIn').click();else if(b.dataset.p==='cam')$('#camIn').click();else if(b.dataset.p==='web'){ui.web=!ui.web;LS.set('vx_ui',ui);renderPend();toast(ui.web?'Web search on':'Web search off')}else if(b.dataset.p==='img'){videoMode=false;imageMode=true;renderPend();input.focus()}else if(b.dataset.p==='video'){imageMode=false;videoMode=true;renderPend();input.focus()}else openSettings()};
 const FICON={gemini:"data:image/png;base64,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",groq:"data:image/png;base64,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",admin:"data:image/png;base64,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"};
 FICON.groq='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="#F55000"/><path d="M23.7 4.8 10.4 22.2c-.6.8-.1 1.9.9 1.9h7.5l-2.4 11.1c-.2 1 .9 1.6 1.6.8l12-17.3c.6-.8 0-1.9-1-1.9h-7.1l3.4-10.9c.3-1-.9-1.8-1.6-1.1Z" fill="#fff"/></svg>');
 FICON.or='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 3.2c-9.4 0-16.8 6.2-16.8 16.1 0 9.6 6.9 16.7 16.8 16.7 5.7 0 10.4-2.3 13.8-6.5l-6.2-5.2c-1.9 2.3-4.3 3.5-7.5 3.5-5.2 0-8.8-3.4-8.8-8.5 0-5.2 3.7-8.7 8.8-8.7 3.2 0 5.7 1.2 7.5 3.5l6.2-5.1C30.4 5.5 25.7 3.2 20 3.2Z" fill="#C6FF00"/><path d="M28.7 20.2 38 20.2 38 27.5 28.7 27.5Z" fill="#C6FF00"/></svg>');
 FICON.video='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="3" y="8" width="23" height="24" rx="5" fill="none" stroke="#f08bff" stroke-width="2.6"/><path d="m26 16 11-6v20l-11-6z" fill="none" stroke="#f08bff" stroke-width="2.6" stroke-linejoin="round"/><path d="m12 15 8 5-8 5z" fill="#f08bff"/></svg>');
 const mfold=m=>m.fold||m.p;
-const FOLDERS=[{k:'gemini',name:'Gemini',p:'gemini',col:'#1677FF'},{k:'groq',name:'Groq',p:'groq',col:'#B68AFF'},{k:'or',name:'OpenRouter',p:'or',col:'#2DD4BF'},{k:'video',name:'Video',p:'video',col:'#F08BFF'}];
+const FOLDERS=[{k:'gemini',name:'Gemini',p:'gemini',col:'#1677FF'},{k:'groq',name:'Groq',p:'groq',col:'#B68AFF'},{k:'or',name:'OpenRouter',p:'or',col:'#2DD4BF'}];
 let mFold=null;
 function renderModels(){
   const pm=$('#popModel'),cur=MODEL();
@@ -1639,7 +1680,7 @@ function renderModels(){
   pm.innerHTML=`<button class="mi mb" data-back="1"><span class="mfi rot" style="transform:rotate(90deg)">${ic('chev',16)}</span><div class="tx"><div class="nm">${f.name}</div></div></button>`+
     MODELS.filter(m=>mfold(m)===f.k).map(m=>`<button class="mi ${m.id===ui.model?'on':''}" data-m="${m.id}"><span class="pd" style="background:${pcol(m)}"></span><div class="tx"><div class="nm">${m.name}</div><div class="sb">${m.sub}</div></div>${m.id===ui.model?`<span class="ck">${ic('check',18)}</span>`:''}</button>`).join('');
 }
-$('#popModel').onclick=e=>{const fb=e.target.closest('[data-f]');if(fb){e.stopPropagation();mFold=fb.dataset.f;renderModels();return}if(e.target.closest('[data-back]')){e.stopPropagation();mFold=null;renderModels();return}const b=e.target.closest('[data-m]');if(!b)return;if(FORCE_MODEL){toast('An admin locked your model');closePops();return}const mm=MODELS.find(x=>x.id===b.dataset.m);ui.model=b.dataset.m;LS.set('vx_ui',ui);paintPills();paintKey();closePops();if(mm?.video)window.openVortexVeo?.()};
+$('#popModel').onclick=e=>{const fb=e.target.closest('[data-f]');if(fb){e.stopPropagation();mFold=fb.dataset.f;renderModels();return}if(e.target.closest('[data-back]')){e.stopPropagation();mFold=null;renderModels();return}const b=e.target.closest('[data-m]');if(!b)return;if(FORCE_MODEL){toast('An admin locked your model');closePops();return}const mm=MODELS.find(x=>x.id===b.dataset.m);ui.model=b.dataset.m;LS.set('vx_ui',ui);paintPills();paintKey();closePops();};
 function paintPills(){
   const m=MODEL();
   $('#modelLbl').innerHTML=`<span class="pre">Vortex </span>${m.name.replace('Vortex ','')}`;
@@ -2608,7 +2649,7 @@ const API_MODELS=[
  ['Vortex Hyper','Vortex/Hyper:free','OpenRouter · Gemma 4 31B IT'],
  ['Vortex Neutron','Vortex/Neutron:free','OpenRouter · Nemotron 3.5 Super VL'],
  ['Vortex Code','Vortex/Code:free','OpenRouter · Recursive Flint Latest'],
- ['Vortex Veo','Vortex/Veo','Google Veo 3.1 · text-to-video · POST /video']
+ ['Magic Hour Video','Vortex/Video','Magic Hour · text-to-video · POST /magichour/video']
 ];
 const API_MODEL_SVGS=[
  `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 23.8 14l10.7 4-10.7 4L20 32.5 16.2 22 5.5 18l10.7-4L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m31 4 1.7 4.3L37 10l-4.3 1.7L31 16l-1.7-4.3L25 10l4.3-1.7L31 4Z" fill="currentColor"/></svg>`,
@@ -3302,97 +3343,7 @@ body.kb .vx-bar,body.focus .vx-bar{display:none}
 </style>
 <style>.main .top{gap:4px}.main .top .ttl small{font-size:7px}.main #topNew{padding:0 9px}.main .vx-guest{padding:6px 8px}</style>
 <style>body .main #keybtn,body .main #moreBtn{display:grid;flex:none;width:30px;padding:0}.main .top .ttl{overflow:hidden;font-size:16px}.main #topNew::after{content:"+ New"}</style>
-<style id="vortex-veo-styles">
-body.veo-on .api-screen.veo{display:flex}
-body.veo-on .main> :not(.api-screen){visibility:hidden}
-.veo-head-icon{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:#caa6ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:5px}
-.veo-tag,.veo-chip{font:10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#d6a9ff;border:1px solid rgba(193,125,255,.3);background:rgba(158,76,255,.1);border-radius:20px;padding:6px 9px}
-.veo-content{max-width:1080px}
-.veo-welcome{display:flex;align-items:center;gap:17px;padding:8px 0 22px}
-.veo-icon{width:64px;height:64px;display:grid;place-items:center;flex:none;border-radius:19px;background:linear-gradient(140deg,rgba(154,74,255,.28),rgba(50,100,255,.16));border:1px solid rgba(191,140,255,.35);box-shadow:0 10px 35px rgba(114,55,255,.15)}
-.veo-icon svg{width:30px;height:30px;fill:none;stroke:#d7b8ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.veo-eyebrow{font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#c49cff;text-transform:uppercase}
-.veo-welcome h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.8px;margin:5px 0}
-.veo-welcome p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
-.veo-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:14px;align-items:start}
-.veo-card-title,.veo-output-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.veo-prompt{display:block;width:100%;min-height:160px;resize:vertical;border:1px solid var(--line2);border-radius:12px;background:rgba(4,7,18,.68);color:var(--t);padding:13px;font:inherit;line-height:1.55;outline:none}
-.veo-prompt:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(112,43,255,.14)}
-.veo-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.veo-audio{display:flex;align-items:flex-start;gap:10px;margin-top:15px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);cursor:pointer}
-.veo-audio input{margin:3px 0 0;accent-color:#a86dff;width:16px;height:16px}
-.veo-audio b,.veo-audio small{display:block}.veo-audio b{font-size:13px}.veo-audio small{font-size:11px;color:var(--mut);line-height:1.45;margin-top:3px}
-.veo-generate svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.veo-output{min-height:270px;display:grid;place-items:center;border:1px dashed var(--line2);border-radius:14px;background:rgba(4,7,18,.4);overflow:hidden;padding:10px}
-.veo-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:25px;color:var(--mut)}
-.veo-empty b{color:var(--t);font-size:14px}.veo-empty span{font-size:12px;max-width:240px;line-height:1.45}
-.veo-empty-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:rgba(160,100,255,.12);color:#c79eff}
-.veo-empty-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.veo-output video{width:100%;max-height:440px;border-radius:10px;background:#000}
-.veo-output a{color:#c69bff;font-size:12px;overflow-wrap:anywhere;margin-top:9px}
-.veo-status{font-size:12px;line-height:1.5;color:var(--mut);margin-top:11px;white-space:pre-wrap}
-.veo-status.error{color:#ff9ba5}.veo-status.success{color:#71dfb0}
-.veo-live-dot{width:8px;height:8px;border-radius:50%;background:#9b7cff;box-shadow:0 0 12px #9b7cff;margin:6px 3px 0}
-@media(max-width:760px){.veo-grid{grid-template-columns:1fr}.veo-welcome{align-items:flex-start}.veo-icon{width:54px;height:54px;border-radius:16px}.veo-options{grid-template-columns:1fr}.veo-output{min-height:210px}.veo-content{padding-top:16px}}
-</style>
 
-<script id="vortex-veo-script">
-(()=>{
- const $=id=>document.getElementById(id);
- const base='https://vortex-api.ramthameen67.workers.dev';
- const screen=$('veoScreen'),form=$('veoForm'),prompt=$('veoPrompt'),button=$('veoGenerate'),output=$('veoOutput'),status=$('veoStatus');
- if(!screen||!form)return;
- function setStatus(message,kind=''){status.textContent=message;status.className='veo-status'+(kind?' '+kind:'')}
- function showEmpty(title='No video yet',detail='Write a prompt and press Generate video.'){
-  output.innerHTML='<div class="veo-empty"><div class="veo-empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg></div><b></b><span></span></div>';
-  output.querySelector('b').textContent=title;output.querySelector('span').textContent=detail;
- }
- function headers(){const key=String(settings?.vortexApiKey||'').trim();return {'Content-Type':'application/json',...(key?{'Authorization':'Bearer '+key}:{})}}
- function open(promptText=''){
-  document.body.classList.remove('api-on','ag-on','tl-on');document.body.classList.add('veo-on');
-  closePops();
-  if(promptText)prompt.value=promptText;
-  if(!localStorage.getItem('vortex_veo_welcome_seen')){ $('veoWelcome').hidden=false;localStorage.setItem('vortex_veo_welcome_seen','1') }else $('veoWelcome').hidden=true;
-  setTimeout(()=>prompt.focus(),120);
- }
- window.openVortexVeo=open;
- $('veoBack').addEventListener('click',()=>document.body.classList.remove('veo-on'));
- async function poll(id){
-  for(let n=0;n<120;n++){
-   await new Promise(resolve=>setTimeout(resolve,5000));
-   let response,data;
-   try{response=await fetch(base+'/video/'+encodeURIComponent(id),{method:'GET',headers:headers(),cache:'no-store'});data=await response.json().catch(()=>({}))}
-   catch{setStatus('Connection interrupted while checking the render. Your project ID is '+id+'. Reopen Vortex Veo and check again.','error');return}
-   if(!response.ok){setStatus(data.error?.message||data.message||('Could not check project ('+response.status+').'),'error');return}
-   const state=String(data.status||data.project?.status||data.state||'queued').toLowerCase();
-   if(['complete','completed','success','succeeded','ready'].includes(state)){
-    const downloads=data.downloads||data.project?.downloads||[];
-    const url=downloads[0]?.url||data.video_url||data.output?.url||data.url;
-    output.innerHTML='';
-    if(url){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=url;output.appendChild(v);const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open or download generated video';output.appendChild(a)}
-    else showEmpty('Video rendered','The provider marked this project complete, but did not return a video URL in the expected field. Project ID: '+id);
-    setStatus('Generation complete · Project '+id,'success');return;
-   }
-   if(['failed','error','canceled','cancelled'].includes(state)){setStatus(data.error?.message||data.message||('Generation '+state+'. Project ID: '+id),'error');return}
-   setStatus('Rendering video… '+(state||'queued')+' · Project '+id);
-  }
-  setStatus('This render is taking longer than expected. Project ID: '+id+'. You can check it again later.','error');
- }
- form.addEventListener('submit',async e=>{
-  e.preventDefault();const text=prompt.value.trim();if(!text){prompt.focus();return}
-  button.disabled=true;button.innerHTML='Starting video…';output.innerHTML='';showEmpty('Preparing your video','Vortex Veo is sending your prompt to Veo 3.1.');setStatus('Submitting generation request…');
-  try{
-   const response=await fetch(base+'/video',{method:'POST',headers:headers(),body:JSON.stringify({prompt:text,end_seconds:Number($('veoDuration').value),aspect_ratio:$('veoAspect').value,resolution:$('veoResolution').value,audio:$('veoAudio').checked})});
-   const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(data.error?.message||data.message||('Video request failed ('+response.status+').'));
-   if(!data.id)throw new Error('The provider did not return a video project ID.');
-   setStatus('Video job queued. Project '+data.id+(data.credits_charged!=null?' · '+data.credits_charged+' credits charged':'')+'.');
-   await poll(data.id);
-  }catch(err){setStatus(err.message||'Could not generate video.','error');showEmpty('Generation not started','Check the prompt, provider credits and Cloudflare secret, then try again.')}
-  finally{button.disabled=false;button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg> Generate video'}
- });
-})();
-</script>
 
 </body>
 </html>
