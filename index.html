@@ -727,7 +727,7 @@ body .send{background:linear-gradient(135deg,#b01cf0,#3f28d8);box-shadow:0 0 16p
 body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 18px rgba(120,50,255,.3)}
 </style>
 <script>addEventListener('click',e=>{const b=e.target.closest('[data-open-btn]');if(b)document.getElementById(b.dataset.openBtn)?.click()});</script>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 </head>
@@ -772,6 +772,7 @@ body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 1
       <button class="ib keybtn chk" id="keybtn" aria-label="Connection status"><i data-i="key" data-s="21"></i><span class="bubble"></span></button>
       <button class="ib" id="moreBtn" aria-label="More options"><i data-i="more" data-s="21"></i></button>
     </header>
+    <div class="vx-bar"><button class="vx-model" data-vx="model"><b>ϟ</b><span class="vx-mname">Choose model</span><em>⌄</em></button><div class="vx-tabs"><button data-open-btn="vcBtn"><i class="vci"></i><span>Vortex Code</span></button><button data-open-btn="agBtn"><svg viewBox="0 0 24 24"><path d="M5 8h14v11H5zM12 8V4M9 13h.01M15 13h.01M2 12v3M22 12v3"/></svg><span>Agents</span></button><button data-open-btn="tlBtn"><svg viewBox="0 0 24 24"><path d="M11 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9zM19 3v4M17 5h4"/></svg><span>AI Tools</span></button><button data-open-btn="apiKeysBtn"><svg viewBox="0 0 24 24"><path d="M15 3a6 6 0 1 0 .01 0M11 13l-8 8M6 18l3 3"/></svg><span>API Keys</span></button></div></div>
 
     <div class="menu" id="keyMenu" style="right:104px"></div>
     <div class="menu" id="moreMenu">
@@ -1169,7 +1170,7 @@ function renderMsgs(){
   const chat=getCur(),col=$('#col');
 
   if(!chat||!chat.messages.length){
-    col.innerHTML=`<div class="hero"><button class="vx-model" data-vx="model"><b>ϟ</b><span class="vx-mname">${esc(MODELS.find(m=>m.id===ui.model)?.name||"Choose model")}</span><em>⌄</em></button><div class="vx-tabs"><button data-open-btn="vcBtn"><i class="vci"></i><span>Vortex Code</span></button><button data-open-btn="agBtn"><svg viewBox="0 0 24 24"><path d="M5 8h14v11H5zM12 8V4M9 13h.01M15 13h.01M2 12v3M22 12v3"/></svg><span>Agents</span></button><button data-open-btn="tlBtn"><svg viewBox="0 0 24 24"><path d="M11 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9zM19 3v4M17 5h4"/></svg><span>AI Tools</span></button><button data-open-btn="apiKeysBtn"><svg viewBox="0 0 24 24"><path d="M15 3a6 6 0 1 0 .01 0M11 13l-8 8M6 18l3 3"/></svg><span>API Keys</span></button></div><span class="logo"></span><h1 class="vx-title">What can I help you<br><span>create today?</span></h1><p class="vx-sub">Your intelligence workspace</p>
+    col.innerHTML=`<div class="hero"><span class="logo"></span><h1 class="vx-title">What can I help you<br><span>create today?</span></h1><p class="vx-sub">Your intelligence workspace</p>
     <div class="chips">
       <button class="chip" data-s="Make me a Snake game"><i data-i="code"></i>Build a game</button>
       <button class="chip" data-s="Explain how black holes work in simple terms"><i data-i="bulb"></i>Explain black holes</button>
@@ -2632,7 +2633,7 @@ $('#apiGenerate').onclick=async()=>{
 $('#apiCopy').onclick=async()=>{const v=$('#apiKeyValue').textContent;if(!v)return;try{await navigator.clipboard.writeText(v);$('#apiCopy').textContent='Copied';setTimeout(()=>$('#apiCopy').textContent='Copy',1600)}catch{$('#apiError').textContent='Clipboard access failed. Select and copy the key manually.'}};
 
 /* ================= INIT ================= */
-$('#fav').href=LOGO;
+$('#fav').href='favicon.png';
 if(innerWidth<900)document.body.classList.remove('side-open');
 hydrate();paintPills();paintKey();renderSide();renderMsgs();renderPend();checkAll();
 loadScr(true,'Loading…');
@@ -3252,5 +3253,13 @@ new MutationObserver(sync).observe(card,{subtree:true,childList:true,characterDa
 .auth input:not([type=checkbox]){height:46px;margin-bottom:8px}.auth .aerr{min-height:0;margin:0}.auth label{margin:0}
 .auth .b2{min-height:44px;margin-top:8px}.vx-or{margin:10px 0 0}.auth .alink{margin-top:6px}
 </style>
+<style>
+.vx-bar{flex:none;padding:8px 10px 2px}.vx-bar .vx-tabs{margin-bottom:6px}
+.main #modelBtn{display:none}
+body .main:has(.hero) #keybtn{display:grid;flex:none;width:34px}
+.main:has(.hero) .vx-guest{font-size:0;padding:7px 10px}.main:has(.hero) .vx-guest::before{content:"👤";font-size:15px}
+body.kb .vx-bar,body.focus .vx-bar{display:none}
+</style>
+<style>.main:has(.hero) .top{gap:4px}.main:has(.hero) .top .ttl small{font-size:7px}.main:has(.hero) #topNew{padding:0 9px}.main:has(.hero) .vx-guest{padding:6px 8px}</style>
 </body>
 </html>
