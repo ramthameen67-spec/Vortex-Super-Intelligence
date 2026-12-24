@@ -1,25 +1,46 @@
 # Vortex Super Intelligence
 
-A free AI chat app with multiple models, web search, image attachments, voice input,
-projects and cloud-synced chats.
+A multi-model AI web app in a single HTML file.
 
-## Use it
+## Features
 
-Open the site and start chatting. There is nothing to install, no API key to create,
-and no setup of any kind. Everything runs on Vortex's own servers.
+- **Chat** with Gemini, Groq and OpenRouter models, with web search and image generation
+- **Vortex Code** coding assistant
+- **Agents** with their own model, instructions, chat history and memory
+- **AI Tools:** Model Arena, AI Council, Deep Research, Smart Router, Prompt Enhancer, Self-Check, Translator, Voice, Browser, Workflows, Workspaces, Search, Analytics and Preferences
+- **API Keys** for connecting your own apps
+- Sign in with username, email, Google, GitHub or as a guest
 
-**https://ramthameen67-spec.github.io/Vortex-Super-Intelligence/**
+## Setup
 
-## What you can do
+1. Upload `Vortex.html` to your repository (rename it to `index.html` if it is your home page).
+2. Turn on GitHub Pages under **Settings → Pages**.
+3. Open your `github.io` address.
 
-- Chat with a choice of Vortex models, with automatic fallback if one is busy
-- Turn on Web Search from the + menu to get answers with sources
-- Attach images and files
-- Talk to Vortex with voice input
-- Sign in to save and sync your chats across devices
+## Backend
 
-## Good to know
+| Service | Used for |
+| --- | --- |
+| `vortex-api` (Cloudflare Worker) | AI models and API keys |
+| `vortex-image` (Cloudflare Worker) | Image generation (FLUX.1 schnell) |
+| `vortex-browser` (Cloudflare Worker) | Reading web pages |
+| Firebase | Sign-in and accounts |
 
-- Free models share capacity, so one may occasionally be busy. Pick another or try again.
-- Web Search has a daily limit per person.
-- Vortex can make mistakes. Check important information.
+The image and browser Workers only accept requests from `github.io` pages. If you use another domain, update their allowed origin.
+
+Keep provider keys in Cloudflare **Secrets**. Never put them in the HTML file or this repository.
+
+## API example
+
+```bash
+curl https://vortex-api.ramthameen67.workers.dev/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Vortex/Core:free","messages":[{"role":"user","content":"Hello"}]}'
+```
+
+## Notes
+
+- Agents, workspaces, workflows and analytics are saved on the device, so they do not sync between devices.
+- Voice needs a browser with speech recognition, such as Chrome.
+- AI can make mistakes. Check important information.
