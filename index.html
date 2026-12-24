@@ -3345,5 +3345,27 @@ body.kb .vx-bar,body.focus .vx-bar{display:none}
 <style>body .main #keybtn,body .main #moreBtn{display:grid;flex:none;width:30px;padding:0}.main .top .ttl{overflow:hidden;font-size:16px}.main #topNew::after{content:"+ New"}</style>
 
 
+
+<style id="vx-mobile-interaction-recovery">
+/* Keep the mobile drawer above its backdrop so its controls remain tappable. */
+@media (max-width: 899px) {
+  body .side { position: fixed !important; z-index: 1002 !important; pointer-events: auto !important; touch-action: pan-y; }
+  body .side * { pointer-events: auto; }
+  body .scrim { z-index: 1001 !important; }
+  body.side-open .side { transform: translateX(0) !important; visibility: visible !important; }
+  body:not(.side-open) .side { transform: translateX(-100%) !important; }
+}
+</style>
+<script id="vx-mobile-interaction-recovery-js">
+/* A small capture-phase fallback for the drawer controls. */
+(function () {
+  function closeDrawer() { document.body.classList.remove('side-open'); }
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    if (target.closest('#sideClose, #scrim')) closeDrawer();
+  }, true);
+})();
+</script>
 </body>
 </html>
