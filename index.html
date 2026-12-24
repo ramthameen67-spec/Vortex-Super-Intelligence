@@ -3149,8 +3149,8 @@ function open(sel,btn){
 <style>
 body .top .ttl{display:flex;align-items:center;gap:8px;text-align:left;font-size:22px;font-weight:700;line-height:1.1}.top .ttl small{display:block;font-size:10px;font-weight:400;opacity:.85}
 .vx-guest{display:none;border:1px solid #6b4fd8;border-radius:999px;background:transparent;color:var(--t);padding:8px 12px;font:inherit;white-space:nowrap;max-width:110px;overflow:hidden}
-.main:has(.hero) .vx-guest{display:block}.main:has(.hero) #keybtn,.main:has(.hero) #moreBtn{display:none}
-.main:has(.hero) #topNew{width:auto;padding:0 14px;border-radius:999px;background:linear-gradient(100deg,#8a12e0,#4a16c9);border:1px solid #cf7bff;white-space:nowrap}.main:has(.hero) #topNew::after{content:" New chat";margin-left:5px}
+.main .vx-guest{display:block}
+.main #topNew{width:auto;padding:0 14px;border-radius:999px;background:linear-gradient(100deg,#8a12e0,#4a16c9);border:1px solid #cf7bff;white-space:nowrap}.main #topNew::after{content:" New chat";margin-left:5px}
 body .hero{background:radial-gradient(60% 9% at 0 52%,rgba(190,50,255,.45),transparent),radial-gradient(60% 9% at 100% 48%,rgba(0,170,255,.4),transparent)}
 .vx-model{display:flex;align-items:center;gap:12px;width:min(520px,88%);margin:0 auto 12px;padding:12px 18px;border-radius:999px;border:1px solid #b06cff;background:rgba(32,14,90,.7);color:var(--t);font:inherit;box-shadow:0 0 14px rgba(160,70,255,.45)}.vx-model em{margin-left:auto;font-style:normal}
 .vx-tabs{display:grid;grid-template-columns:repeat(4,1fr);width:min(560px,100%);margin:0 auto 18px;border:1px solid #9a62ff;border-radius:22px;overflow:hidden;box-shadow:0 0 16px rgba(130,60,255,.5)}
@@ -3189,14 +3189,14 @@ body .main .cw,body .cw{bottom:0}
 body .fab{margin-bottom:0}
 body .main,body .npg{padding-bottom:0}
 body .api-screen,body:not(.kb):not(.focus) .api-screen{bottom:0}
-.main:has(.hero) .top{gap:6px;padding-left:8px;padding-right:8px}
-.main:has(.hero) .top .ttl{flex:1;min-width:0;gap:5px;font-size:18px;white-space:nowrap}
+.main .top{gap:6px;padding-left:8px;padding-right:8px}
+.main .top .ttl{flex:1;min-width:0;gap:5px;font-size:18px;white-space:nowrap}
 body .top .ttl .logo{width:30px !important;height:30px !important;flex:none}
 .top .ttl small{font-size:8px}
-.main:has(.hero) .vx-guest{flex:none;padding:7px 10px;font-size:13px;max-width:90px}
-.main:has(.hero) #topNew{display:flex;align-items:center;flex:none;height:36px;padding:0 11px;font-size:13px}
-.main:has(.hero) #topNew>*{display:none}
-.main:has(.hero) #topNew::after{content:"+ New chat";margin:0}
+.main .vx-guest{flex:none;padding:7px 10px;font-size:13px;max-width:90px}
+.main #topNew{display:flex;align-items:center;flex:none;height:36px;padding:0 11px;font-size:13px}
+.main #topNew>*{display:none}
+.main #topNew::after{content:"+ New chat";margin:0}
 body .hero{padding-top:8px;padding-bottom:8px;margin-top:0;min-height:0;justify-content:flex-start}
 .vx-model{padding:9px 16px;margin-bottom:8px}
 .vx-tabs{margin-bottom:8px}.vx-tabs button{padding:7px 2px;font-size:11px}
@@ -3256,10 +3256,11 @@ new MutationObserver(sync).observe(card,{subtree:true,childList:true,characterDa
 <style>
 .vx-bar{flex:none;padding:8px 10px 2px}.vx-bar .vx-tabs{margin-bottom:6px}
 .main #modelBtn{display:none}
-body .main:has(.hero) #keybtn{display:grid;flex:none;width:34px}
-.main:has(.hero) .vx-guest{font-size:0;padding:7px 10px}.main:has(.hero) .vx-guest::before{content:"👤";font-size:15px}
+body .main #keybtn{display:grid;flex:none;width:34px}
+.main .vx-guest{font-size:0;padding:7px 10px}.main .vx-guest::before{content:"👤";font-size:15px}
 body.kb .vx-bar,body.focus .vx-bar{display:none}
 </style>
-<style>.main:has(.hero) .top{gap:4px}.main:has(.hero) .top .ttl small{font-size:7px}.main:has(.hero) #topNew{padding:0 9px}.main:has(.hero) .vx-guest{padding:6px 8px}</style>
+<style>.main .top{gap:4px}.main .top .ttl small{font-size:7px}.main #topNew{padding:0 9px}.main .vx-guest{padding:6px 8px}</style>
+<style>body .main #keybtn,body .main #moreBtn{display:grid;flex:none;width:30px;padding:0}.main .top .ttl{overflow:hidden;font-size:16px}.main #topNew::after{content:"+ New"}</style>
 </body>
 </html>
