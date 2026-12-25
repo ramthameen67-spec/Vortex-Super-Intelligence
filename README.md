@@ -25,3 +25,5 @@ curl https://vortex-api.ramthameen67.workers.dev/v1/chat/completions \
 - Agents, workspaces, workflows and analytics are saved on the device, so they do not sync between devices.
 - Voice needs a browser with speech recognition, such as Chrome.
 - AI can make mistakes. Check important information.
+- Your API Key will always start with vtx
+  
