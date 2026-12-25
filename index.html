@@ -916,16 +916,16 @@ body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 1
   <header class="api-top">
     <button class="ib" id="veoBack" type="button" aria-label="Back"><i data-i="chev" data-s="21"></i></button>
     <b><svg class="veo-head-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg> Vortex Veo</b>
-    <span class="sp"></span><span class="veo-tag">VIDEO MODEL</span>
+    <span class="veo-tag">VIDEO MODEL</span>
   </header>
   <div class="api-content veo-content">
     <section class="veo-welcome" id="veoWelcome">
       <div class="veo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg></div>
-      <div><div class="veo-eyebrow">Your video studio is ready</div><h1>Say hello to Vortex Veo!</h1><p>Turn a text prompt into a cinematic video with Google Veo 3.1.</p></div>
+      <div><div class="veo-eyebrow">Your video studio is ready</div><h1>Say hello to Vortex Veo!</h1><p>Turn a text prompt into a cinematic video with Magic Hour.</p></div>
     </section>
     <div class="veo-grid">
       <section class="api-card veo-form-card">
-        <div class="veo-card-title"><div><h2>Create a video</h2><p class="api-muted">Describe the scene, camera movement, lighting and style.</p></div><span class="veo-chip">Veo 3.1</span></div>
+        <div class="veo-card-title"><div><h2>Create a video</h2><p class="api-muted">Describe the scene, camera movement, lighting and style.</p></div><span class="veo-chip">Magic Hour</span></div>
         <form id="veoForm">
           <label class="api-label" for="veoPrompt">Video prompt</label>
           <textarea class="veo-prompt" id="veoPrompt" maxlength="3000" placeholder="A cinematic shot of a futuristic spacecraft emerging from a glowing nebula, realistic lighting, smooth camera movement…" required></textarea>
@@ -936,7 +936,7 @@ body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 1
           </div>
           <label class="veo-audio"><input id="veoAudio" type="checkbox"><span><b>Generate audio</b><small>Include native audio with the video. This can use additional provider credits.</small></span></label>
           <button class="api-primary veo-generate" id="veoGenerate" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="3"/><path d="m16 9 5.5-3v12L16 15z"/><path d="m7 9 5 3-5 3z"/></svg> Generate video</button>
-          <p class="api-note">Video generation uses your Magic Hour / Veo credits. Check the provider's pricing before generating longer or higher-resolution clips.</p>
+          <p class="api-note">Video generation uses your Magic Hour credits. Check the provider's pricing before generating longer or higher-resolution clips.</p>
         </form>
       </section>
       <section class="api-card veo-output-card">
@@ -1060,7 +1060,7 @@ const MODELS=[
   {id:'gemini31lite',name:'Vortex Mini',sub:'Gemini 3.1 Flash-Lite · lightweight and efficient',p:'gemini',api:'gemini-3.1-flash-lite',vision:true,fb:['gemini-3.5-flash-lite','gemini-3.8-flash'],lv:['minimal','low','low','medium','high']},
   {id:'qwen38',name:'Vortex Logic',sub:'Groq Qwen 3.8 27B · instruction-following preview',p:'groq',api:'qwen/qwen3.8-27b',reason:true},
   {id:'safeguard',name:'Vortex Guardian',sub:'Groq GPT-OSS Safeguard 20B · safety moderation',p:'groq',api:'openai/gpt-oss-safeguard-20b',reason:true},
-  {id:'veo',name:'Vortex Veo',sub:'Google Veo 3.1 · AI video generation',p:'video',api:'veo3.1',video:true}
+  {id:'veo',name:'Vortex Veo',sub:'Magic Hour · AI video generation',p:'video',api:'default',video:true}
 ];
 const WORKER_MODEL_IDS={
   nano:'Vortex/Nano:free', flash:'Vortex/Flash:free', core:'Vortex/Core:free',
@@ -2622,7 +2622,7 @@ const API_MODELS=[
  ['Vortex Hyper','Vortex/Hyper:free','OpenRouter · Gemma 4 31B IT'],
  ['Vortex Neutron','Vortex/Neutron:free','OpenRouter · Nemotron 3.5 Super VL'],
  ['Vortex Code','Vortex/Code:free','OpenRouter · Recursive Flint Latest'],
- ['Vortex Veo','Vortex/Veo','Google Veo 3.1 · text-to-video · POST /video']
+ ['Vortex Veo','Vortex/Veo','Magic Hour · text-to-video · POST /video']
 ];
 const API_MODEL_SVGS=[
  `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 23.8 14l10.7 4-10.7 4L20 32.5 16.2 22 5.5 18l10.7-4L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m31 4 1.7 4.3L37 10l-4.3 1.7L31 16l-1.7-4.3L25 10l4.3-1.7L31 4Z" fill="currentColor"/></svg>`,
@@ -2651,7 +2651,7 @@ function apiSetTab(tab){
 $('#apiKeysTab').onclick=()=>apiSetTab('keys');$('#apiModelsTab').onclick=()=>apiSetTab('models');
 $('#apiModels').addEventListener('click',async e=>{const btn=e.target.closest('[data-model-id]');if(!btn)return;const id=btn.dataset.modelId;try{await navigator.clipboard.writeText(id);const mark=btn.querySelector('.model-copy');if(mark){mark.innerHTML=ic('check',16);setTimeout(()=>{mark.innerHTML=ic('copy',16)},1300)}}catch{const err=$('#apiError');err.textContent='Clipboard access failed. Model ID: '+id}});
 let apiTurnstileWidget=null,apiTurnstileToken='';
-function apiOpen(){document.body.classList.add('api-on');closeSideMobile();apiSetTab('keys');apiRenderCreated();$('#apiError').textContent='';$('#apiResult').classList.remove('show');hydrate($('#apiScreen'));apiMountTurnstile()}
+function apiOpen(){document.body.classList.remove('veo-on');if(document.body.classList.contains('vc-on'))vcClose();document.body.classList.add('api-on');closeSideMobile();apiSetTab('keys');apiRenderCreated();$('#apiError').textContent='';$('#apiResult').classList.remove('show');hydrate($('#apiScreen'));apiMountTurnstile()}
 function apiClose(){document.body.classList.remove('api-on')}
 function apiMountTurnstile(){
   if(!window.turnstile)return;
@@ -2936,7 +2936,7 @@ $('#agBack').onclick=()=>{if(back)back();else{ctl&&ctl.abort();document.body.cla
 <script>
 /* ===== AI Tools ===== */
 (()=>{
-const V=$('#tlView'),T={arena:['Model Arena','Compare models on one prompt'],council:['AI Council','Models answer, one combines'],research:['Deep Research','Search the web and write a report'],router:['Smart Router','Picks a model for your question'],enhance:['Prompt Enhancer','Turn a rough prompt into a clear one'],check:['Self-Check','Review an answer for mistakes'],work:['Workspaces','Projects with files, notes and chat'],flow:['AI Workflows','Chain steps together'],browse:['Vortex Browser','Read and compare web pages'],prefs:['Preferences','Model routing, reply length, alerts'],translate:['Translator','Translate between languages'],voice:['Vortex Voice','Talk and hear the answer'],search:['Search','Find chats and agents'],stats:['Analytics','Your requests on this device']};
+let tlUp=null;const V=$('#tlView'),T={arena:['Model Arena','Compare models on one prompt'],council:['AI Council','Models answer, one combines'],research:['Deep Research','Search the web and write a report'],router:['Smart Router','Picks a model for your question'],enhance:['Prompt Enhancer','Turn a rough prompt into a clear one'],check:['Self-Check','Review an answer for mistakes'],work:['Workspaces','Projects with files, notes and chat'],flow:['AI Workflows','Chain steps together'],browse:['Vortex Browser','Read and compare web pages'],prefs:['Preferences','Model routing, reply length, alerts'],translate:['Translator','Translate between languages'],voice:['Vortex Voice','Talk and hear the answer'],search:['Search','Find chats and agents'],stats:['Analytics','Your requests on this device']};
 let ctl=null,tool=null;
 let rec=null;
 const stop=()=>{ctl&&ctl.abort();rec&&rec.abort();window.speechSynthesis?.cancel()},name=id=>MODELS.find(m=>m.id===id).name;
@@ -2958,7 +2958,7 @@ async function run(id,title,sys,q,signal){
  try{const t=await ask(id,sys,q,signal,p.set);p.head(title+' ('+((Date.now()-t0)/1000).toFixed(1)+'s)');return t}
  catch(e){p.fail(signal.aborted?new Error('Stopped.'):e);return null}
 }
-function menu(){
+function menu(){tlUp=null;
  stop();tool=null;$('#tlTitle').textContent='AI Tools';
  const P={flow:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',browse:'M3 4h18v16H3zM3 9h18',prefs:'M12 9a3 3 0 1 0 .01 0M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',translate:'M3 5h10M8 3v2M11 5c-1 5-4 8-8 10M5 9c2 3 4 5 7 6M13 21l4-10 4 10M14.500 18h5',voice:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',search:'M11 4a7 7 0 1 0 .01 0M16 16l5 5',stats:'M5 20v-7M12 20V4M19 20v-11',arena:'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 2 5 4 5M16 6h4c0 3-2 5-4 5M12 14v6M8 20h8',council:'M12 5a3 3 0 1 0 .01 0M5 9a2 2 0 1 0 .01 0M19 9a2 2 0 1 0 .01 0M7 20c0-7 10-7 10 0M2 18c0-3 2-5 5-4M22 18c0-3-2-5-5-4',research:'M10 3a7 7 0 1 0 .01 0M15 15l6 6M7 8h6M7 12h6',router:'M3 8h16l-4-4M21 16H5l4 4',enhance:'M4 20L15 9M17 3v4M15 5h4M20 11v3',check:'M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6',work:'M3 6h6l2 3h10v11H3z'};
  const row=k=>`<button class="vx-row" data-t="${k}"><span class="vx-ic"><svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg></span><span><b>${T[k][0]}</b><small>${T[k][1]}</small></span><em>›</em></button>`;
@@ -2967,7 +2967,7 @@ function menu(){
  V.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>open(b.dataset.t));
 }
 function open(k){
- stop();tool=k;$('#tlTitle').textContent=T[k][0];
+ stop();tool=k;tlUp=null;$('#tlTitle').textContent=T[k][0];
  if(extra[k])return extra[k]();
  const many=k==='arena'||k==='council',pick=['arena','council','router'];
  let h=`<textarea class="api-input" id="tlQ" rows="5" placeholder="${k==='check'?'Paste the answer to review':k==='translate'?'Text to translate':'Type here'}"></textarea>`;
@@ -3063,7 +3063,7 @@ async function spaces(){
  $('#wAdd').onclick=async()=>{const n=$('#wN').value.trim();if(!n)return;ws.unshift({name:n,inst:'',notes:'',agent:'',files:[],msgs:[]});await keep();space(ws[0])};
  V.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>space(ws[b.dataset.w]));
 }
-function space(w){
+function space(w){tlUp=()=>open('work');
  stop();const agents=read('vortex_agents_v1');$('#tlTitle').textContent=w.name;
  V.innerHTML=`<label class="api-label">Project instructions</label><textarea class="api-input" id="wI" rows="3">${esc(w.inst)}</textarea><label class="api-label">Notes and research</label><textarea class="api-input" id="wNt" rows="3">${esc(w.notes)}</textarea><label class="api-label">Agent</label><select class="api-select" id="wA"><option value="">No agent</option>${agents.map(a=>`<option value="${a.id}" ${a.id===w.agent?'selected':''}>${esc(a.name)}</option>`).join('')}</select><label class="api-label">Model</label><select class="api-select" id="wM">${opt(w.model||'core')}</select><h3>Files</h3>`+w.files.map((f,i)=>`<div class="ag-row"><span>${esc(f.name)}</span><button data-ren="${i}">Rename</button><button data-del="${i}">Remove</button></div>`).join('')+'<div class="ag-row"><button id="wUp">Upload files</button></div><input type="file" id="wF" multiple hidden accept=".pdf,.docx,.txt,.md,.csv,.json,.lua,.js,.py,.html,.css"><h3>Chat</h3><div id="wLog"></div><textarea class="api-input" id="wQ" rows="3" placeholder="Ask about this project"></textarea><div class="ag-row"><button class="go" id="wGo">Send</button><button id="wStop">Stop</button><button id="wClear">Clear chat</button><button id="wDel">Delete workspace</button></div>';
  const grab=()=>{if(!$('#wI'))return;w.inst=$('#wI').value;w.notes=$('#wNt').value;w.agent=$('#wA').value;w.model=$('#wM').value};
@@ -3100,7 +3100,7 @@ extra.flow=()=>{
  V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const f=flows[b.dataset.d];flows.push({...structuredClone(f),id:Date.now(),name:f.name+' copy'});keepFlows(flows);extra.flow()});
  V.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(await askConfirm('Delete this workflow?','Delete','This cannot be undone.')){flows.splice(b.dataset.x,1);keepFlows(flows);extra.flow()}});
 };
-function edit(f,input=''){
+function edit(f,input=''){tlUp=()=>open('flow');
  stop();const agents=read('vortex_agents_v1');
  V.innerHTML=`<label class="api-label">Workflow name</label><input class="api-input" id="fN" value="${esc(f.name)}"><label class="api-label">Input</label><textarea class="api-input" id="fIn" rows="3" placeholder="Your topic">${esc(input)}</textarea>`+f.steps.map((st,i)=>`<div style="text-align:center;color:var(--v)">↓</div><div class="api-card" data-i="${i}"><h2>Step ${i+1}: ${KINDS[st.k]}</h2>${st.k==='model'?`<select class="api-select fM">${opt(st.m||'core')}</select>`:st.k==='agent'?`<select class="api-select fM">${agents.map(a=>`<option value="${a.id}" ${a.id===st.m?'selected':''}>${esc(a.name)}</option>`).join('')||'<option value="">Create an agent first</option>'}</select>`:''}${st.k==='web'?'<p class="api-muted">Searches using the text from the step before.</p>':`<textarea class="api-input fV" rows="2" placeholder="${st.k==='only'?'Word or phrase':'Instructions'}">${esc(st.v)}</textarea>`}<div class="ag-row"><button data-rm="${i}">Remove</button></div><div class="fO"></div></div>`).join('')+`<label class="api-label">Add a step</label><select class="api-select" id="fK">${Object.entries(KINDS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><div class="ag-row"><button id="fAdd">Add step</button><button id="fSave">Save</button><button class="go" id="fRun">Run</button><button id="fStop">Stop</button></div>`;
  const grab=()=>{f.name=$('#fN').value.trim()||'Workflow';V.querySelectorAll('[data-i]').forEach(c=>{const st=f.steps[c.dataset.i],m=c.querySelector('.fM'),v=c.querySelector('.fV');if(m)st.m=m.value;if(v)st.v=v.value});return $('#fIn').value};
@@ -3174,7 +3174,7 @@ streamVortexWorker=async function(model,...rest){
  finally{try{const l=read('vortex_stats_v1');l.push({m:String(model).split('/')[1]?.split(':')[0]||model,ms:Date.now()-t,ok,at:t});localStorage.setItem('vortex_stats_v1',JSON.stringify(l.slice(-500)))}catch{}}
 };
 $('#tlBtn').onclick=()=>{document.body.classList.remove('api-on','ag-on');if(document.body.classList.contains('vc-on'))vcClose();document.body.classList.add('tl-on');closeSideMobile();menu()};
-$('#tlBack').onclick=()=>{if(tool)menu();else document.body.classList.remove('tl-on')};
+$('#tlBack').onclick=()=>{if(tlUp)tlUp();else if(tool)menu();else document.body.classList.remove('tl-on')};
 ['newChat','vcBtn','agBtn','apiKeysBtn','nav','list'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{stop();document.body.classList.remove('tl-on')}));
 })();
 </script>
@@ -3317,7 +3317,10 @@ body.kb .vx-bar,body.focus .vx-bar{display:none}
 <style>.main .top{gap:4px}.main .top .ttl small{font-size:7px}.main #topNew{padding:0 9px}.main .vx-guest{padding:6px 8px}</style>
 <style>body .main #keybtn,body .main #moreBtn{display:grid;flex:none;width:30px;padding:0}.main .top .ttl{overflow:hidden;font-size:16px}.main #topNew::after{content:"+ New"}</style>
 <style id="vortex-veo-styles">
+body.api-on:not(.veo-on) .api-screen.veo{display:none}
 body.veo-on .api-screen.veo{display:flex}
+#apiBack svg,#veoBack svg{transform:rotate(90deg)}
+.veo .api-top b{white-space:nowrap}
 body.veo-on .main> :not(.api-screen){visibility:hidden}
 .veo-head-icon{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:#caa6ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:5px}
 .veo-tag,.veo-chip{font:10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#d6a9ff;border:1px solid rgba(193,125,255,.3);background:rgba(158,76,255,.1);border-radius:20px;padding:6px 9px}
@@ -3363,7 +3366,7 @@ body.veo-on .main> :not(.api-screen){visibility:hidden}
  }
  function headers(){const key=String(settings?.vortexApiKey||'').trim();return {'Content-Type':'application/json',...(key?{'Authorization':'Bearer '+key}:{})}}
  function open(promptText=''){
-  document.body.classList.remove('api-on','ag-on','tl-on');document.body.classList.add('veo-on');
+  document.body.classList.remove('api-on','ag-on','tl-on','vc-on');document.body.classList.add('veo-on');
   closePops();
   if(promptText)prompt.value=promptText;
   if(!localStorage.getItem('vortex_veo_welcome_seen')){ $('veoWelcome').hidden=false;localStorage.setItem('vortex_veo_welcome_seen','1') }else $('veoWelcome').hidden=true;
@@ -3394,9 +3397,9 @@ body.veo-on .main> :not(.api-screen){visibility:hidden}
  }
  form.addEventListener('submit',async e=>{
   e.preventDefault();const text=prompt.value.trim();if(!text){prompt.focus();return}
-  button.disabled=true;button.innerHTML='Starting video…';output.innerHTML='';showEmpty('Preparing your video','Vortex Veo is sending your prompt to Veo 3.1.');setStatus('Submitting generation request…');
+  button.disabled=true;button.innerHTML='Starting video…';output.innerHTML='';showEmpty('Preparing your video','Vortex Veo is sending your prompt to Magic Hour.');setStatus('Submitting generation request…');
   try{
-   const response=await fetch(base+'/video',{method:'POST',headers:headers(),body:JSON.stringify({prompt:text,end_seconds:Number($('veoDuration').value),aspect_ratio:$('veoAspect').value,resolution:$('veoResolution').value,audio:$('veoAudio').checked})});
+   const response=await fetch(base+'/video',{method:'POST',headers:headers(),body:JSON.stringify({model:'default',prompt:text,end_seconds:Number($('veoDuration').value),aspect_ratio:$('veoAspect').value,resolution:$('veoResolution').value,audio:$('veoAudio').checked})});
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(data.error?.message||data.message||('Video request failed ('+response.status+').'));
    if(!data.id)throw new Error('The provider did not return a video project ID.');
@@ -3408,5 +3411,19 @@ body.veo-on .main> :not(.api-screen){visibility:hidden}
 })();
 </script>
 
+<script>
+/* Leaving a screen + phone back button */
+(()=>{const c=document.body.classList;
+['agBtn','tlBtn','vcBtn','newChat','topNew','nav','list','tabbar'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>c.remove('veo-on'),true));
+const top=()=>['veo','api','ag','tl','vc'].find(k=>c.contains(k+'-on'));
+let armed=false;
+const arm=()=>{if(top()&&!armed){history.pushState({vx:1},'');armed=true}};
+new MutationObserver(arm).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('popstate',()=>{if(!armed)return;armed=false;const k=top();
+ if(!k){history.back();return}
+ if(k==='vc')vcClose();else document.getElementById(k+'Back').click();
+ arm()});
+})();
+</script>
 </body>
 </html>
