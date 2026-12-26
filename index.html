@@ -730,6 +730,7 @@ body .tabbar{border-top:1px solid #5b2bd6;background:#0a0628;box-shadow:0 -4px 1
 <link rel="icon" id="fav" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<style>#popModel{max-height:55vh;overflow-y:auto}</style>
 </head>
 <body class="side-open">
 <div class="app">
@@ -1070,6 +1071,15 @@ const WORKER_MODEL_IDS={
   gemini3preview:'Vortex/Horizon:free', gemini31lite:'Vortex/Breeze-Lite:free',
   qwen38:'Vortex/Quantum:free', safeguard:'Vortex/Guardian:free', veo:'Vortex/Veo'
 };
+/* Catalogue chat models in the picker */
+{const rn={gemini36:'Velocity',quantum:'Ember',hyper:'Aurora',gemini3preview:'Horizon',gemini31lite:'Breeze Lite',qwen38:'Quantum',neutron:'Visionary'};
+MODELS.forEach(m=>{if(rn[m.id])m.name='Vortex '+rn[m.id]});
+const add=(p,rows)=>rows.split(';').forEach(r=>{const [n,sub]=r.split('|'),id='vx-'+n.toLowerCase().replace(/ /g,'-');
+ MODELS.push({id,name:'Vortex '+n,sub,p,api:id});WORKER_MODEL_IDS[id]='Vortex/'+n.replace(/ /g,'-')+':free'});
+add('groq','Hyper|GPT OSS 120B;Pulse|GPT OSS 20B');
+add('gemini','Mini|Gemini 2.5 Flash-Lite;Strategist|Gemini Decision 2;Logic|Gemini Decision 1;Atlas|Gemini Robotics ER 2;Element|Gemma 4');
+add('or','Zenith|GLM 5.3;Nova|GLM Latest;Colossus|Nemotron 3 Ultra;Bolt|Nemotron 3.5 Lightning;Atom|Nemotron 3 Nano Omni;Breeze|Gemma 4 26B;Genius|INTELLECT-4;Spark|Particle-1;Flint 1.1|Recursive Flint 1.1;Micro|LFM3 1.7B;Operator|ScaleDown Toolcall;Switch|Free Models Router');}
+
 const canAdm=()=>{try{return isAdmin()}catch{return false}};
 const pcol=m=>m.fold==='gemini'?'#1677FF':m.p==='groq'?'#B68AFF':m.p==='or'?'#2DD4BF':m.p==='video'?'#F08BFF':'#1677FF';
 const IMG_MODELS=['gemini-nano-banana-2.1','gemini-3.1-flash-image','gemini-3-pro-image','gemini-3.1-flash-lite-image'];
