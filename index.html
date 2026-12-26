@@ -1065,10 +1065,10 @@ const MODELS=[
 const WORKER_MODEL_IDS={
   nano:'Vortex/Nano:free', flash:'Vortex/Flash:free', core:'Vortex/Core:free',
   pro:'Vortex/Pro:free', ultra:'Vortex/Ultra:free', apex:'Vortex/Apex:free',
-  quantum:'Vortex/Quantum:free', hyper:'Vortex/Hyper:free', neutron:'Vortex/Neutron:free',
-  helium:'Vortex/Helium:free', gemini36:'Vortex/Pulse:free',
-  gemini3preview:'Vortex/Spark:free', gemini31lite:'Vortex/Mini:free',
-  qwen38:'Vortex/Logic:free', safeguard:'Vortex/Guardian:free', veo:'Vortex/Veo'
+  quantum:'Vortex/Ember:free', hyper:'Vortex/Aurora:free', neutron:'Vortex/Neutron:free',
+  helium:'Vortex/Helium:free', gemini36:'Vortex/Velocity:free',
+  gemini3preview:'Vortex/Horizon:free', gemini31lite:'Vortex/Breeze-Lite:free',
+  qwen38:'Vortex/Quantum:free', safeguard:'Vortex/Guardian:free', veo:'Vortex/Veo'
 };
 const canAdm=()=>{try{return isAdmin()}catch{return false}};
 const pcol=m=>m.fold==='gemini'?'#1677FF':m.p==='groq'?'#B68AFF':m.p==='or'?'#2DD4BF':m.p==='video'?'#F08BFF':'#1677FF';
@@ -2605,38 +2605,19 @@ document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$('#'+b.data
 /* ================= DEVELOPER API KEYS ================= */
 const API_WORKER='https://vortex-api.ramthameen67.workers.dev';
 const TURNSTILE_SITE_KEY='0x4AAAAAAG3z3kX8CwszAHGD';
-const API_MODELS=[
- ['Vortex Nano','Vortex/Nano:free','Groq · GPT-OSS 20B'],
- ['Vortex Flash','Vortex/Flash:free','Groq · GPT-OSS 20B'],
- ['Vortex Ultra','Vortex/Ultra:free','Groq · GPT-OSS 120B'],
- ['Vortex Logic','Vortex/Logic:free','Groq · Qwen 3.8 27B'],
- ['Vortex Guardian','Vortex/Guardian:free','Groq · GPT-OSS Safeguard 20B'],
- ['Vortex Core','Vortex/Core:free','Gemini · 3.8 Flash'],
- ['Vortex Pro','Vortex/Pro:free','Gemini · 3.1 Pro Preview'],
- ['Vortex Apex','Vortex/Apex:free','Gemini · 4 Hydrogen'],
- ['Vortex Helium','Vortex/Helium:free','Gemini · Helium'],
- ['Vortex Pulse','Vortex/Pulse:free','Gemini · 3.6 Flash'],
- ['Vortex Spark','Vortex/Spark:free','Gemini · 3 Flash Preview'],
- ['Vortex Mini','Vortex/Mini:free','Gemini · 3.1 Flash-Lite'],
- ['Vortex Quantum','Vortex/Quantum:free','OpenRouter · Meta Muse Ember 1.1'],
- ['Vortex Hyper','Vortex/Hyper:free','OpenRouter · Gemma 4 31B IT'],
- ['Vortex Neutron','Vortex/Neutron:free','OpenRouter · Nemotron 3.5 Super VL'],
- ['Vortex Code','Vortex/Code:free','OpenRouter · Recursive Flint Latest'],
- ['Vortex Veo','Vortex/Veo','Magic Hour · text-to-video · POST /video']
-];
-const API_MODEL_SVGS=[
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 23.8 14l10.7 4-10.7 4L20 32.5 16.2 22 5.5 18l10.7-4L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m31 4 1.7 4.3L37 10l-4.3 1.7L31 16l-1.7-4.3L25 10l4.3-1.7L31 4Z" fill="currentColor"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M22 3 9 22h9l-1 15 14-21h-9l0-13Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c-7 0-12 5-12 12 0 4 2 6 5 8v6h14v-6c3-2 5-5 5-9 0-6-5-11-12-11Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 17c2-3 4-3 6 0s4 3 6 0M15 25h10M16 35h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8h26v19H7zM12 33h16M20 27v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m14 17 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c5 7 11 13 11 21a11 11 0 1 1-22 0C9 16 15 10 20 3Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m14 24 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-35 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(55 20 20)"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24 14l11 6-11 6-4 11-4-11-11-6 11-6 4-11Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m20 12 3 8-3 8-3-8 3-8Z" fill="currentColor"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 3 14 8v18l-14 8-14-8V11l14-8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m6 11 14 9 14-9M20 20v17" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="4" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 3c6 5 9 11 9 17s-3 12-9 17c-6-5-9-11-9-17s3-12 9-17Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`,
- `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8h24v24H8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m14 15 5 5-5 5M22 25h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-];
-$('#apiModels').innerHTML=API_MODELS.map((m,i)=>`<button class="api-model" type="button" data-model-id="${esc(m[1])}" aria-label="Copy ${esc(m[0])} model ID"><span class="dot model-icon model-icon-${i}">${API_MODEL_SVGS[i%API_MODEL_SVGS.length]}</span><div><b>${esc(m[0])}</b><small>${esc(m[1])} · ${esc(m[2])}</small></div><span class="model-copy">${ic('copy',16)}</span></button>`).join('');
+const VX_G={bolt:'M22 3 9 22h9l-2 15 15-21h-9z',shield:'M20 4 33 9v10c0 9-6 14-13 17C13 33 7 28 7 19V9zm-6 15 4 4 8-8',mic:'M15 9a5 5 0 0 1 10 0v10a5 5 0 0 1-10 0zm-6 9a11 11 0 0 0 22 0M20 29v7m-6 0h12',wave:'M5 17v6m6-12v18m6-23v28m6-22v16m6-20v24m6-15v6',globe:'M20 4a16 16 0 1 0 .1 0M4 20h32M20 4c-10 9-10 23 0 32 10-9 10-23 0-32',star:'m20 4 4 12 12 4-12 4-4 12-4-12-12-4 12-4z',atom:'M20 18v4M4 20c0-10 32-10 32 0s-32 10-32 0m8-14c9-5 25 23 16 28S3 11 12 6',mountain:'M3 33 15 10l7 13 5-8 10 18z',leaf:'M7 33C7 14 18 6 34 6c0 17-9 28-27 27zm0 0L25 15',bot:'M9 14h22v18H9zm11 0V6m-6 15v4m12-4v4M4 20v7m32-7v7',grid:'M7 7h11v11H7zm15 0h11v11H22zM7 22h11v11H7zm15 0h11v11H22z',branch:'M20 36V23L9 10m11 13 11-13M9 18v-8h8m6 0h8v8',moon:'M29 29A15 15 0 0 1 18 4a16 16 0 1 0 18 18 15 15 0 0 1-7 7',chat:'M6 8h28v20H18l-9 7v-7H6zm8 10h12',code:'m13 11-9 9 9 9m14-18 9 9-9 9M23 7l-6 26'};
+const VX_PICK=[['shield','Guardian|Watch|Sentinel'],['mic','Echo|Sonic|Listener|Scribe|Transcript|RealTalk|Type|Flow'],['wave','Melody|Sahara|Speaker|Whisper|Symphony|Harmony|Voice|Narrator|Vocalis|Resonance'],['globe','Polyglot|Linguist'],['bolt','Bolt|Flash|Swift|Velocity|Pulse|Hyper|Spark|Flint'],['atom','Quantum|Atom|Micro|Mini|Element|Helios'],['mountain','Apex|Zenith|Colossus|Atlas|Ultra'],['leaf','Breeze|Aurora|Ember|Horizon'],['bot','Operator|Pathfinder|Live|Twin'],['grid','Dimension|Matrix'],['branch','Switch|Strategist|Logic'],['moon','Nova|Stratos|Spectra|Stream|DeepMind'],['code','Code|Genius']];
+const vxIcon=(n,p)=>`<svg viewBox="0 0 40 40" fill="none" stroke="${({groq:'#b79aff',gemini:'#6aa8ff',openrouter:'#2dd4bf'})[p]||'#f0a6ff'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${VX_G[(VX_PICK.find(x=>new RegExp(x[1]).test(n))||['star'])[0]]||VX_G.star}"/></svg>`;
+async function vxLoadModels(){
+ const box=$('#apiModels');box.textContent='Loading models…';
+ try{
+  const {data}=await (await fetch(API_WORKER+'/v1/models')).json();
+  const kind={c:'Chat',guard:'Safety',stt:'Speech to text',tts:'Text to speech',emb:'Embeddings',video:'Video',soon:'Coming soon'};
+  box.innerHTML=data.map(m=>{const n=m.id.replace(/^Vortex\/|:free$/g,'').replace(/-/g,' ');return `<button class="api-model" type="button" data-model-id="${esc(m.id)}" aria-label="Copy Vortex ${esc(n)} model ID"><span class="dot model-icon">${vxIcon(n,m.provider)}</span><div><b>Vortex ${esc(n)}</b><small>${esc(m.id)} · ${esc(m.upstream||'Not connected yet')} · ${kind[m.type]||'Chat'}</small></div><span class="model-copy">${ic('copy',16)}</span></button>`}).join('');
+ }catch{box.textContent='Could not load models. Reopen the Models tab to try again.'}
+}
+vxLoadModels();
+$('#apiModelsTab').addEventListener('click',()=>{if(!$('#apiModels [data-model-id]'))vxLoadModels()});
 const API_KEYS_STORAGE='vortex_public_api_keys_v1';
 function apiLoadCreated(){try{return JSON.parse(localStorage.getItem(API_KEYS_STORAGE)||'[]')}catch{return []}}
 function apiSaveCreated(items){try{localStorage.setItem(API_KEYS_STORAGE,JSON.stringify(items))}catch{}}
